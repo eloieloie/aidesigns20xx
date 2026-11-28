@@ -92,5 +92,26 @@ Requirements:
 - On submit, prevent the default page reload, run the browser's built-in validity check (input.validity.valid) per field, and if invalid show a specific human-readable message in that field's error element (e.g. "Enter a valid email address." / "Password must be at least 8 characters."). If both fields are valid, show a success message in a status region below the button (role="status") and otherwise leave it blank.
 - A full-width accent-coloured "Sign in" submit button, with a visible focus outline on inputs (focus-visible).
 - Plain HTML + inline <style> + inline <script>, no framework, no backend — purely client-side validation demo.`
+  },
+  {
+    folder: 'solene-wardrobe',
+    title: 'Solène — Wardrobe',
+    description: 'A fashion lookbook: outfit cards slowly orbit a full-length model on a leaning oval; pick one and its pieces fly onto her.',
+    type: 'Page',
+    prompt: `Build a single-page fashion lookbook "wardrobe" scene called Solène, built in Next.js (App Router, TypeScript, client components) but reasoned about as plain CSS + a data file, so it can be lifted into any stack.
+
+Requirements:
+- A full-length photo of one model stands centred in front of a giant two-line serif headline ("One wardrobe. / Five moods.") that sits behind her, a soft radial light pooling at her feet.
+- Five "looks" (outfit sets), each with a name, a one-line description, a background "tone" colour, a full-length model photo, and 3 pieces (title, price in cents, optional compare-at price, product image, and the [x%, y%] spot on the model's photo where that piece is worn).
+- Every look's outfit card (showing its 3 product thumbnails stacked collage-style, plus its name) sits twice on a shallow 3D-leaning oval/ellipse drawn faintly on the floor behind and in front of the model; a continuous requestAnimationFrame loop computes each card's x/y offset, scale and opacity from its angle on the oval (nearer cards bigger/more opaque, in front of the model past a threshold angle and behind her otherwise) and writes them as CSS custom properties, so the oval keeps slowly turning on its own, pausing under the pointer.
+- The page opens with the cards gathered small over the headline while a percentage counter runs up from 0 to 100 (driven by IntersectionObserver so it only starts once the section scrolls into view); when it finishes the cards animate outward to fill the full oval.
+- Clicking any card turns the oval (the short way round, via an eased angular animation) until that card reaches the front, then its three product images animate ("fly") from the card's position to each piece's worn spot on the model with a scale/rotate arc (CSS keyframes driven by per-piece custom properties for the start, control and end points), while the model's photo crossfades to the new look and the whole page's background tone transitions to the new look's colour; the card dims briefly while "giving" its pieces.
+- A bottom-left info panel (keyed to the current look so its lines animate in fresh each change) shows "NN / 05 · season" count, the look's name as a large italic serif heading, its one-line description, total price and piece count, an "Add to bag" pill button, and a "Next" button that advances to the next look the short way round the oval.
+- A top-right "Now wearing" card lists the 3 pieces of the current look with their prices (hidden on mobile).
+- A fixed/global toast notification appears bottom-of-screen-ish after Add to bag, naming the look and a "View bag (count)" link, auto-dismissing after a few seconds; bag state is shared app-wide via React context.
+- Keyboard ArrowLeft/ArrowRight and touch horizontal swipe also step to the previous/next look (vertical touch scroll still works).
+- Mobile layout (≤820px): the giant headline hides, the model shrinks and moves down, the info panel becomes a bottom gradient-scrim overlay with the pieces list hidden, the "Now wearing" card hides entirely, and the oval itself is smaller and tilted the other way.
+- Respect prefers-reduced-motion by killing the idle oval spin and only keep instant, non-animated look switches.
+- All product/model photography is hosted externally as fixed image URLs (no local re-hosting required); treat each look exactly like a small Shopify product block (handle, title, price, variants with size/availability) so the whole data file could be swapped for a real storefront's product feed with minimal changes.`
   }
 ];
