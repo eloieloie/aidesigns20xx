@@ -1,0 +1,6 @@
+:HL["/designs/tavola/_next/static/chunks/02rivo-waahiy.css","style"]
+:HL["/designs/tavola/_next/static/media/660acf689794c992-s.p.2_mbdogr7ni8i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/designs/tavola/_next/static/media/ddb686d70dc9968d-s.p.16u3vygyjnhr0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/designs/tavola/_next/static/media/edb99fec956915f8-s.p.32sris142tqlb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"oPH3xKMojL1qD3-eSKlpQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
