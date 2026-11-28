@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; display: flex; min-height: 100vh; font-family: system-ui, sans-serif; background: #f3f4f8; color: #1b1d2a; }
+aside { width: 220px; background: #1b1d2a; color: #fff; padding: 24px 16px; }
+aside h2 { margin: 0 0 24px; }
+aside nav a { display: block; padding: 10px 12px; border-radius: 8px; color: #b9bdd3; text-decoration: none; margin-bottom: 4px; }
+aside nav a.active { background: #2d3150; color: #fff; }
+main { flex: 1; padding: 32px; }
+h1 { margin-top: 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat, .panel { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.stat span { color: #777; font-size: .85rem; }
+.stat strong { display: block; font-size: 1.8rem; margin-top: 6px; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 160px; }
+.bars div { flex: 1; background: #5b6cff; border-radius: 6px 6px 0 0; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: 10px; border-bottom: 1px solid #eceef5; }
+label { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+@media (max-width: 600px) { body { flex-direction: column; } aside { width: 100%; } }

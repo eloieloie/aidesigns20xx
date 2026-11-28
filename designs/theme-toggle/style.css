@@ -1,0 +1,77 @@
+:root {
+  --ember-300: #FF9157; --ember-400: #FF6A1A; --ember-600: #C14400; --ember-700: #9A3600;
+  --graphite-50: #F6F6F7; --graphite-100: #ECECEE; --graphite-200: #D7D7DA; --graphite-300: #B5B5B9;
+  --graphite-400: #8D8D91; --graphite-500: #6F6F73; --graphite-600: #58585A; --graphite-700: #414144;
+  --graphite-900: #1E1E21; --graphite-950: #141416;
+}
+
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: var(--graphite-900);
+  --glow-1: rgba(226, 86, 10, .20);
+  --grain: .06;
+  --line: #3A3A3E;
+  --text: #F2F1F0;
+  --muted: var(--graphite-400);
+  --accent-text: var(--ember-300);
+  --chip: var(--graphite-950);
+  --chip-on: var(--graphite-700);
+  --chip-shadow: none;
+  --focus: var(--ember-300);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: var(--graphite-50);
+  --glow-1: rgba(255, 145, 87, .26);
+  --grain: .045;
+  --line: var(--graphite-200);
+  --text: var(--graphite-900);
+  --muted: var(--graphite-500);
+  --accent-text: var(--ember-700);
+  --chip: var(--graphite-100);
+  --chip-on: #FFFFFF;
+  --chip-shadow: 0 1px 2px rgba(30, 30, 33, .12), 0 0 0 1px rgba(30, 30, 33, .05);
+  --focus: #0B6E7F;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  color: var(--text);
+  background: radial-gradient(60rem 26rem at 50% -6rem, var(--glow-1), transparent 70%), var(--page);
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: var(--grain); z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.theme-switch {
+  appearance: none; border: 1px solid var(--line); cursor: pointer; padding: 3px;
+  position: relative; z-index: 1; display: inline-grid; grid-template-columns: 30px 30px; height: 38px;
+  border-radius: 999px; background: var(--chip); color: var(--muted);
+}
+.theme-switch:hover { color: var(--text); }
+.theme-switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Sliding knob with an overshoot ease */
+.theme-switch::before {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--chip-on); box-shadow: var(--chip-shadow);
+  transition: transform .45s cubic-bezier(.3, 1.4, .5, 1);
+}
+.theme-switch[aria-checked="true"]::before { transform: translateX(30px); }
+
+.theme-switch svg { width: 16px; height: 16px; place-self: center; position: relative; z-index: 1; transition: color .3s; }
+.theme-switch[aria-checked="false"] .i-sun,
+.theme-switch[aria-checked="true"] .i-moon { color: var(--accent-text); }
+.theme-switch .i-sun { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), color .3s; }
+.theme-switch[aria-checked="false"] .i-sun { transform: rotate(90deg); }
+
+/* The reveal itself is animated from theme.js; the browser's default cross-fade is disabled */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch::before, .theme-switch svg { transition: none; }
+}

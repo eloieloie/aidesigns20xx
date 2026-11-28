@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crosta — pies baked at six, gone by noon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="cr-track" id="track" style="--stops:2.55">
+      <div class="crosta" id="crosta" data-dir="1" style="--ink:#fff3ea;--paper:#e0182d;--turn:0">
+        <div class="cr-flood" id="flood"></div>
+        <div class="cr-grain" aria-hidden="true"></div>
+
+        <header class="cr-head">
+          <a class="cr-logo" href="#" aria-label="Crosta">Crosta<span>Baked at six, gone by noon</span></a>
+          <nav class="cr-nav" aria-label="Main">
+            <a href="#">Pies</a><a href="#">The bakery</a><a href="#">Deliveries</a><a href="#">Journal</a>
+          </nav>
+          <button class="cr-box" id="box" type="button" aria-label="Your box, 0 items">Your box<b id="box-count">0</b></button>
+        </header>
+
+        <div class="cr-words" id="words" aria-hidden="true"></div>
+        <div class="cr-scatter" id="scatter" aria-hidden="true"></div>
+
+        <div class="cr-pies" id="pies" role="img" aria-label="Strawberry pie, seen from above">
+          <span class="cr-shadow"></span>
+        </div>
+
+        <div class="cr-dial">
+          <div class="cr-ticks" aria-hidden="true"><i></i></div>
+          <div class="cr-ring" id="ring" role="tablist" aria-label="Flavours"></div>
+          <span class="cr-pin" aria-hidden="true"></span>
+        </div>
+
+        <section class="cr-info" id="info" aria-live="polite">
+          <p class="cr-count"><b id="count-n">01</b><i>/ 04</i><em id="count-name"></em></p>
+          <p class="cr-line" id="line"></p>
+          <ul class="cr-notes" id="notes"></ul>
+        </section>
+
+        <section class="cr-buy">
+          <div class="cr-sizes" role="radiogroup" aria-label="Size">
+            <span class="cr-thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" class="is-on" data-size="whole">Whole pie</button>
+            <button type="button" role="radio" aria-checked="false" data-size="slice">One slice</button>
+          </div>
+          <p class="cr-price" id="price"><b></b><span></span></p>
+          <button class="cr-add" id="add" type="button">Add to box
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </section>
+
+        <p class="cr-hint" aria-hidden="true"><i></i><span id="hint">Scroll for the next pie</span></p>
+      </div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

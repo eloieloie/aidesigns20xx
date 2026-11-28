@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Designs — A curated gallery</title>
+  <meta name="description" content="A curated gallery of AI-generated SPA, page and sample code designs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="AI Designs home"><span class="brand-mark"></span>AI Designs</a>
+      <span class="header-count" id="header-count"></span>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <p class="eyebrow">Curated collection</p>
+    <h1>Interfaces, <em>imagined</em><br>by machines.</h1>
+    <p class="lede">Single-page apps, full page layouts and sample code &mdash; each one a living design you can explore, resize and open on its own.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <div id="filters" class="filters" role="group" aria-label="Filter by type"></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search designs" aria-label="Search designs">
+        <kbd>/</kbd>
+      </label>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No designs match your search.</p>
+  </main>
+
+  <footer class="site-footer container">
+    <span>AI Designs</span>
+    <span>Add a folder to <code>designs/</code> and it appears here.</span>
+  </footer>
+
+  <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <button id="viewer-close" class="btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        Gallery
+      </button>
+      <div class="viewer-meta">
+        <span id="viewer-type" class="tag"></span>
+        <strong id="viewer-title"></strong>
+      </div>
+      <div class="segmented" id="devices" role="group" aria-label="Preview size">
+        <button type="button" data-width="100%" class="on">Desktop</button>
+        <button type="button" data-width="820px">Tablet</button>
+        <button type="button" data-width="390px">Mobile</button>
+      </div>
+      <div class="viewer-nav">
+        <button id="viewer-prev" class="btn icon" type="button" aria-label="Previous design">&larr;</button>
+        <button id="viewer-next" class="btn icon" type="button" aria-label="Next design">&rarr;</button>
+        <a id="viewer-open" class="btn" target="_blank" rel="noopener">Open &nearr;</a>
+      </div>
+    </div>
+    <div class="viewer-stage"><iframe id="viewer-frame" title="Design preview"></iframe></div>
+  </div>
+
+  <script src="designs/manifest.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
