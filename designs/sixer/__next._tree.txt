@@ -1,0 +1,7 @@
+:HL["/designs/sixer/_next/static/chunks/23x6jhhfq-8jc.css","style"]
+:HL["/designs/sixer/_next/static/media/0d3323de857e1fce-s.p.38hmww4cj4vme.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/designs/sixer/_next/static/media/86fd170c8543a779-s.p.2yee423r7ahpo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/designs/sixer/_next/static/media/cb4b92673aedbbad-s.p.0-95eo-012xnf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/designs/sixer/_next/static/media/ed6b9066eb2e8395-s.p.15j5bg11rx80g.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"_SHwPygqdDNYc8zl9Rn2Q","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
