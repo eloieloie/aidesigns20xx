@@ -140,6 +140,15 @@ kbd { font: inherit; font-size: .7rem; border: 1px solid var(--border); border-r
 .btn:hover { background: var(--surface-hi); border-color: var(--border-hi); }
 .btn.icon { padding: 7px 12px; }
 .viewer-nav { display: flex; gap: 8px; }
+.prompt-modal { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; background: rgba(5,5,8,.7); backdrop-filter: blur(4px); animation: fade .2s ease both; }
+.prompt-modal[hidden] { display: none; }
+.prompt-card { width: min(640px, 92vw); max-height: 80vh; display: flex; flex-direction: column; gap: 14px; background: #0f1016; border: 1px solid var(--border-hi); border-radius: 16px; padding: 24px; box-shadow: 0 40px 100px -30px rgba(0,0,0,.9); }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.prompt-head strong { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; }
+.prompt-hint { margin: 0; color: var(--muted); font-size: .85rem; }
+.prompt-text { flex: 1; min-height: 220px; resize: vertical; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.prompt-actions { display: flex; align-items: center; gap: 12px; }
+.prompt-copied { color: var(--accent); font-size: .82rem; }
 .segmented { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
 .segmented button { border: 0; background: none; color: var(--muted); font: inherit; font-size: .82rem; padding: 5px 14px; border-radius: 999px; cursor: pointer; transition: all .2s var(--ease); }
 .segmented button.on { background: var(--text); color: #14121c; }

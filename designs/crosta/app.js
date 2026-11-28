@@ -1,5 +1,5 @@
 (() => {
-  const IMG = 'https://studio.smartduke.com/demo/crosta/img/';
+  const IMG = 'https://aidesigns20xx.web.app/designs/crosta/img/';
   const DURATION = 1200;
 
   const FLAVORS = [

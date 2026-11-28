@@ -61,12 +61,28 @@
         <button type="button" data-width="390px">Mobile</button>
       </div>
       <div class="viewer-nav">
+        <button id="viewer-prompt" class="btn" type="button">Recreate with LLM</button>
         <button id="viewer-prev" class="btn icon" type="button" aria-label="Previous design">&larr;</button>
         <button id="viewer-next" class="btn icon" type="button" aria-label="Next design">&rarr;</button>
         <a id="viewer-open" class="btn" target="_blank" rel="noopener">Open &nearr;</a>
       </div>
     </div>
     <div class="viewer-stage"><iframe id="viewer-frame" title="Design preview"></iframe></div>
+  </div>
+
+  <div id="prompt-modal" class="prompt-modal" hidden role="dialog" aria-modal="true" aria-labelledby="prompt-title">
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <strong id="prompt-title">Recreate this design</strong>
+        <button id="prompt-close" class="btn icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="prompt-hint">Paste this into your favourite LLM (ChatGPT, Claude, Gemini, etc.) to recreate this design from scratch.</p>
+      <textarea id="prompt-text" class="prompt-text" readonly></textarea>
+      <div class="prompt-actions">
+        <button id="prompt-copy" class="btn" type="button">Copy prompt</button>
+        <span id="prompt-copied" class="prompt-copied" hidden>Copied!</span>
+      </div>
+    </div>
   </div>
 
   <script src="designs/manifest.js"></script>

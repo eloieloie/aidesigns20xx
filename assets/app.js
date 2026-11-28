@@ -97,6 +97,27 @@
     history.replaceState(null, '', '#' + d.folder);
   }
 
+  const promptModal = $('prompt-modal');
+  const promptText = $('prompt-text');
+  const promptCopied = $('prompt-copied');
+  function openPrompt() {
+    if (!current) return;
+    promptText.value = current.prompt || 'No recreation prompt is available for this design yet.';
+    promptCopied.hidden = true;
+    promptModal.hidden = false;
+  }
+  function closePrompt() {
+    promptModal.hidden = true;
+  }
+  $('viewer-prompt').addEventListener('click', openPrompt);
+  $('prompt-close').addEventListener('click', closePrompt);
+  promptModal.addEventListener('click', (e) => { if (e.target === promptModal) closePrompt(); });
+  $('prompt-copy').addEventListener('click', () => {
+    navigator.clipboard.writeText(promptText.value).then(() => {
+      promptCopied.hidden = false;
+    });
+  });
+
   function closeViewer() {
     viewer.hidden = true;
     current = null;
@@ -118,7 +139,9 @@
   search.addEventListener('input', renderGrid);
 
   document.addEventListener('keydown', (e) => {
-    if (!viewer.hidden) {
+    if (!promptModal.hidden) {
+      if (e.key === 'Escape') closePrompt();
+    } else if (!viewer.hidden) {
       if (e.key === 'Escape') closeViewer();
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'ArrowRight') step(1);
