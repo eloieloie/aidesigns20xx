@@ -113,5 +113,27 @@ Requirements:
 - Mobile layout (≤820px): the giant headline hides, the model shrinks and moves down, the info panel becomes a bottom gradient-scrim overlay with the pieces list hidden, the "Now wearing" card hides entirely, and the oval itself is smaller and tilted the other way.
 - Respect prefers-reduced-motion by killing the idle oval spin and only keep instant, non-animated look switches.
 - All product/model photography is hosted externally as fixed image URLs (no local re-hosting required); treat each look exactly like a small Shopify product block (handle, title, price, variants with size/availability) so the whole data file could be swapped for a real storefront's product feed with minimal changes.`
-  }
+  },
+  {
+    folder: 'solene-runway',
+    title: 'Solène — Runway',
+    description: 'A fashion runway lookbook: five looks stand one behind another in depth, and the front one steps out as the next steps forward.',
+    type: 'Page',
+    prompt: `Build a single-page fashion runway lookbook called Solène, in Next.js (App Router, TypeScript, client components) but reasoned about as plain CSS + a data file, so it can be lifted into any stack (e.g. a Shopify section).
+
+Requirements:
+- Five "looks", each with a name, a one-line description, a background "tone" colour, a full-length cut-out model photo, and 3 pieces (title, price in cents, optional compare-at price, product image, and the [x%, y%] spot on the model's photo where that piece is worn, plus sizes/variants with availability).
+- The looks stand one behind another on a runway, going out of focus and shrinking with distance: the front look is sharp, full opacity and life-size; each one further back is smaller, more blurred and slightly more transparent, laid out along a fixed line of "stops" (front, three waiting behind, one hidden further back, and one hidden position just past the camera in front).
+- Dragging sideways (pointer events, mouse or touch) follows the hand in real time, moving every figure by a fraction of a stop, then on release snaps to the nearest look; pressing left/right arrow keys, clicking the previous/next buttons, or clicking a tick (one per look) or a waiting look itself all advance or retreat exactly one or more stops, one step at a time, animated with a short delay between each if moving more than one.
+- Stepping forward moves the whole line by one stop: the front look walks out past the camera's hidden position in front and simultaneously the look that was waiting one-back becomes the new front, while the ones further back each move one stop closer and the look that just walked out reappears unseen at the very back of the queue — so a look only ever changes ends of the line while it is offscreen, and the line of *positions* always walks the same direction, never jumping backward through the queue; stepping backward is the exact same motion in reverse.
+- The whole page's background colour transitions smoothly to the current look's tone colour, and a giant italic serif numeral (the current look's position, e.g. "01") sits as a huge, low-opacity watermark rolling vertically behind the models, keyed to the current look index.
+- White circular dots are pinned at each piece's [x%, y%] spot on the current front model's photo; hovering (or focusing) a dot and hovering the matching piece card in the side list both light up together (shared "hot" state), the dot shows a small tag with the piece's name and price, and the piece card gets a highlighted background and nudges sideways.
+- A bottom-left panel (re-animating in on every look change) shows "Look NN / 05", the look's name as a huge italic serif heading, its one-line description, and an "Add the look" pill button with the total price that adds every piece in the look to a shared bag.
+- A right-hand list of piece cards (thumbnail, number, title, price with optional struck-through compare-at price, a size/variant select when there is more than one size, and a round "+" button) lets each piece be added to the bag individually.
+- A shared bag (React context) tracks a running item count shown in the top bar, and every add (whole look or single piece) shows a brief toast naming what was added with a "View bag (count)" link, auto-dismissing after a few seconds.
+- On load the five looks animate in from the back one after another (staggered transition delays), and once settled further transitions on the front look and stepping are not staggered; a page intro (brand bar, season label, two-line giant italic headline, hint text) fades and rises into place.
+- Mobile layout (≤820px wide): the giant headline and the "drag to walk" hint hide, the model stands higher in the frame, the look name becomes smaller and sits above the pieces list, and the pieces list switches from a vertical stack to a horizontal swipeable row (scroll-snap) below the look info.
+- Respect prefers-reduced-motion by collapsing all transition/animation durations to effectively instant and disabling decorative-only animations.
+- All model/product photography is hosted externally as fixed image URLs (no local re-hosting required); shape the data file exactly like Shopify product blocks (handle, title, price, compare-at, image, variants with size + availability) so it could be swapped for a real storefront's product feed with minimal changes.`
+  },
 ];
