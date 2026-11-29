@@ -120,8 +120,31 @@ kbd { font: inherit; font-size: .7rem; border: 1px solid var(--border); border-r
 .tag[data-type="Sample Code"] { color: var(--accent-2); background: rgba(255,207,158,.08); }
 .empty { color: var(--muted); text-align: center; padding: 72px 0; font-family: var(--serif); font-size: 1.3rem; }
 
-.site-footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: .82rem; }
+.site-footer {
+  position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap;
+  padding-top: 32px; padding-bottom: 40px; color: var(--muted); font-size: .82rem;
+}
+.site-footer::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(106,76,255,.45), transparent 35%, transparent 65%, rgba(255,158,106,.4));
+}
 .site-footer code { color: var(--text); background: var(--surface-hi); padding: 1px 6px; border-radius: 5px; }
+.footer-brand { display: flex; flex-direction: column; gap: 4px; }
+.footer-brand-name { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; color: var(--text); letter-spacing: -.01em; }
+.footer-tagline { font-family: var(--sans); font-size: .78rem; color: var(--muted); }
+.footer-hint { color: var(--muted); font-size: .82rem; }
+.footer-credit {
+  display: inline-flex; align-items: center; gap: 4px; color: var(--muted); text-decoration: none;
+  border: 1px solid var(--border); border-radius: 999px; padding: 7px 16px; font-size: .82rem;
+  transition: all .2s var(--ease);
+}
+.footer-credit strong { color: var(--accent); font-weight: 500; }
+.footer-credit:hover { border-color: var(--border-hi); background: var(--surface-hi); }
+.footer-credit:hover strong { color: var(--text); }
+@media (max-width: 640px) {
+  .site-footer { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .footer-credit { align-self: flex-start; }
+}
 
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
