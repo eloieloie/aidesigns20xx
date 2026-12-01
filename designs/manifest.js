@@ -375,4 +375,49 @@ LAYOUT / FILES
 
 VERIFY: the opening section loads (brief pulsing-wordmark curtain, then the orb is visible and gently breathing/wobbling, with the cursor pressing a soft visible dent into its surface that "kindles" nearby particles); scrolling smoothly (Lenis) morphs the particle cloud through pinch → helix → terrain → vortex → galaxy in sync with each chapter's copy, the camera moving and the whole cloud recolouring/rotating per formation, and the morph visibly sweeps through the cloud rather than snapping; the starfield fades in once past the orb; the nav becomes solid once scrolled; reduced-motion shows one still orb frame with no particle motion and a plain instant scroll; works correctly at 390px wide (reduced particle count, chapters stack normally); no console errors; no WebGL context errors.`
   },
+  {
+    folder: 'fernhollow',
+    title: 'Fernhollow — Night Flower Valley',
+    description: 'Full-screen hero over an interactive 3D night valley of glowing flowers: scroll to fly the camera, the cursor pushes and lights the blooms, and hovering the arrow scatters them into particles.',
+    type: 'Page',
+    prompt: `Give me a single-file, full-screen hero for a regenerative design studio called Fernhollow. It sits on top of an interactive 3D night valley of glowing flowers. A centred cream headline "Grown, not built." in tall condensed type sits over the valley, with a short caption, a round arrow button, a top nav and a sound toggle.
+
+Valley behaviour:
+- Flowers: thousands of point-sprite flowers and leaves scattered over a terrain. Flowers bloom from small to full size as they approach the camera; leaves grow in further back.
+- Camera path: the camera flies along a closed path. Wheel or touch moves along it (touch has a 20x multiplier). When idle it drifts forward slowly by itself.
+- Mouse: pushes every point on screen away from the cursor in screen space, strongest close by. Points nearest the cursor glow, and the camera tilts slightly toward the mouse.
+- Effects: bloom, a split-RGB noise pass, depth fog, light-ray sprites, dust particles and a vignette that tightens as you move faster.
+- Hover transition: startHoverTransition() eases the flight to a stop, disperses the flowers outward into floating glowing particles and muffles the ambient sound through a low-pass filter. stopHoverTransition() reverses it.
+- Audio: a looping ambient track via Web Audio. It starts muted and fades in/out when toggled.
+
+Page basics: title "Fernhollow"; fonts Antonio (headline) and Manrope (everything else); black background, cream #f5efe2 text, dark #151510 on the cream pill. Unit --u: min(100vw/1600, 100vh/900), which becomes 1px at 820px and below. html/body overflow hidden; #valley is fixed full-screen and holds .js-canvas-container.
+
+Interface (fixed above the canvas, pointer-events none except links/buttons):
+- Header (24u top, 44u sides): wordmark "Fernhollow" 26u weight 500; right side Work / About / Journal at 14.5u uppercase .16em tracking with 44u gap, then a cream pill "Let's talk" 46u tall with 26u side padding.
+- Hero centred (top:50%, translateY(-46%)): "Grown, not built." in Antonio 400 at 158u, line-height .92, tracking -.012em, no wrapping; caption "Rooted in nature. / Built for what's next." at 20u, 48u below; a 58u circle with a 1.5px cream border holding a right arrow, 34u below, filling cream on hover.
+- Bottom right at 44u: "Scroll to wander" 12.5u uppercase .16em, a 1px divider 26u tall, a 28u speaker icon button (speaker with X when muted, with waves when playing).
+- Loader: black full-screen cover with one pulsing 9u cream dot, fading out over 1s when the engine has loaded.
+- Interface reveal: starts at opacity 0 and fades in over 1.6s the first time the engine reports its intro has finished.
+
+Phones (820px and below): header padding 18px, nav links hidden so only the pill shows (40px tall, 12px text), headline clamp(64px,19vw,96px) and may wrap, caption 17px, "Scroll to wander" and the sound button centred at the bottom 30px up.
+
+Engine API: new Valley(container, onLoaded, onIntroDone) with startHoverTransition()/stopHoverTransition(); an audio store with initAudio(), toggleMute(), isInitialized. onIntroDone is called every frame after the intro.`
+  },
+  {
+    folder: 'maison-vell',
+    title: 'Maison Vell — Runway Depth',
+    description: 'Six models stand in a receding line; drag, scroll or press arrows to walk the line forward while the product rail and look number roll in sync.',
+    type: 'Page',
+    prompt: `Build a single-file, full-viewport fashion page called Maison Vell in plain HTML, CSS and one vanilla script (no libraries). Six models stand in one line that recedes from the right of the screen into a blurred distance on the left. Dragging, scrolling or pressing arrow keys walks the whole line forward: the front model grows and slides out behind the product column, everyone else takes the next place, and a new model arrives out of the haze at the back. The product column on the right scrolls in sync and a big look number rolls over at bottom left. It loops forever.
+
+Six rules:
+1. One number drives everything. p is the current look position as a float. Each model's depth is d = wrap(i - p, 6) moved into -1..5. Models, product column and look number are computed from p alone.
+2. Depth is a table. Position (centre X), feet Y, height, blur and opacity are read from seven stops (depth -1..5) and interpolated linearly. KX=[1.2,.744,.496,.346,.235,.15,.085], KF=[1.14,.89,.777,.704,.651,.616,.59], KH=[1.18,.832,.574,.436,.334,.258,.19], KB(px)=[0,0,1.5,4,8,12,17], KO=[1,1,1,1,.86,.5,0], all as fractions of stage size. z-index = 100 - round(d*10).
+3. Two sprite sheets cropped with SVG: all six transparent models from one image (960x540 measured space, y 48-496, x ranges 12-176, 178-330, 331-470, 476-633, 634-767, 767-956) and twelve products from another (960x720 measured space). Each is shown through an inline <svg viewBox> holding a nested <svg> so nothing outside the box can show.
+4. Layers scale, they don't resize: models are laid out once at 1.2 x stage height and only transform changes; blur is divided by the scale.
+5. Drag is direct, release snaps: during a drag target = start + dx / max(150, stageWidth*.2); on release (or 150ms after the wheel stops) it rounds to a whole look. p chases target with p += (target-p)*(1-exp(-dt*.0072)), dt capped at 50ms, snapping under .0004. A press that moves under 6px on a model jumps to that look. Wheel adds clamp(deltaY+deltaX,-120,120)/420. Arrow Right/Down go forward, Left/Up back. Reduced motion jumps p to target.
+6. The product column wraps: twelve cards on one looping track, exactly three visible, card y = wrap(i*card - p*2*card, 12*card).
+
+Design: Michroma uppercase wide-tracked for logo, tabs, nav, headings, labels and look number; Inter for paragraph and prices. Ink #16191f, mid #737b86, dim #a4adb8, white page, rail #f3f6fa, stage gradient from #f1f5fa through #e7eff6. Unit --u:min(100vw/1600,100vh/900), 1px at 820px and below. Header with logo, tabs (Runway, The Maison, Lookbook, Shop), Login/search/heart/bag icons/Cart (0), and a second nav row (Collections, Clothing, Lookbook, Beauty, Accessories, Our World). Stage top-left: "Spring Summer 2027" and a short paragraph; bottom-left: "Look" with a rolling 15-20 number window and an underlined "Shop the look" link. Each model has a soft elliptical floor shadow. A 46u ring cursor follows the pointer at 32% per frame and becomes an 84x34 pill while dragging (mouse only). Rail cards: heart toggle (fills #d8a7a0), contained product image, name, price and a plus button that increments the cart. Phones: rail becomes a horizontal track of 160px cards along the bottom, tabs/second nav/paragraph/ring hidden.`
+  },
 ];
