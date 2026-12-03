@@ -7,7 +7,9 @@
 
   const $ = (id) => document.getElementById(id);
   const urlFor = (d) => 'designs/' + d.folder + '/index.html';
-  const gifFor = (d) => d.gif || ('previews/gifs/' + d.folder + '.gif');
+  // Each design has a short silent recording: sm for the monitor wall, lg for the big screen
+  const clipFor = (d, size) => 'previews/' + size + '/' + d.folder + '.mp4';
+  const posterFor = (d) => 'previews/poster/' + d.folder + '.jpg';
   const pad = (n) => String(n).padStart(2, '0');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DWELL = 12000; // ms each departure stays on the big screen
@@ -196,7 +198,8 @@
   const nowNo = makeFlaps($('now-no'), 2);
   let nowDest = makeFlaps($('now-dest'), destCells);
   const screen = $('screen');
-  const screenImg = $('screen-gif');
+  const screenPoster = $('screen-poster');
+  const screenVideo = $('screen-video');
   const nextEl = $('next');
   const nextFill = $('next-fill');
   const holdBtn = $('hold');
@@ -249,8 +252,13 @@
     screen.classList.add('loading');
     clearTimeout(loadTimer);
     loadTimer = setTimeout(() => {
-      screenImg.src = gifFor(d);
-      // Lift the curtain even if a larger GIF is still streaming
+      screenVideo.classList.remove('playing');
+      screenPoster.src = posterFor(d);
+      if (!reduceMotion) {
+        screenVideo.src = clipFor(d, 'lg');
+        playScreen();
+      }
+      // Lift the curtain even if the poster is slow to arrive
       loadTimer = setTimeout(() => screen.classList.remove('loading'), 2200);
     }, reduceMotion ? 0 : 160);
 
@@ -264,12 +272,18 @@
       }
     }
   }
-  screenImg.addEventListener('load', () => {
-    if (screenImg.getAttribute('src')) screen.classList.remove('loading');
-  });
-  screenImg.addEventListener('error', () => {
+  screenPoster.addEventListener('load', () => screen.classList.remove('loading'));
+  screenPoster.addEventListener('error', () => screen.classList.remove('loading'));
+  screenVideo.addEventListener('playing', () => {
+    screenVideo.classList.add('playing');
     screen.classList.remove('loading');
   });
+  // Play the big screen only while it can be seen
+  function playScreen() {
+    if (reduceMotion || !screenVideo.getAttribute('src')) return;
+    if (platformVisible && !document.hidden && viewer.hidden) screenVideo.play().catch(() => {});
+    else screenVideo.pause();
+  }
 
   function setHeld(v) {
     held = v;
@@ -284,6 +298,7 @@
   // Only rotate departures while the screen is actually on view
   new IntersectionObserver((entries) => {
     platformVisible = entries[0].isIntersecting;
+    playScreen();
   }, { threshold: 0.25 }).observe(platform);
   [platform, board].forEach((el) => {
     el.addEventListener('pointerenter', () => { hovering = true; });
@@ -307,18 +322,28 @@
 
   /* ---------------- All platforms: preview monitor wall ---------------- */
   const monitors = $('monitors');
-  // Load a monitor's GIF preview as it nears the viewport
+  // Load a monitor's poster as it nears the viewport
   const loadObserver = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const img = e.target.querySelector('img');
-      if (img && !img.dataset.live) {
-        img.dataset.live = '1';
-        img.src = img.dataset.src;
-        loadObserver.unobserve(e.target);
-      }
+      img.src = img.dataset.src;
+      loadObserver.unobserve(e.target);
     });
   }, { rootMargin: '400px 0px' });
+  // Play a monitor's recording only while it is on screen; fetch it the first time it is
+  const playObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const v = e.target.querySelector('video');
+      v.dataset.visible = e.isIntersecting ? '1' : '';
+      if (e.isIntersecting) {
+        if (!v.getAttribute('src')) v.src = v.dataset.src;
+        if (!document.hidden && viewer.hidden) v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.2 });
 
   designs.forEach((d, i) => {
     const li = document.createElement('li');
@@ -328,6 +353,7 @@
         '<span class="monitor-bezel"><span class="monitor-glass">' +
           '<span class="wait" aria-hidden="true"><span class="wait-name"></span></span>' +
           '<img alt="" decoding="async">' +
+          '<video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>' +
         '</span></span>' +
         '<span class="monitor-label"><span class="flaps" aria-hidden="true"></span>' +
         '<span class="monitor-name"></span><span class="monitor-type"></span></span>' +
@@ -335,8 +361,12 @@
       '<p class="monitor-desc"></p>';
     const btn = li.querySelector('.monitor-btn');
     const img = li.querySelector('img');
-    img.dataset.src = gifFor(d);
-    img.addEventListener('load', () => { if (img.dataset.live) img.classList.add('on'); });
+    img.dataset.src = posterFor(d);
+    img.addEventListener('load', () => img.classList.add('on'));
+    const video = li.querySelector('video');
+    video.muted = true;
+    video.dataset.src = clipFor(d, 'sm');
+    video.addEventListener('playing', () => video.classList.add('playing'));
     setFlaps(makeFlaps(li.querySelector('.flaps'), 2), pad(i + 1), { animate: false });
     li.querySelector('.monitor-name').textContent = d.title;
     const wait = li.querySelector('.wait');
@@ -347,8 +377,19 @@
     btn.setAttribute('aria-label', 'Open ' + d.title + ' in full view');
     btn.addEventListener('click', () => openViewer(d, btn));
     monitors.appendChild(li);
-    loadObserver.observe(li.querySelector('.monitor-glass'));
+    const glass = li.querySelector('.monitor-glass');
+    loadObserver.observe(glass);
+    if (!reduceMotion) playObserver.observe(glass);
   });
+
+  // Pause the monitor recordings while the tab is in the background or the viewer covers them
+  function syncMonitors() {
+    monitors.querySelectorAll('video').forEach((v) => {
+      if (document.hidden || !viewer.hidden || !v.dataset.visible) v.pause();
+      else if (v.getAttribute('src')) v.play().catch(() => {});
+    });
+  }
+  document.addEventListener('visibilitychange', () => { playScreen(); syncMonitors(); });
 
   /* ---------------- Full-screen viewer ---------------- */
   const viewer = $('viewer');
@@ -377,6 +418,8 @@
       document.body.classList.add('viewing');
       document.body.style.overflow = 'hidden';
       $('viewer-close').focus();
+      playScreen();
+      syncMonitors();
     }
     history.replaceState(null, '', '#' + d.folder);
   }
@@ -389,6 +432,8 @@
     history.replaceState(null, '', location.pathname + location.search);
     if (returnFocus) returnFocus.focus();
     last = performance.now();
+    playScreen();
+    syncMonitors();
   }
   function step(dir) {
     const i = designs.indexOf(viewing);

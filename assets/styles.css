@@ -181,10 +181,13 @@ h1, h2 { margin: 0; }
   position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
   background: #0b0b0b; border-radius: 4px;
 }
-.screen-glass img {
+.screen-glass img, .screen-glass video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   display: block; pointer-events: none; background: #0b0b0b;
 }
+/* The recording sits over its poster and fades in once it is actually playing */
+.screen-glass video, .monitor-glass video { opacity: 0; transition: opacity .4s ease; background: transparent; }
+.screen-glass video.playing, .monitor-glass video.playing { opacity: 1; }
 .screen-curtain { opacity: 0; pointer-events: none; transition: opacity .28s ease; }
 /* Waiting state: the design's own colour and name until its page is running */
 .wait {
@@ -326,12 +329,13 @@ h1, h2 { margin: 0; }
 .monitor-glass {
   position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; background: #0b0b0b;
 }
-.monitor-glass img {
+.monitor-glass img, .monitor-glass video {
   position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover;
   display: block; pointer-events: none; background: #0b0b0b;
   opacity: 0; transition: opacity .4s ease;
 }
 .monitor-glass img.on { opacity: 1; }
+.monitor-glass video { z-index: 2; }
 .monitor-label {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
   padding: 10px 12px 11px; background: #1a1a19; border-radius: 0 0 8px 8px; box-shadow: var(--edge);

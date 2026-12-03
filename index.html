@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#060606">
   <link rel="preload" href="assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/overpass-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=departures-6">
+  <link rel="stylesheet" href="assets/styles.css?v=departures-7">
 </head>
 <body>
   <a class="skip" href="#board">Skip to the departures board</a>
@@ -44,7 +44,8 @@
 
       <button class="screen" id="screen" type="button" aria-label="Open the design that is boarding in full view">
         <span class="screen-glass">
-          <img id="screen-gif" alt="" decoding="async">
+          <img id="screen-poster" alt="" decoding="async">
+          <video id="screen-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
           <span class="screen-curtain wait" id="screen-curtain" aria-hidden="true"><span class="wait-label">Boarding</span><span class="wait-name"></span></span>
           <span class="screen-chip">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
@@ -151,7 +152,7 @@
     </div>
   </div>
 
-  <script src="designs/manifest.js?v=departures-6"></script>
-  <script src="assets/app.js?v=departures-6"></script>
+  <script src="designs/manifest.js?v=departures-7"></script>
+  <script src="assets/app.js?v=departures-7"></script>
 </body>
 </html>
