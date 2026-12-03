@@ -41,18 +41,6 @@
     const L = 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
     return L > 0.22 ? '#141414' : '#f2f0e8';
   }
-  // Tags from the manifest (e.g. 'meez-prompts'), rendered as small chips
-  const tagsOf = (d) => Array.isArray(d.tags) ? d.tags : [];
-  function tagChips(d) {
-    const frag = document.createDocumentFragment();
-    tagsOf(d).forEach((t) => {
-      const s = document.createElement('span');
-      s.className = 'tag';
-      s.textContent = t;
-      frag.appendChild(s);
-    });
-    return frag;
-  }
   function paintWait(el, d) {
     el.style.setProperty('--t', d.tint || '#242424');
     el.style.setProperty('--ink', inkOn(d.tint || '#242424'));
@@ -161,7 +149,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'row';
-      btn.setAttribute('aria-label', [pad(i + 1), d.title, d.type].concat(tagsOf(d)).join(', '));
+      btn.setAttribute('aria-label', pad(i + 1) + ', ' + d.title + ', ' + d.type);
       btn.innerHTML =
         '<span class="row-grid">' +
           '<span class="flaps row-no" aria-hidden="true"></span>' +
@@ -175,9 +163,7 @@
       const ty = makeFlaps(btn.querySelector('.row-type .flaps'), 4);
       const tint = btn.querySelector('.tint');
       if (d.tint) tint.style.setProperty('--t', d.tint); else tint.remove();
-      const viaText = btn.querySelector('.row-via span:last-child');
-      viaText.textContent = via || d.description;
-      viaText.before(tagChips(d));
+      btn.querySelector('.row-via span:last-child').textContent = via || d.description;
       const delay = animate ? 250 + i * 45 : 0;
       setFlaps(no, pad(i + 1), { animate, delay });
       setFlaps(de, fit(dest, destCells), { animate, delay });
@@ -357,9 +343,7 @@
     paintWait(wait, d);
     wait.querySelector('.wait-name').textContent = split(d).dest;
     li.querySelector('.monitor-type').textContent = d.type;
-    const desc = li.querySelector('.monitor-desc');
-    desc.textContent = d.description;
-    if (tagsOf(d).length) { desc.prepend(' '); desc.prepend(tagChips(d)); }
+    li.querySelector('.monitor-desc').textContent = d.description;
     btn.setAttribute('aria-label', 'Open ' + d.title + ' in full view');
     btn.addEventListener('click', () => openViewer(d, btn));
     monitors.appendChild(li);
@@ -387,8 +371,6 @@
     setFlaps(vNo, pad(idx + 1));
     $('viewer-title').textContent = d.title;
     $('viewer-type').textContent = d.type;
-    $('viewer-tags').textContent = '';
-    $('viewer-tags').appendChild(tagChips(d));
     $('viewer-open').href = urlFor(d);
     if (viewer.hidden) {
       viewer.hidden = false;

@@ -287,14 +287,6 @@ h1, h2 { margin: 0; }
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
 }
 .row-type .flaps .c { color: var(--paper-dim); }
-/* Manifest tags, e.g. designs built from meez-prompts */
-.tag {
-  flex: none; display: inline-block; padding: 2px 6px 1px; border-radius: 3px;
-  border: 1px solid currentColor; color: var(--signal);
-  font: 800 .6rem/1.3 var(--mono, monospace); letter-spacing: .06em; text-transform: lowercase; vertical-align: .12em;
-}
-.viewer-tags { flex: none; display: inline-flex; gap: 6px; }
-.viewer-tags:empty { display: none; }
 .lamp {
   width: 12px; height: 12px; border-radius: 50%; background: var(--lamp-off);
   box-shadow: inset 0 -2px 3px rgba(0, 0, 0, .5);
