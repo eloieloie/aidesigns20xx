@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#17181c;--soft:rgba(23,24,28,.46);--ease:cubic-bezier(.2,.8,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#e9e9ec;color:var(--ink);font-family:Manrope,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#canvas{position:absolute;left:0;top:0;width:1600px;height:893px;transform-origin:0 0;background:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_090202_4d0fafbd-23da-4c57-9c79-70ab572912b6.png&w=2400&q=88") 0 0/1600px 893px no-repeat}
+.abs{position:absolute}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.soft{color:var(--soft)}
+
+/* header */
+#hdr{display:flex;justify-content:space-between;align-items:flex-start}
+.who{display:flex;gap:10px;align-items:center}
+.who img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.who b{display:block;font-size:16px;font-weight:500}
+.who small{font-size:10px;color:var(--soft)}
+.right{display:flex;gap:34px;align-items:center}
+.wx{display:flex;gap:9px;align-items:center}
+.wx svg{width:30px;height:24px;fill:none;stroke:var(--ink);stroke-width:1}
+.wx b{display:block;font-size:14px;font-weight:500;line-height:1.1}.wx small{font-size:9px;color:var(--soft)}
+.clk{text-align:center}.clk b{display:block;font-size:18px;font-weight:500;line-height:1.1}.clk small{font-size:9px;color:var(--soft)}
+.bell{display:flex;align-items:center;gap:16px}
+.bell::before{content:"";width:1px;height:26px;background:rgba(23,24,28,.2)}
+.bell svg{width:15px;height:17px;fill:none;stroke:var(--ink);stroke-width:1.2}
+.narrow .wx,.narrow .bell{display:none}
+
+/* toggle */
+#tog{display:flex;border:1px solid var(--ink);border-radius:2px;overflow:hidden;font:500 9px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+#tog button{padding:6px 14px}
+#tog button.on{background:var(--ink);color:#fff}
+#hint{font:400 9px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--soft);transition:opacity .4s;white-space:nowrap}
+
+/* cover row */
+#strip{overflow:hidden;cursor:grab;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+#strip.drag{cursor:grabbing}
+#strip.away{opacity:0;transform:translateY(18px);pointer-events:none}
+#row{display:flex;gap:9px;align-items:flex-start;padding-top:44px;transition:transform .7s var(--ease);will-change:transform}
+.cv{flex:none;width:120px;transition:transform .6s var(--ease),margin .6s var(--ease)}
+.cv img{display:block;width:120px;height:120px;border-radius:4px;box-shadow:0 14px 26px -14px rgba(90,70,150,.55);pointer-events:none;-webkit-user-drag:none}
+.cv.f{transform:scale(1.3);margin:0 22px}
+.cv .cap{position:absolute;left:50%;top:132px;transform:translateX(-50%);width:200px;text-align:center;font-size:10px;line-height:1.35;opacity:0;transition:opacity .5s;pointer-events:none}
+.cv .cap b{font-weight:600;display:block}
+.cv.f .cap{opacity:1}
+.cv{position:relative}
+.cv .cap{transform:translateX(-50%) scale(calc(1/1.3));transform-origin:top center;top:calc(120px + 12px)}
+
+/* spines */
+.sp{position:absolute;width:17.4px;border-radius:2px 2px 0 0;transform-origin:50% 100%;transition:transform .35s var(--ease),filter .35s;cursor:pointer;overflow:hidden;box-shadow:inset 1px 0 0 rgba(255,255,255,.35),inset -2px 0 3px rgba(0,0,0,.28);padding:0}
+.sp .tx{position:absolute;left:0;right:0;top:4px;bottom:15px;display:flex;justify-content:center;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);gap:5px;white-space:nowrap}
+.sp .tx b{font:800 6.6px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.02em;max-height:75px;overflow:hidden;text-overflow:ellipsis}
+.sp .tx i{font:400 5.2px "JetBrains Mono",monospace;font-style:normal;opacity:.75;max-height:40px;overflow:hidden;text-overflow:ellipsis}
+.sp .ring{position:absolute;left:50%;bottom:4px;width:8px;height:8px;margin-left:-4px;border:1px solid currentColor;border-radius:50%;opacity:.8}
+.sp .ring::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:2px;margin:-1px;background:currentColor;border-radius:50%}
+.sp:hover,.sp:focus-visible{transform:var(--r) translateY(-12px)!important;outline:0}
+.sp.out{transform:var(--r) translateY(-34px)!important;filter:brightness(.7)}
+#shadow{position:absolute;height:10px;background:radial-gradient(ellipse at center,rgba(60,50,90,.35),transparent 70%);filter:blur(4px)}
+#tip{position:absolute;background:var(--ink);color:#fff;padding:5px 8px;border-radius:3px;font-size:9px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;transform:translate(-50%,-100%);z-index:30}
+#tip b{font-weight:600;display:block}#tip span{opacity:.6}
+
+/* pulled record */
+#sleeve{position:absolute;width:260px;height:260px;box-shadow:0 30px 50px -18px rgba(40,30,80,.55),0 8px 16px -8px rgba(0,0,0,.3);cursor:pointer;z-index:12;display:none}
+#sleeve img{display:block;width:100%;height:100%}
+#disc{position:absolute;width:236px;height:236px;z-index:11;display:none;transition:transform .8s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+#disc .spin{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at center,#0c0c0e 0 1.2px,#19191c 1.2px 2.4px);animation:spin 1.8s linear infinite;animation-play-state:paused;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+#disc.play .spin{animation-play-state:running}
+#disc .spin::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.1) 28%,transparent 36% 70%,rgba(255,255,255,.08) 78%,transparent 86%)}
+#disc .lab{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px;border-radius:50%;background:var(--lc,#c33)}
+#disc .lab::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#e9e9ec}
+@keyframes spin{to{transform:rotate(360deg)}}
+#arm{position:absolute;z-index:13;width:0;height:0;opacity:0;transition:opacity .5s;display:none}
+#arm .piv{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+#arm .rod{position:absolute;left:-1.5px;top:0;width:3px;height:112px;background:var(--ink);transform-origin:50% 0;transform:rotate(-8deg);transition:transform .9s var(--ease)}
+#arm .rod::after{content:"";position:absolute;left:-4px;bottom:-9px;width:11px;height:12px;background:var(--ink);border-radius:2px;transform:rotate(-12deg)}
+#arm.play .rod{transform:rotate(27deg)}
+
+#ttl{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s var(--ease);pointer-events:none;z-index:10}
+#ttl.on{opacity:1;transform:none}
+#ttl .ar{font:500 9px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em}
+#ttl h2{font-weight:800;font-size:44px;text-transform:uppercase;line-height:.92;letter-spacing:-.04em;margin:6px 0 8px}
+.narrow #ttl h2{font-size:27px}
+#ttl .meta{font:400 9px "JetBrains Mono",monospace;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+
+#player{width:236px;padding:10px;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:9px;box-shadow:0 12px 30px -12px rgba(60,50,100,.35);opacity:0;transform:translateY(14px);transition:opacity .5s .1s,transform .5s .1s var(--ease);pointer-events:none;z-index:10}
+#player.on{opacity:1;transform:none;pointer-events:auto}
+#player .top{display:flex;gap:9px;align-items:center}
+#player img{width:40px;height:40px;border-radius:3px;flex:none}
+#player .nm{min-width:0;flex:1;font-size:10px}
+#player .nm b,#player .nm span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .nm b{font-weight:600}#player .nm span{color:var(--soft)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.eq i{width:2px;height:100%;background:var(--ink);transform:scaleY(.25);transform-origin:bottom}
+.playing .eq i{animation:eq .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.2s!important}.eq i:nth-child(3){animation-delay:-.45s!important}.eq i:nth-child(4){animation-delay:-.1s!important}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.btns{display:flex;justify-content:center;gap:18px;margin-top:8px}
+.btns button{width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.btns button:hover{background:rgba(23,24,28,.08)}
+.btns svg{width:14px;height:14px;fill:var(--ink)}
+.narrow #player .top{display:none}
+.narrow #player{width:auto}
+#player .pp .pa{display:none}.playing #player .pp .pa{display:block}.playing #player .pp .pl{display:none}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}#disc .spin{animation-duration:1.8s!important}}
+</style>
+</head>
+<body>
+<div id="canvas">
+  <div id="hdr" class="abs">
+    <div class="who"><img alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_091142_4df1dac5-3f19-4814-8d95-b9e4deee83cf.png&w=160&q=88"><div><b>Michael</b><small>⇥&nbsp; Logout</small></div></div>
+    <div class="right">
+      <div class="wx"><svg viewBox="0 0 30 24"><circle cx="19" cy="8" r="4"/><path d="M19 1v1.5M25 8h1.5M12.5 8H11M24 3l-1 1M14 3l1 1"/><path d="M7 21a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5 3.7 3.7 0 0 1-.5 7.5z"/></svg><div><b>18°C</b><small>Little bit cloudy</small></div></div>
+      <div class="clk"><b id="clk">--:--</b><small id="dt"></small></div>
+      <div class="bell"><svg viewBox="0 0 15 17"><path d="M7.5 1.5a4.5 4.5 0 0 0-4.5 4.5c0 4-1.5 5-1.5 5.5h12c0-.5-1.5-1.5-1.5-5.5A4.5 4.5 0 0 0 7.5 1.5zM6 14a1.6 1.6 0 0 0 3 0"/></svg></div>
+    </div>
+  </div>
+  <div id="tog" class="abs"><button id="tWall" class="on">Wall</button><button id="tShelf">Shelf</button></div>
+  <div id="strip" class="abs"><div id="row"></div></div>
+  <div id="hint" class="abs">Pull a record from the shelf</div>
+
+  <div id="shadow"></div>
+  <div id="disc" aria-label="Play record" role="button" tabindex="0"><div class="spin"><div class="lab"></div></div></div>
+  <div id="arm"><div class="piv"></div><div class="rod"></div></div>
+  <div id="sleeve" role="button" aria-label="Put the record back" tabindex="0"><img alt="" id="sImg" draggable="false"></div>
+  <div id="ttl" class="abs"><div class="ar" id="tAr"></div><h2 id="tTi"></h2><div class="meta" id="tMe"></div></div>
+  <div id="player" class="abs">
+    <div class="top"><img id="pImg" alt=""><div class="nm"><b id="pT"></b><span id="pS"></span></div><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+    <div class="btns">
+      <button id="prev" aria-label="Previous"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+      <button id="pp" class="pp" aria-label="Play or pause"><svg class="pl" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><svg class="pa" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+      <button id="next" aria-label="Next"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+    </div>
+  </div>
+  <div id="tip"></div>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const U = n => `https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_${n}.png&w=800&q=85`;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const ILL = [
+    ['Cautionary Bloom','Odessa Vale',2017,'#f2d312','VG+',30,'Moth Season','20261130_090400_76b6c330-8f70-4c36-835d-34f2bb31b76c'],
+    ['Salt Arcade','The Paper Moths',2011,'#d8ccb0','NM',26,'Low Tide Hymn','20261130_091108_3bedfa0b-da92-44d1-88ea-c2f3a8693981'],
+    ['Mesa Hours','Lumen Kato',2019,'#2c8c84','NM',28,'Dry Lightning','20261130_090438_64a26b3b-b0ef-47e6-90e6-d972bca28c84'],
+    ['Slow Orbit','Wren Halloway',2021,'#e7c2c3','M',34,'Apogee','20261130_090504_0e399c06-9148-4e0c-bbd5-5535103f5ca0'],
+    ['Third Summer','Kid Meridian',2016,'#ee4f4d','VG+',24,'Blue Jacket','20261130_090544_acb269ad-4031-4c64-8d4b-ab755b86cec1'],
+    ['Profile in Grey','Imani Rhodes',2014,'#18181a','NM',32,'Upturned','20261130_091343_6b4e429d-c76b-47ba-b24a-32e075a56f13'],
+    ['Kaleido','Sable Arcade',2009,'#d65f2a','VG',19,'Diamond Eyes','20261130_090724_281119a3-bfb3-43e1-b1d9-115c6464875b'],
+    ['Night Swim','Nova Tern',2022,'#222a6c','M',36,'Portal','20261130_090751_d9ffd9d8-0b0c-4024-b6a5-b6eb642138a0'],
+    ['Soft Machines','Halcyon Dept',2018,'#d61f5b','NM',27,'Bloomfilter','20261130_090846_980d0c2a-fb8e-4042-b673-c450a322bbbd'],
+    ['Field Recordings','Marlo Finch',2013,'#b6995c','VG+',22,'Bare Tree','20261130_091235_e3b77c94-f495-40b5-b2bb-949a99ba064a'],
+    ['Red Room','Ottoline',2020,'#c5141d','NM',29,'Eyes Closed','20261130_091006_ee5809cd-2a07-4a43-b98a-09c8250bb061'],
+    ['Static Bloom','Glass Canyon',2015,'#0d0d0f','VG+',25,'Carrier Wave','20261130_091037_9f5d0ca4-8c4a-4348-85da-85a2153b2c61']
+  ].map(a => ({ t: a[0], a: a[1], y: a[2], c: a[3], g: a[4], p: a[5], trk: a[6], img: U(a[7]), ill: true }));
+
+  const PL = 'Harbour Lights|Tessa Quill|#3d6b8e;Paper Planets|Moss & Ivory|#8a9a5b;Good Static|Rue Calder|#e08a2e;Lowlands|The Fennel Club|#5c4a3d;Undertow|Mira Sol|#1f4e5f;Golden Hour Tapes|Bo Lindqvist|#d9a441;After the Parade|June Okafor|#b23a48;Small Engines|Pilot Year|#6c757d;Velvet Static|Anouk Vey|#6a3d9a;Northern Rooms|Hollis Park|#3a5a40;Saltwater Hymns|Dune Choir|#7fb7be;Plain Language|Ada Brandt|#e9e2d0;Long Division|Kestrel Hours|#c1440e;Second Light|Yuki Marrow|#f0a6ca;Night Buses|Tom Ferrant|#14213d;Green Room|Sunday Static|#2a9d8f;Loose Change|Petra Vale|#9c6644;Halfway Houses|The Quiet Sea|#577590;Tangerine Sky|Lola Beck|#f3722c;Open Windows|Arlo Senn|#a7c957;Minor Planets|Odd Numbers|#4a4e69;Paper Tigers|Ines Roux|#e63946;Slow Dissolve|Hana Whit|#cdb4db;Bright Corners|Field Day|#ffb703;Cold Harbour|Elias Rook|#264653;Sugar Glass|Mono Lake|#ff8fab;The Long Way|Cass Arden|#606c38;Quiet Riot Act|Vera Lune|#22223b;Tin Roof|Delta Fold|#bc6c25;Swimmers|Oslo Fern|#48cae4;Homecoming|Nell Travers|#7f5539;Parallels|Atlas Minor|#e5e5e5'.split(';');
+  const TRK = ['Opening Night', 'Glass Hours', 'Slow Dial', 'Afterimage', 'Weather Report', 'Lantern', 'Side A', 'Night Shift'];
+  const GR = ['VG+', 'NM', 'VG', 'M'];
+
+  /* ----- colour helpers ----- */
+  const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const toHex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+  const mix = (c, t, k) => toHex(hex(c).map((v, i) => v + (t[i] - v) * k));
+  const lum = c => { const [r, g, b] = hex(c); return (.299 * r + .587 * g + .114 * b) / 255; };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  function drawCover(al, i) {
+    const c = al.c, dark = lum(c) < .55, tc = dark ? '#f6f3ec' : '#17181c';
+    const alt = dark ? mix(c, [255, 255, 255], .22) : mix(c, [0, 0, 0], .2);
+    let m = '';
+    switch (i % 5) {
+      case 0: for (let r = 30; r <= 160; r += 26) m += `<circle cx="200" cy="235" r="${r}" fill="none" stroke="${alt}" stroke-width="5"/>`; break;
+      case 1: for (let k = -400; k < 800; k += 34) m += `<line x1="${k}" y1="400" x2="${k + 400}" y2="0" stroke="${alt}" stroke-width="12"/>`; break;
+      case 2: m += `<circle cx="200" cy="245" r="85" fill="${alt}"/><rect x="0" y="270" width="400" height="130" fill="${mix(c, dark ? [0, 0, 0] : [255, 255, 255], .25)}"/>`; break;
+      case 3: for (let x = 0; x < 8; x++) for (let y = 0; y < 6; y++) m += `<circle cx="${60 + x * 40}" cy="${150 + y * 40}" r="${3 + ((x * 3 + y * 5) % 7) * 1.5}" fill="${alt}"/>`; break;
+      case 4: for (let k = 0; k < 14; k++) { const h = 30 + ((k * 37) % 11) * 14; m += `<rect x="${40 + k * 24}" y="${300 - h / 2}" width="14" height="${h}" rx="7" fill="${alt}"/>`; } break;
+    }
+    const words = al.t.toUpperCase().split(' '), lines = [];
+    let cur = '';
+    words.forEach(w => { if ((cur + ' ' + w).trim().length > 14) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+    lines.push(cur);
+    const tl = lines.slice(0, 3).map((l, k, a) => `<text x="22" y="${372 - (a.length - 1 - k) * 36}" font-family="Manrope,Helvetica,Arial,sans-serif" font-weight="800" font-size="34" fill="${tc}">${esc(l)}</text>`).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${c}"/>${m}<text x="22" y="40" font-family="Manrope,Helvetica,Arial,sans-serif" font-weight="800" font-size="20" fill="${tc}">${esc(al.a.toUpperCase())}</text><text x="378" y="40" text-anchor="end" font-family="Menlo,monospace" font-size="16" fill="${tc}">${al.y}</text>${tl}</svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  const plain = PL.map((s, i) => { const [t, a, c] = s.split('|'); return { t, a, c, y: 1998 + (i * 3) % 26, g: GR[i % 4], p: 14 + (i * 5) % 23, trk: TRK[i % TRK.length], ill: false, pi: i }; });
+  plain.forEach(al => al.img = drawCover(al, al.pi));
+
+  const shelf = [];
+  { let pi = 0; ILL.forEach((al, g) => { shelf.push(al); const n = g % 3 === 2 ? 2 : 3; for (let k = 0; k < n && pi < plain.length; k++) shelf.push(plain[pi++]); }); while (pi < plain.length) shelf.push(plain[pi++]); }
+
+  /* ----- layout ----- */
+  const W = 1600, H = 893, SP = 18.3, FOOT = 669, LEDGE0 = 420;
+  const canvas = $('#canvas');
+  const B = { l: 240, r: 1265, t: 62, b: 640, w: 1025, cx: 752 };
+  let nVis = 44, off = 0, slotX0 = 420, narrow = false;
+  let focus = 5, pulled = -1, playing = false, view = 'wall';
+
+  const row = $('#row'), strip = $('#strip'), hint = $('#hint'), tog = $('#tog'), hdr = $('#hdr');
+  const sleeve = $('#sleeve'), disc = $('#disc'), arm = $('#arm'), ttl = $('#ttl'), player = $('#player'), shadow = $('#shadow'), tip = $('#tip');
+
+  ILL.forEach((al, i) => {
+    const d = document.createElement('div'); d.className = 'cv';
+    d.innerHTML = `<img alt="${esc(al.t)} by ${esc(al.a)}" src="${al.img}" draggable="false"><div class="cap"><b>${esc(al.a)}</b>${esc(al.t)}<br><span class="soft">${al.y}</span></div>`;
+    d.dataset.i = i; row.appendChild(d);
+  });
+  const covers = [...row.children];
+
+  const spines = shelf.map((al, i) => {
+    const b = document.createElement('button'); b.className = 'sp';
+    const h = 101 + (i * 7) % 11, lean = (((i * 37) % 17) - 8) / 8 * .85, ink = lum(al.c) > .55;
+    b.style.cssText = `height:${h}px;background:${al.c};color:${ink ? '#17181c' : '#f6f3ec'};--r:rotate(${lean}deg);transform:rotate(${lean}deg)`;
+    b.innerHTML = `<span class="tx"><b>${esc(al.t)}</b><i>${esc(al.a)}</i></span><span class="ring"></span>`;
+    b.setAttribute('aria-label', `${al.t} by ${al.a}`);
+    b.dataset.h = h;
+    b.addEventListener('click', () => pull(i));
+    const show = () => { const r = b.getBoundingClientRect(); const cr = canvas.getBoundingClientRect(); const sc = cr.width / W; tip.innerHTML = `<b>${esc(al.t)}</b><span>${esc(al.a)}</span>`; tip.style.left = ((r.left + r.width / 2 - cr.left) / sc) + 'px'; tip.style.top = ((r.top - cr.top) / sc - 4) + 'px'; tip.style.opacity = 1; };
+    b.addEventListener('mouseenter', show); b.addEventListener('focus', show);
+    b.addEventListener('mouseleave', () => tip.style.opacity = 0); b.addEventListener('blur', () => tip.style.opacity = 0);
+    canvas.appendChild(b); return b;
+  });
+
+  function slotOf(i) { return i - off; }
+  function spineGeom(i) { const s = Math.max(0, Math.min(nVis - 1, slotOf(i))); const h = +spines[Math.min(shelf.length - 1, s + off)].dataset.h; return { x: slotX0 + s * SP + 8.7, h, y: FOOT - h / 2 }; }
+
+  function layout() {
+    const vw = innerWidth, vh = innerHeight, s = Math.max(vw / W, vh / H);
+    const ox = (vw - W * s) / 2, oy = (vh - H * s) / 2;
+    canvas.style.transform = `translate(${ox}px,${oy}px) scale(${s})`;
+    const vx0 = -ox / s, vx1 = vx0 + vw / s, vy0 = -oy / s, vy1 = vy0 + vh / s;
+    B.l = Math.max(240, vx0 + 8); B.r = Math.min(1265, vx1 - 8); B.t = Math.max(62, vy0 + 8); B.b = Math.min(640, vy1 - 8);
+    B.w = B.r - B.l; B.cx = (B.l + B.r) / 2;
+    narrow = B.w < 700; canvas.classList.toggle('narrow', narrow);
+    const lx0 = Math.max(LEDGE0, vx0 + 8), lx1 = Math.min(1226, vx1 - 8);
+    nVis = Math.max(1, Math.min(44, Math.floor((lx1 - lx0) / SP)));
+    off = Math.floor((44 - nVis) / 2);
+    slotX0 = lx0 + ((lx1 - lx0) - nVis * SP) / 2 + (nVis === 44 ? 0 : 0);
+    spines.forEach((b, i) => {
+      const sl = slotOf(i), vis = sl >= 0 && sl < nVis;
+      b.style.display = vis ? '' : 'none';
+      if (vis) { b.style.left = (slotX0 + sl * SP + .45) + 'px'; b.style.top = (FOOT - +b.dataset.h) + 'px'; }
+    });
+    shadow.style.left = (slotX0 - 6) + 'px'; shadow.style.width = (nVis * SP + 12) + 'px'; shadow.style.top = (FOOT - 4) + 'px';
+    Object.assign(hdr.style, { left: B.l + 28 + 'px', right: W - B.r + 28 + 'px', top: B.t + 22 + 'px' });
+    Object.assign(tog.style, { left: B.cx + 'px', top: B.t + 26 + 'px', transform: 'translateX(-50%)' });
+    Object.assign(strip.style, { left: B.l + 'px', top: B.t + 158 - 44 + 'px', width: B.w + 'px', height: 250 + 'px' });
+    Object.assign(hint.style, { left: B.cx + 'px', top: FOOT - 138 + 'px', transform: 'translateX(-50%)' });
+    Object.assign(ttl.style, { left: B.l + 28 + 'px', top: 'auto', bottom: (H - 548) + 'px', maxWidth: narrow ? B.w * .58 + 'px' : '310px', transform: '' });
+    Object.assign(player.style, { right: W - B.r + 28 + 'px', top: 'auto', bottom: (H - 548) + 'px' });
+    placeFocus(true);
+    if (pulled >= 0) placePulled();
+  }
+
+  function placeFocus(instant) {
+    const tx = B.w / 2 - (focus * 129 + 82);
+    if (instant) { row.style.transition = 'none'; }
+    row.style.transform = `translateX(${tx}px)`;
+    covers.forEach((c, i) => c.classList.toggle('f', i === focus));
+    if (instant) requestAnimationFrame(() => row.style.transition = '');
+  }
+  function step(d) { focus = Math.max(0, Math.min(11, focus + d)); placeFocus(); }
+
+  /* ----- drag / wheel / click on covers ----- */
+  let drag = null, moved = false, lastWheel = 0;
+  strip.addEventListener('pointerdown', e => { drag = { x: e.clientX, f: focus }; moved = false; strip.classList.add('drag'); strip.setPointerCapture(e.pointerId); });
+  strip.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = (e.clientX - drag.x) / (canvas.getBoundingClientRect().width / W);
+    if (Math.abs(dx) > 5) moved = true;
+    const f = Math.max(0, Math.min(11, drag.f - Math.round(dx / 129)));
+    if (f !== focus) { focus = f; placeFocus(); }
+  });
+  const end = () => { drag = null; strip.classList.remove('drag'); };
+  strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', end);
+  covers.forEach((c, i) => c.addEventListener('click', () => {
+    if (moved) return;
+    if (i === focus) pull(shelf.indexOf(ILL[i])); else { focus = i; placeFocus(); }
+  }));
+  addEventListener('wheel', e => {
+    if (view !== 'wall') return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const now = performance.now();
+    if (Math.abs(d) < 6 || now - lastWheel < 320) return;
+    lastWheel = now; step(d > 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ----- header clock ----- */
+  function clock() {
+    const d = new Date();
+    $('#clk').textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const wd = d.toLocaleDateString('en-GB', { weekday: 'long' }), dm = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    $('#dt').textContent = `${wd} ${dm}`;
+  }
+  clock(); setInterval(clock, 15000);
+
+  /* ----- pull / put back ----- */
+  const D = n => rm ? 1 : n;
+  let anim = null, busy = false;
+  function sleeveBox() { return { x: B.cx - 30 - 130, y: B.t + 143, cx: B.cx - 30, cy: B.t + 143 + 130 }; }
+  function placePulled() {
+    const s = sleeveBox();
+    Object.assign(sleeve.style, { left: s.x + 'px', top: s.y + 'px' });
+    Object.assign(disc.style, { left: s.cx - 118 + 'px', top: s.cy - 118 + 'px' });
+    Object.assign(arm.style, { left: s.cx + 270 + 'px', top: s.cy - 92 + 'px' });
+  }
+  function fill(al) {
+    $('#sImg').src = al.img; $('#pImg').src = al.img;
+    disc.style.setProperty('--lc', mix(al.c, [0, 0, 0], .1));
+    $('#tAr').textContent = al.a; $('#tTi').textContent = al.t;
+    $('#tMe').textContent = `${al.g} · LP · €${al.p} · ${al.y}`;
+    $('#pT').textContent = `${al.t} · ${al.a}`; $('#pS').textContent = al.trk;
+  }
+  function setView(v) { view = v; $('#tWall').classList.toggle('on', v === 'wall'); $('#tShelf').classList.toggle('on', v === 'shelf'); }
+
+  function pull(i) {
+    if (busy) return;
+    const swap = pulled >= 0 && pulled !== i;
+    if (pulled === i) return;
+    if (swap) { spines[pulled].classList.remove('out'); stop(); disc.style.transition = 'none'; disc.style.transform = 'none'; arm.style.opacity = 0; }
+    pulled = i; busy = true;
+    fill(shelf[i]); setView('shelf'); placePulled();
+    strip.classList.add('away'); hint.style.opacity = 0;
+    spines[i].classList.add('out');
+    const g = spineGeom(i), s = sleeveBox();
+    sleeve.style.display = 'block'; disc.style.display = 'block'; arm.style.display = 'block';
+    disc.style.transition = 'none'; disc.style.transform = 'none'; disc.classList.remove('play'); arm.classList.remove('play');
+    const dx = g.x - s.cx, dy = (FOOT - 34 - g.h / 2) - s.cy, sx = 17.4 / 260, sy = g.h / 260;
+    anim = sleeve.animate([
+      { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})`, filter: 'brightness(.7)', offset: 0 },
+      { transform: `translate(${dx * .35}px,${dy * .35}px) scale(.27,.9)`, filter: 'brightness(.85)', offset: .45 },
+      { transform: 'none', filter: 'brightness(1)', offset: 1 }
+    ], { duration: D(820), easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'both' });
+    anim.finished.then(() => {
+      sleeve.style.transform = 'none'; anim.cancel(); anim = null;
+      disc.style.transition = ''; requestAnimationFrame(() => { disc.style.transform = 'translateX(128px)'; });
+      arm.style.opacity = 1; ttl.classList.add('on'); player.classList.add('on');
+      busy = false;
+    }).catch(() => { busy = false; });
+  }
+
+  function putBack() {
+    if (pulled < 0 || busy) return;
+    busy = true; stop();
+    const i = pulled, g = spineGeom(i), s = sleeveBox();
+    disc.style.transform = 'none'; arm.style.opacity = 0; ttl.classList.remove('on'); player.classList.remove('on');
+    setTimeout(() => {
+      const dx = g.x - s.cx, dy = (FOOT - 34 - g.h / 2) - s.cy;
+      const a = sleeve.animate([
+        { transform: 'none', filter: 'brightness(1)', offset: 0 },
+        { transform: `translate(${dx * .35}px,${dy * .35}px) scale(.27,.9)`, filter: 'brightness(.85)', offset: .55 },
+        { transform: `translate(${dx}px,${dy}px) scale(${17.4 / 260},${g.h / 260})`, filter: 'brightness(.7)', offset: 1 }
+      ], { duration: D(520), easing: 'cubic-bezier(.5,0,.7,.3)', fill: 'both' });
+      spines[i].classList.remove('out');
+      a.finished.then(() => {
+        a.cancel(); sleeve.style.display = disc.style.display = arm.style.display = 'none';
+        pulled = -1; busy = false; setView('wall'); strip.classList.remove('away'); hint.style.opacity = 1;
+      });
+    }, D(220));
+  }
+
+  function nav(d) {
+    if (pulled < 0 || busy) return;
+    let sl = slotOf(pulled) + d; sl = (sl + nVis) % nVis;
+    pull(sl + off);
+  }
+
+  /* ----- sound ----- */
+  let ac, master, nodes = [], tmr = null;
+  function start() {
+    if (playing) return;
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    ac.resume();
+    master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+    master.gain.linearRampToValueAtTime(.5, ac.currentTime + 1.2);
+    const idx = pulled, root = 196 * Math.pow(2, (idx % 12) / 12), bpm = 62 + (idx * 7) % 30;
+    // crackle
+    const len = ac.sampleRate * 3, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let k = 0; k < len; k++) d[k] = Math.random() < .0008 ? (Math.random() * 2 - 1) * .9 : (Math.random() * 2 - 1) * .01;
+    const cr = ac.createBufferSource(); cr.buffer = buf; cr.loop = true;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = .6;
+    const cg = ac.createGain(); cg.gain.value = .4; cr.connect(bp).connect(cg).connect(master); cr.start(); nodes.push(cr);
+    // pad
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+    const pg = ac.createGain(); pg.gain.value = .07; lp.connect(pg).connect(master);
+    [0, 4, 7].forEach(st => { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = root / 2 * Math.pow(2, st / 12); o.connect(lp); o.start(); nodes.push(o); });
+    // arpeggio
+    const sc = [0, 2, 4, 7, 9, 12]; let n = idx % 6, dir = 1, beat = 0;
+    const note = () => {
+      const f = root * Math.pow(2, sc[n] / 12), t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+      o.connect(g).connect(master); o.start(t); o.stop(t + 1.2);
+      beat++; if (beat % 5 === 0) dir = -dir; n = (n + dir + 6) % 6; if (beat % 7 === 0) n = (n + 2) % 6;
+    };
+    tmr = setInterval(note, 60000 / bpm / 2); note();
+    playing = true; syncPlay();
+  }
+  function stop() {
+    if (tmr) { clearInterval(tmr); tmr = null; }
+    if (ac && master) { const m = master, ns = nodes; m.gain.cancelScheduledValues(ac.currentTime); m.gain.setValueAtTime(m.gain.value, ac.currentTime); m.gain.linearRampToValueAtTime(0, ac.currentTime + .25); setTimeout(() => { ns.forEach(o => { try { o.stop(); } catch (e) {} }); m.disconnect(); }, 320); }
+    nodes = []; playing = false; syncPlay();
+  }
+  function syncPlay() { disc.classList.toggle('play', playing); arm.classList.toggle('play', playing); canvas.classList.toggle('playing', playing); }
+  const toggle = () => { if (pulled < 0 || busy) return; playing ? stop() : start(); };
+
+  /* ----- wiring ----- */
+  sleeve.addEventListener('click', putBack);
+  disc.addEventListener('click', toggle);
+  $('#pp').addEventListener('click', toggle);
+  $('#prev').addEventListener('click', () => nav(-1));
+  $('#next').addEventListener('click', () => nav(1));
+  $('#tWall').addEventListener('click', putBack);
+  $('#tShelf').addEventListener('click', () => { if (pulled < 0) pull(shelf.indexOf(ILL[focus])); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') putBack();
+    else if (e.key === ' ' && pulled >= 0) { e.preventDefault(); toggle(); }
+    else if (e.key === 'ArrowLeft') pulled >= 0 ? nav(-1) : step(-1);
+    else if (e.key === 'ArrowRight') pulled >= 0 ? nav(1) : step(1);
+  });
+  addEventListener('resize', layout);
+  layout();
+})();
+</script>
+</body>
+</html>

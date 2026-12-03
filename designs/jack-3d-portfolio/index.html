@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack -- 3D Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0C0C0C;font-family:'Kanit',sans-serif;color:#D7E2EA}
+body{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.main{background:#0C0C0C;overflow-x:clip}
+.hero-heading{background:linear-gradient(180deg,#646973 0%,#BBCCD7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.fi{opacity:0;transform:translate(var(--x,0),var(--y,30px));transition:opacity var(--d,.7s) cubic-bezier(.25,.1,.25,1) var(--dl,0s),transform var(--d,.7s) cubic-bezier(.25,.1,.25,1) var(--dl,0s)}
+.fi.in{opacity:1;transform:none}
+.sec-h{font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.025em;text-align:center;font-size:clamp(3rem,12vw,160px)}
+
+/* contact button */
+.cbtn{display:inline-block;border-radius:999px;background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);box-shadow:0 4px 4px rgba(181,1,167,.25),4px 4px 12px #7721B1 inset;outline:2px solid #fff;outline-offset:-3px;color:#fff;font-weight:500;text-transform:uppercase;letter-spacing:.1em;padding:12px 32px;font-size:.75rem;cursor:pointer;border:0}
+@media(min-width:640px){.cbtn{padding:14px 40px;font-size:.875rem}}
+@media(min-width:768px){.cbtn{padding:16px 48px;font-size:1rem}}
+
+/* hero */
+.hero{position:relative;height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+.nav{display:flex;justify-content:space-between;padding:24px 24px 0;text-transform:uppercase;letter-spacing:.05em;font-weight:500;color:#D7E2EA;font-size:.875rem}
+.nav a{transition:opacity .2s}.nav a:hover{opacity:.7}
+.hwrap{overflow:hidden}
+.hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:1;white-space:nowrap;width:100%;text-align:center;font-size:14vw;margin-top:24px}
+.bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding:0 24px 28px}
+.bottom p{color:#D7E2EA;font-weight:300;text-transform:uppercase;letter-spacing:.025em;line-height:1.2;font-size:clamp(.75rem,1.4vw,1.5rem);max-width:160px}
+.portrait{position:absolute;left:50%;transform:translateX(-50%);z-index:10;top:50%;margin-top:0}
+.portrait .mg{will-change:transform}
+.portrait img{width:280px;height:auto}
+.pwrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10}
+@media(min-width:640px){
+  .nav{padding:32px 40px 0;font-size:1.1rem}.nav{font-size:1.125rem}
+  .hero h1{font-size:15vw;margin-top:16px}
+  .bottom{padding:0 40px 32px}.bottom p{max-width:220px}
+  .pwrap{top:auto;bottom:0;transform:translateX(-50%)}.pwrap img{width:360px}
+}
+@media(min-width:768px){.nav{padding:32px 40px 0}.hero h1{font-size:16vw;margin-top:-20px}.bottom{padding:0 40px 40px}.bottom p{max-width:260px}.pwrap img{width:440px}}
+@media(min-width:1024px){.nav{font-size:1.4rem}.hero h1{font-size:17.5vw}.pwrap img{width:520px}}
+.pwrap img{width:280px}
+@media(min-width:640px){.pwrap img{width:360px}}@media(min-width:768px){.pwrap img{width:440px}}@media(min-width:1024px){.pwrap img{width:520px}}
+
+/* marquee */
+.marq{background:#0C0C0C;padding:96px 0 40px;overflow:hidden}
+@media(min-width:640px){.marq{padding-top:128px}}@media(min-width:768px){.marq{padding-top:160px}}
+.mrow{display:flex;gap:12px;width:max-content;will-change:transform}
+.mrow+.mrow{margin-top:12px}
+.mrow img{width:420px;height:270px;border-radius:16px;object-fit:cover;flex:none}
+
+/* about */
+.about{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px;gap:64px;text-align:center}
+@media(min-width:640px){.about{padding:80px 32px;gap:80px}}@media(min-width:768px){.about{padding:80px 40px;gap:96px}}
+.deco{position:absolute}
+.d1{width:120px;top:4%;left:1%}.d2{width:100px;bottom:8%;left:3%}.d3{width:120px;top:4%;right:1%}.d4{width:130px;bottom:8%;right:3%}
+@media(min-width:640px){.d1{width:160px;left:2%}.d2{width:140px;left:6%}.d3{width:160px;right:2%}.d4{width:170px;right:6%}}
+@media(min-width:768px){.d1{width:210px;left:4%}.d2{width:180px;left:10%}.d3{width:210px;right:4%}.d4{width:220px;right:10%}}
+.deco img{width:100%;height:auto}
+.atext{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:40px}
+@media(min-width:640px){.atext{gap:56px}}@media(min-width:768px){.atext{gap:64px}}
+.atext p{color:#D7E2EA;font-weight:500;line-height:1.625;max-width:560px;font-size:clamp(1rem,2vw,1.35rem)}
+.ch{opacity:.2;transition:opacity .15s linear}
+
+/* services */
+.serv{background:#fff;color:#0C0C0C;border-radius:40px 40px 0 0;padding:80px 20px;position:relative}
+@media(min-width:640px){.serv{border-radius:50px 50px 0 0;padding:96px 32px}}@media(min-width:768px){.serv{border-radius:60px 60px 0 0;padding:128px 40px}}
+.serv .sec-h{color:#0C0C0C;margin-bottom:64px}
+@media(min-width:640px){.serv .sec-h{margin-bottom:80px}}@media(min-width:768px){.serv .sec-h{margin-bottom:112px}}
+.slist{max-width:64rem;margin:0 auto}
+.sitem{display:flex;gap:24px;align-items:flex-start;padding:32px 0;border-top:1px solid rgba(12,12,12,.15)}
+.sitem:last-child{border-bottom:1px solid rgba(12,12,12,.15)}
+@media(min-width:640px){.sitem{padding:40px 0;gap:40px}}@media(min-width:768px){.sitem{padding:48px 0}}
+.num{font-weight:900;font-size:clamp(3rem,10vw,140px);line-height:1;color:#0C0C0C;flex:none}
+.sitem h3{font-weight:500;text-transform:uppercase;font-size:clamp(1rem,2.2vw,2.1rem);margin-bottom:12px}
+.sitem p{font-weight:300;line-height:1.625;max-width:42rem;font-size:clamp(.85rem,1.6vw,1.25rem);opacity:.6}
+
+/* projects */
+.proj{background:#0C0C0C;border-radius:40px 40px 0 0;position:relative;z-index:10;margin-top:-40px;padding:80px 20px 120px}
+@media(min-width:640px){.proj{border-radius:50px 50px 0 0;margin-top:-48px;padding:96px 32px 120px}}@media(min-width:768px){.proj{border-radius:60px 60px 0 0;margin-top:-56px;padding:128px 40px 120px}}
+.proj .sec-h{margin-bottom:64px}
+#plist .card{margin-bottom:45vh}
+#plist .card:last-child{margin-bottom:0}
+.card{position:sticky;top:96px;border:2px solid #D7E2EA;background:#0C0C0C;padding:16px;border-radius:40px;transform-origin:top center;will-change:transform}
+@media(min-width:640px){.card{padding:24px;border-radius:50px}}
+@media(min-width:768px){.card{top:128px;padding:32px;border-radius:60px}}
+.ctop{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px;justify-content:space-between}
+.ctop .l{display:flex;align-items:center;gap:20px}
+.ctop .num{color:#D7E2EA}
+.ctop small{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;opacity:.6;font-weight:300}
+.ctop h3{font-weight:500;text-transform:uppercase;font-size:clamp(1rem,2.2vw,2.1rem)}
+.lbtn{border:2px solid #D7E2EA;color:#D7E2EA;border-radius:999px;padding:12px 32px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:.875rem;transition:background .2s}
+.lbtn:hover{background:rgba(215,226,234,.1)}
+@media(min-width:640px){.lbtn{padding:14px 40px;font-size:1rem}}
+.grid{display:grid;grid-template-columns:40fr 60fr;gap:12px}
+.grid .c{display:flex;flex-direction:column;gap:12px}
+.grid img{width:100%;object-fit:cover;border-radius:40px}
+@media(min-width:640px){.grid img{border-radius:50px}}@media(min-width:768px){.grid img{border-radius:60px}}
+.i1{height:clamp(130px,16vw,230px)}.i2{height:clamp(160px,22vw,340px)}.i3{height:calc(clamp(130px,16vw,230px) + clamp(160px,22vw,340px) + 12px)}
+</style>
+</head>
+<body>
+<div class="main">
+
+<section class="hero">
+  <nav class="nav fi" style="--y:-20px;--dl:0s"><a href="#about">About</a><a href="#services">Price</a><a href="#projects">Projects</a><a href="#about">Contact</a></nav>
+  <div class="hwrap fi" style="--y:40px;--dl:.15s"><h1 class="hero-heading">Hi, i&apos;m jack</h1></div>
+  <div class="bottom">
+    <p class="fi" style="--y:20px;--dl:.35s">a 3d creator driven by crafting striking and unforgettable projects</p>
+    <div class="fi" style="--y:20px;--dl:.5s"><a class="cbtn" href="#about">Contact Me</a></div>
+  </div>
+  <div class="pwrap"><div class="fi" style="--y:30px;--dl:.6s"><div class="mg" id="magnet"><img alt="Jack" src="https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png"></div></div></div>
+</section>
+
+<section class="marq" id="marq">
+  <div class="mrow" id="row1"></div>
+  <div class="mrow" id="row2"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="deco d1 fi" style="--x:-80px;--y:0px;--d:.9s;--dl:.1s"><img alt="" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"></div>
+  <div class="deco d2 fi" style="--x:-80px;--y:0px;--d:.9s;--dl:.25s"><img alt="" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"></div>
+  <div class="deco d3 fi" style="--x:80px;--y:0px;--d:.9s;--dl:.15s"><img alt="" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"></div>
+  <div class="deco d4 fi" style="--x:80px;--y:0px;--d:.9s;--dl:.3s"><img alt="" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"></div>
+  <div class="atext">
+    <h2 class="sec-h hero-heading fi">About me</h2>
+    <p id="atext">With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!</p>
+  </div>
+  <a class="cbtn" href="#about" style="position:relative;z-index:2">Contact Me</a>
+</section>
+
+<section class="serv" id="services">
+  <h2 class="sec-h fi">Services</h2>
+  <div class="slist" id="slist"></div>
+</section>
+
+<section class="proj" id="projects">
+  <h2 class="sec-h hero-heading fi">Project</h2>
+  <div id="plist"></div>
+</section>
+
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* FadeIn */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '50px' });
+  const watch = () => document.querySelectorAll('.fi:not(.in)').forEach(el => io.observe(el));
+
+  /* marquee */
+  const G = ['space-voyage-preview-eECLH3Yc', 'codenest-preview-Cgppc2qV', 'vex-ventures-preview-BczMFIiw', 'stellar-ai-v2-preview-DjvxjG3C', 'asme-preview-B_nGDnTP', 'transform-data-preview-Cx5OU29N', 'vitara-preview-Cjz2QYyU', 'terra-preview-BFjrCr7T', 'skyelite-preview-DHaZIgUv', 'aethera-preview-DknSlcTa', 'designpro-preview-D8c5_een', 'stellar-ai-preview-D3HL6bw1', 'xportfolio-preview-D4A8maiC', 'orbit-web3-preview-BXt4OttD', 'nexora-preview-cx5HmUgo', 'evr-ventures-preview-DZxeVFEX', 'planet-orbit-preview-DWAP8Z1P', 'new-era-preview-CocuDUm9', 'wealth-preview-B70idl_u', 'luminex-preview-CxOP7ce6', 'celestia-preview-0yO3jXO8'].map(n => `https://motionsites.ai/assets/hero-${n}.gif`);
+  const fill = (el, list) => { for (let k = 0; k < 3; k++) list.forEach(u => { const i = document.createElement('img'); i.src = u; i.alt = ''; i.loading = 'lazy'; el.appendChild(i); }); };
+  const r1 = $('#row1'), r2 = $('#row2'); fill(r1, G.slice(0, 11)); fill(r2, G.slice(11));
+  const marq = $('#marq');
+  function marqueeScroll() {
+    const top = marq.getBoundingClientRect().top + scrollY, off = (scrollY - top + innerHeight) * .3;
+    r1.style.transform = `translateX(${off - 200}px)`; r2.style.transform = `translateX(${-(off - 200)}px)`;
+  }
+
+  /* magnet */
+  const mg = $('#magnet'), PAD = 150, STR = 3; let active = false;
+  addEventListener('pointermove', e => {
+    if (matchMedia('(pointer:coarse)').matches) return;
+    const r = mg.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = Math.abs(cx - e.clientX), dy = Math.abs(cy - e.clientY);
+    if (dx < r.width / 2 + PAD && dy < r.height / 2 + PAD) { active = true; mg.style.transition = 'transform .3s ease-out'; mg.style.transform = `translate3d(${(e.clientX - cx) / STR}px,${(e.clientY - cy) / STR}px,0)`; }
+    else if (active) { active = false; mg.style.transition = 'transform .6s ease-in-out'; mg.style.transform = 'translate3d(0,0,0)'; }
+  });
+
+  /* animated text */
+  const at = $('#atext'), txt = at.textContent; at.textContent = '';
+  const chars = [...txt].map(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; at.appendChild(s); return s; });
+  function textScroll() {
+    const r = at.getBoundingClientRect(), vh = innerHeight;
+    const start = vh * .8, end = vh * .2; // 'start 0.8' -> 'end 0.2'
+    const p = clamp((start - r.top) / ((start - end) + r.height));
+    const n = chars.length;
+    chars.forEach((c, i) => { const a = i / n, b = (i + 1) / n; c.style.opacity = rm ? 1 : .2 + .8 * clamp((p - a) / (b - a)); });
+  }
+
+  /* services */
+  const S = [['3D Modeling', 'Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations.'], ['Rendering', 'High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life.'], ['Motion Design', 'Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences.'], ['Branding', 'Crafting cohesive visual identities — from logos to full brand systems — that communicate a clear and memorable presence.'], ['Web Design', 'Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience.']];
+  S.forEach((s, i) => { const d = document.createElement('div'); d.className = 'sitem fi'; d.style.setProperty('--dl', i * .1 + 's'); d.innerHTML = `<div class="num">0${i + 1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div>`; $('#slist').appendChild(d); });
+
+  /* projects */
+  const U = id => `https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_${id}.png&w=1280&q=85`;
+  const P = [
+    ['Client', 'Nextlevel Studio', ['20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db', '20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8', '20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327']],
+    ['Personal', 'Aura Brand Identity', ['20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f', '20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1', '20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea']],
+    ['Client', 'Solaris Digital', ['20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f', '20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b', '20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee']]
+  ];
+  const cards = P.map((p, i) => {
+    const w = document.createElement('div'); w.className = 'pc';
+    w.innerHTML = `<div class="card" style="top:calc(var(--top,96px) + ${i * 28}px)"><div class="ctop"><div class="l"><div class="num">0${i + 1}</div><div><small>${p[0]}</small><h3>${p[1]}</h3></div></div><a class="lbtn" href="#">Live Project</a></div><div class="grid"><div class="c"><img class="i1" loading="lazy" alt="" src="${U(p[2][0])}"><img class="i2" loading="lazy" alt="" src="${U(p[2][1])}"></div><div class="c"><img class="i3" loading="lazy" alt="" src="${U(p[2][2])}"></div></div></div>`;
+    $('#plist').appendChild(w); return w;
+  });
+  const setTop = () => document.querySelectorAll('.card').forEach(c => c.style.setProperty('--top', (innerWidth >= 768 ? 128 : 96) + 'px'));
+  setTop(); addEventListener('resize', setTop);
+  function stack() {
+    const plist = $('#plist'), r = plist.getBoundingClientRect(), total = r.height - innerHeight * .15;
+    const prog = clamp((innerHeight * .2 - r.top) / Math.max(1, total - innerHeight * .2));
+    cards.forEach((w, i) => {
+      const target = 1 - (cards.length - 1 - i) * .03, start = i / cards.length;
+      const k = clamp((prog - start) / (1 - start));
+      w.style.transform = `scale(${rm ? 1 : 1 - (1 - target) * k})`;
+    });
+  }
+  $('#plist').querySelectorAll('.lbtn').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+  let ticking = false;
+  const upd = () => { marqueeScroll(); textScroll(); stack(); ticking = false; };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener('resize', upd);
+  watch(); upd();
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t && a.getAttribute('href') !== '#') { e.preventDefault(); t.scrollIntoView({ behavior: rm ? 'auto' : 'smooth' }); } }));
+})();
+</script>
+</body>
+</html>

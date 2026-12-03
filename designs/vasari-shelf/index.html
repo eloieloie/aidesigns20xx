@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leon Vasari — Filmography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@500;600&display=swap">
+<script>
+(function(){
+  var jp='戻るすべて閉じる開く監督作品映画を見る年〜静かな谷青の刻塩の川最後の夏緑の道灰の正午観察者落ちた鳥嵐の灯長い潮静かな戦争赤い扉’ ',
+      sc='莱昂·瓦萨里';
+  [['Noto+Sans+JP:wght@500',jp],['Noto+Serif+SC:wght@700',sc]].forEach(function(f){
+    var l=document.createElement('link');l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family='+f[0]+'&text='+encodeURIComponent(f[1])+'&display=swap';
+    document.head.appendChild(l);
+  });
+})();
+</script>
+<style>
+:root{
+  --paper:#EDEBE6;--sheet:#F4F2ED;--ink:#141414;--muted:#6D6A63;--cobalt:#1F3FB0;--rule:rgba(20,20,20,.9);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --H:min(46vh,31vw);
+  --sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+@media (pointer:fine){html,body,button,a{cursor:none}}
+.lbl{font:600 10.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.box{display:inline-flex;align-items:center;height:21px;padding:0 8px;border:1px solid var(--rule)}
+
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .22 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+
+/* top bar */
+.top{position:fixed;z-index:20;left:0;right:0;top:0;height:84px;padding:0 32px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.top .l{justify-self:start}.top .r{justify-self:end}
+.logo{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--cobalt)}
+.logo b{font:700 22px/1 "Noto Serif SC",serif;letter-spacing:.04em}
+.logo span{font:600 9px/1 var(--sans);letter-spacing:.34em;padding-left:.34em}
+
+/* tabs */
+.tabs{position:fixed;z-index:20;left:50%;top:calc(50% - var(--H)/2 - 86px);transform:translateX(-50%);display:flex}
+.tabs .ind{position:absolute;left:0;top:0;height:23px;width:0;background:var(--cobalt);transition:width .6s var(--ease),transform .6s var(--ease)}
+.tabs button{position:relative;height:23px;padding:0 11px;border:1px solid var(--rule);margin-left:-1px;white-space:nowrap;transition:color .45s}
+.tabs button:first-of-type{margin-left:0}
+.tabs button.on{color:#fff}
+
+/* shelf */
+.shelf{position:fixed;z-index:10;left:0;right:0;top:calc(50% - var(--H)/2 - 40px);height:calc(var(--H) + 80px);perspective:2200px;perspective-origin:50% 50%;touch-action:pan-y}
+.stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tape{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;top:calc(var(--H)/-2);height:var(--H);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px;background-repeat:no-repeat}
+.face::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);border-radius:inherit;pointer-events:none}
+.sp{width:var(--ws);left:calc(var(--ws)/-2);transform:translateZ(calc(var(--d)/2))}
+.cv{width:var(--d);left:calc(var(--d)/-2);transform:rotateY(90deg) translateZ(calc(var(--ws)/2));box-shadow:0 30px 60px -28px rgba(20,16,10,.55)}
+
+.ring{position:fixed;z-index:30;width:42px;height:42px;margin:-21px 0 0 -21px;border:1px solid var(--cobalt);border-radius:50%;background:rgba(237,235,230,.75);display:grid;place-items:center;transform:scale(0)}
+.ring svg{width:12px;height:12px;fill:var(--cobalt);margin-left:2px}
+
+/* caption */
+.cap{position:fixed;z-index:20;left:50%;top:calc(50% + var(--H)/2 + 30px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none}
+.cl{display:grid;overflow:hidden;width:min(92vw,760px);text-align:center;justify-items:center}
+.cl>span{grid-area:1/1;display:block;width:100%}
+.cl.t{font:400 31px/1.12 var(--serif);letter-spacing:-.01em;padding-bottom:3px}
+.cl.s{font:500 10.5px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--cobalt)}
+.cl.y{font:500 11px/1.4 var(--sans);letter-spacing:.08em}
+.arr{position:fixed;z-index:20;top:calc(50% + var(--H)/2 + 40px);width:44px;height:44px;display:grid;place-items:center}
+.arr svg{width:18px;height:10px;fill:none;stroke:currentColor;stroke-width:1.2}
+.arr.p{left:20px}.arr.n{right:20px}
+.foot{position:fixed;z-index:20;left:32px;right:32px;bottom:26px;display:flex;justify-content:space-between}
+.foot a{margin-left:0}
+
+/* cursor */
+.cur{position:fixed;z-index:100;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;pointer-events:none;display:none}
+@media (pointer:fine){.cur{display:block}}
+.cur .rg{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:50%;transition:transform .5s var(--ease),background-color .4s var(--ease),border-color .4s var(--ease)}
+.cur .dt{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--ink);transition:transform .4s var(--ease)}
+.cur .tx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:600 10px/1.25 var(--sans);letter-spacing:.1em;color:#fff;transform:scale(0);transition:transform .45s var(--ease)}
+.cur.spine .rg{transform:scale(.72)}
+.cur.btn .rg{transform:scale(.55)}.cur.btn .dt{transform:scale(0)}
+.cur.open .rg{transform:scale(1.75);background:var(--cobalt);border-color:var(--cobalt)}.cur.open .dt{transform:scale(0)}.cur.open .tx{transform:scale(1)}
+
+/* detail */
+.detail{position:fixed;z-index:60;inset:0;background:var(--sheet);visibility:hidden;display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:110px 6vw 56px 7vw}
+.detail .logo{position:absolute;left:0;right:0;top:0;height:84px;justify-content:center}
+.detail .close{position:absolute;left:32px;top:31px;z-index:2}
+.dl{align-self:center;max-width:520px;display:flex;flex-direction:column;gap:18px;justify-self:end;width:100%}
+.dm{overflow:hidden}.dm>*{display:block;will-change:transform}
+.dm .sub{color:var(--cobalt)}
+.dm h2{font:400 clamp(44px,5.4vw,84px)/1 var(--serif);letter-spacing:-.025em;padding-bottom:.08em}
+.dm .meta{color:var(--muted)}
+.dm p{font:400 17px/1.5 var(--serif);max-width:42ch}
+.dm .cred{font:italic 400 15px/1.4 var(--serif);color:var(--muted)}
+.watch{display:inline-flex;align-items:center;height:44px;padding:0 20px;border:1px solid var(--cobalt);color:var(--cobalt);margin-top:10px}
+.dr{align-self:center;justify-self:start;height:min(100%,78vh);aspect-ratio:474/900}
+.dr svg{display:block;height:100%;width:auto}
+
+@media (max-width:767px){
+  :root{--H:min(60vw,40svh)}
+  .top{height:64px;padding:0 16px}.top .r{display:none}.top .lbl{font-size:9px}
+  .logo b{font-size:17px}.logo span{font-size:7.5px}
+  .tabs{top:calc(50% - var(--H)/2 - 70px)}.tabs button{padding:0 7px;font-size:9px}
+  .cl.t{font-size:24px}.arr.p{left:6px}.arr.n{right:6px}
+  .foot{left:16px;right:16px;bottom:18px}.foot .lbl{font-size:9px}
+  .detail{display:flex;flex-direction:column;overflow-y:auto;padding:84px 22px 40px;gap:24px}
+  .detail .logo{height:64px}.detail .close{left:16px;top:21px}
+  .dr{order:-1;height:46svh;align-self:center;flex:none}
+  .dl{align-self:stretch;justify-self:auto}
+  .dm h2{font-size:42px}.dm p{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="top">
+  <a class="l lbl box" href="#" id="back">Back / 戻る</a>
+  <div class="logo"><b>莱昂·瓦萨里</b><span>LEON VASARI</span></div>
+  <div class="r lbl">Career 1958年〜1989年</div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Decades"><i class="ind" id="ind"></i>
+  <button class="lbl" data-d="all">All / すべて</button><button class="lbl" data-d="1950">1950s</button><button class="lbl" data-d="1960">1960s</button><button class="lbl" data-d="1970">1970s</button><button class="lbl" data-d="1980">1980s</button>
+</nav>
+
+<section class="shelf" id="shelf" aria-label="Filmography shelf"><div class="stage" id="stage"></div></section>
+<button class="ring" id="ring" aria-label="Open film"><svg viewBox="0 0 12 12"><path d="M1 0 12 6 1 12z"/></svg></button>
+
+<div class="cap" id="cap" aria-live="polite"><div class="cl t" id="cT"></div><div class="cl s" id="cS"></div><div class="cl y" id="cY"></div></div>
+<button class="arr p" id="prev" aria-label="Previous film"><svg viewBox="0 0 18 10"><path d="M5 1 1 5l4 4M1 5h16"/></svg></button>
+<button class="arr n" id="next" aria-label="Next film"><svg viewBox="0 0 18 10"><path d="M13 1l4 4-4 4M17 5H1"/></svg></button>
+<footer class="foot lbl"><span>© Leon Vasari. All rights reserved.</span><span><a href="#">FB</a> / <a href="#">TW</a></span></footer>
+
+<div class="cur" id="cur"><i class="rg"></i><i class="dt"></i><span class="tx">OPEN<br>開く</span></div>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Film detail">
+  <div class="logo"><b>莱昂·瓦萨里</b><span>LEON VASARI</span></div>
+  <button class="close lbl box" id="close">Close / 閉じる</button>
+  <div class="dl">
+    <div class="dm"><span class="sub lbl" id="dSub"></span></div>
+    <div class="dm"><h2 id="dTi"></h2></div>
+    <div class="dm"><span class="meta lbl" id="dMe"></span></div>
+    <div class="dm"><p id="dSy"></p></div>
+    <div class="dm"><span class="cred">Written and directed by Leon Vasari. 監督作品</span></div>
+    <div class="dm"><a class="watch lbl" href="#">Watch the film / 映画を見る</a></div>
+  </div>
+  <div class="dr" aria-hidden="true">
+    <svg viewBox="0 0 474 900" id="poster">
+      <defs>
+        <clipPath id="pc"><rect width="474" height="900"/></clipPath>
+        <filter id="inkf" filterUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="120" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <mask id="ink" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300"><g filter="url(#inkf)" id="blobs"></g></mask>
+      </defs>
+      <g clip-path="url(#pc)" mask="url(#ink)"><image id="pimg" preserveAspectRatio="none"/></g>
+    </svg>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer:fine)').matches;
+  const U = (id, w) => `https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_${id}.png&w=${w}&q=85`;
+  const SHEET = {
+    covers: [U('20261029_010644_837e04ca-2418-45c1-b8e0-0233265c4cd5', 1744), 1744, 2336],
+    spines: [U('20261029_010738_a3e47ead-18f2-4974-9468-06d16a25edc5', 2688), 2688, 1152],
+    fix: [U('20261029_010831_3ebb874b-93dc-433e-87ed-6299aba720f0', 1520), 1520, 2688],
+    fix2: [U('20261029_092020_f96bc094-db7b-46de-9298-074a24e0a3b8', 1520), 1520, 2688]
+  };
+  Object.values(SHEET).forEach(s => { const i = new Image(); i.src = s[0]; });
+  const CROP = {
+    'spine-valley': ['spines', 266, 31, 189, 1089], 'cover-valley': ['covers', 497, 72, 344, 659],
+    'spine-bluehour': ['spines', 492, 31, 189, 1089], 'cover-bluehour': ['covers', 914, 72, 342, 659],
+    'spine-river': ['fix', 197, 54, 324, 2566], 'cover-river': ['covers', 1332, 72, 344, 659],
+    'spine-summer': ['spines', 937, 31, 188, 1089], 'cover-summer': ['covers', 74, 813, 344, 676],
+    'spine-green': ['spines', 1157, 31, 185, 1090], 'cover-green': ['covers', 497, 815, 344, 674],
+    'spine-noon': ['spines', 44, 32, 184, 1088], 'cover-noon': ['covers', 74, 72, 347, 659],
+    'spine-observer': ['fix2', 371, 15, 349, 2655], 'cover-observer': ['covers', 915, 815, 342, 675],
+    'spine-birds': ['spines', 1573, 31, 183, 1089], 'cover-birds': ['covers', 1331, 815, 345, 675],
+    'spine-storm': ['fix2', 808, 15, 347, 2656], 'cover-storm': ['covers', 74, 1571, 345, 681],
+    'spine-tide': ['spines', 2012, 31, 188, 1089], 'cover-tide': ['covers', 496, 1577, 343, 678],
+    'spine-war': ['spines', 2236, 31, 189, 1089], 'cover-war': ['covers', 913, 1579, 343, 676],
+    'spine-door': ['spines', 2462, 31, 188, 1089], 'cover-door': ['covers', 1331, 1579, 344, 677]
+  };
+  function crop(el, key) {
+    const [sh, x, y, w, h] = CROP[key], [url, W, H] = SHEET[sh];
+    el.style.backgroundImage = `url("${url}")`;
+    el.style.backgroundSize = `${W / w * 100}% ${H / h * 100}%`;
+    el.style.backgroundPosition = `${x / (W - w) * 100}% ${y / (H - h) * 100}%`;
+  }
+
+  const FILMS = [
+    ['valley', 'The Silent Valley', 'SHIZUKANA TANI', '静かな谷', 1958, 'Drama', 104, 'A schoolteacher returns to the mountain village that exiled her father, and finds the valley has kept every one of its secrets.'],
+    ['bluehour', 'The Blue Hour', 'AO NO TOKI', '青の刻', 1962, 'Romance', 97, 'Over one long evening in a harbour town, a widow and a stranger trade small lies until the light runs out.'],
+    ['river', 'River of Salt', 'SHIO NO KAWA', '塩の川', 1964, 'Drama', 121, 'Two brothers drag a salt barge downriver to a city that no longer wants anything they carry.'],
+    ['summer', 'The Last Summer', 'SAIGO NO NATSU', '最後の夏', 1966, 'Drama', 109, 'The summer before the dam floods their village, three friends set fire to everything they cannot take with them.'],
+    ['green', 'The Green Road', 'MIDORI NO MICHI', '緑の道', 1969, 'Mystery', 101, 'A surveyor mapping a forest road keeps finding the same footprints, always one day ahead of him.'],
+    ['noon', 'Noon in Ashes', 'HAI NO SHOGO', '灰の正午', 1971, 'Western', 112, 'A rider crosses a white desert to settle an old debt, and learns too late who sent him.'],
+    ['observer', 'The Observer', 'KANSATSUSHA', '観察者', 1973, 'Thriller', 96, 'A night watchman begins to suspect that the building he guards has started watching him back.'],
+    ['birds', 'The Fallen Birds', 'OCHITA TORI', '落ちた鳥', 1975, 'Drama', 118, 'When the birds stop singing over a frontier town, the mayor’s daughter is the only one who goes looking for the reason.'],
+    ['storm', 'Light in the Storm', 'ARASHI NO HI', '嵐の灯', 1978, 'Drama', 127, 'A lighthouse keeper and his son wait out a three-day storm with a shipwrecked sailor who will not give his name.'],
+    ['tide', 'The Long Tide', 'NAGAI SHIO', '長い潮', 1981, 'Drama', 99, 'A fisherman’s wife counts the tides on the harbour wall while her husband’s boat fails to come home.'],
+    ['war', 'A Quiet War', 'SHIZUKANA SENSO', '静かな戦争', 1985, 'Comedy', 103, 'Two neighbours fight a silent war over a garden wall for thirty years, and neither will say how it began.'],
+    ['door', 'Red Door', 'AKAI TOBIRA', '赤い扉', 1989, 'Thriller', 114, 'A projectionist follows a reel of unknown film through the corridors of a cinema on its final night.']
+  ].map(a => ({ id: a[0], title: a[1], romaji: a[2], kanji: a[3], year: a[4], genre: a[5], min: a[6], syn: a[7] }));
+  const N = 12, TOT = 36, mod = (n, m) => ((n % m) + m) % m;
+
+  /* ----- build tapes ----- */
+  const stage = $('#stage'), tapes = [];
+  for (let v = 0; v < TOT; v++) {
+    const f = FILMS[v % N], t = document.createElement('div'); t.className = 'tape'; t.setAttribute('aria-label', f.title);
+    const sp = document.createElement('div'), cv = document.createElement('div'); sp.className = 'face sp'; cv.className = 'face cv';
+    crop(sp, 'spine-' + f.id); crop(cv, 'cover-' + f.id); t.append(sp, cv); stage.appendChild(t);
+    const o = { v, el: t, sp, cv, lift: 0, r: 0 }; tapes.push(o);
+    t.addEventListener('pointerenter', () => { hover = v; }); t.addEventListener('pointerleave', () => { if (hover === v) hover = -1; });
+    t.addEventListener('click', () => {
+      if (suppress || detailOpen) return;
+      if (Math.abs(o.r) < .5) openDetail(); else T = Math.round(T + o.r);
+    });
+  }
+
+  /* ----- state ----- */
+  let s = 17, T = 17, hover = -1, active = -1, detailOpen = false, suppress = false;
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, tiltX = 0, tiltY = 0, onCover = false;
+  let H = 400, ws = 67, d = 211, gap = 12, W = innerWidth, Hh = innerHeight;
+
+  function measure() {
+    const p = document.createElement('div'); p.style.cssText = 'position:absolute;visibility:hidden;height:var(--H);width:1px;left:-10px;top:0'; document.body.appendChild(p);
+    H = p.getBoundingClientRect().height; p.remove();
+    ws = H * 142 / 840; d = H * 474 / 900; gap = H * .03; W = innerWidth; Hh = innerHeight;
+    stage.style.setProperty('--ws', ws + 'px'); stage.style.setProperty('--d', d + 'px');
+    placeInd(true);
+  }
+  const smooth = x => x * x * (3 - 2 * x);
+  const Bf = r => Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : Math.sign(r) * .5;
+
+  /* ----- caption ----- */
+  const capEls = { t: $('#cT'), s: $('#cS'), y: $('#cY') };
+  function swapLine(mask, text, dir, first) {
+    const n = document.createElement('span'); n.textContent = text; mask.appendChild(n);
+    if (first || rm) { [...mask.children].forEach(c => { if (c !== n) c.remove(); }); return; }
+    const opt = { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' };
+    [...mask.children].forEach(c => {
+      if (c === n || c.dataset.leaving) return; c.dataset.leaving = 1;
+      const from = getComputedStyle(c).transform;
+      c.animate([{ transform: from === 'none' ? 'translateY(0)' : from }, { transform: `translateY(${-dir * 105}%)` }], opt).finished.then(() => c.remove()).catch(() => {});
+    });
+    n.animate([{ transform: `translateY(${dir * 105}%)` }, { transform: 'translateY(0)' }], opt);
+  }
+  function setActive(i, dir, first) {
+    active = i; const f = FILMS[i];
+    swapLine(capEls.t, f.title, dir, first); swapLine(capEls.s, `${f.romaji} / ${f.kanji}`, dir, first); swapLine(capEls.y, String(f.year), dir, first);
+    const dec = String(Math.floor(f.year / 10) * 10); $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.d === dec));
+    placeInd();
+  }
+  function placeInd(instant) {
+    const b = $('#tabs button.on'), ind = $('#ind'); if (!b) return;
+    if (instant) { ind.style.transition = 'none'; }
+    ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`;
+    if (instant) { ind.offsetWidth; ind.style.transition = ''; }
+  }
+
+  /* ----- inputs ----- */
+  $('#prev').addEventListener('click', () => { T = Math.round(T) - 1; });
+  $('#next').addEventListener('click', () => { T = Math.round(T) + 1; });
+  const jumpTo = fi => { const base = Math.round(T), diff = mod(fi - base + 6, N) - 6; T = base + diff; };
+  const FIRST = { all: 0, 1950: 0, 1960: 1, 1970: 5, 1980: 9 };
+  $$('#tabs button').forEach(b => b.addEventListener('click', () => jumpTo(FIRST[b.dataset.d])));
+  $('#ring').addEventListener('click', () => openDetail());
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (detailOpen) closeDetail(); return; }
+    if (detailOpen) return;
+    if (e.key === 'ArrowRight') T = Math.round(T) + 1; else if (e.key === 'ArrowLeft') T = Math.round(T) - 1;
+    else if (e.key === 'Enter' && (document.activeElement === document.body)) openDetail();
+  });
+  let wTimer = null;
+  addEventListener('wheel', e => {
+    if (detailOpen) return; e.preventDefault();
+    const dl = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    T += dl / (ws + gap) * .5; clearTimeout(wTimer); wTimer = setTimeout(() => { T = Math.round(T); }, 160);
+  }, { passive: false });
+  const shelf = $('#shelf'); let drag = null, dragging = false;
+  shelf.addEventListener('pointerdown', e => { if (detailOpen || e.button) return; drag = { x: e.clientX, T0: T, moved: false }; });
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (drag) { const dx = e.clientX - drag.x; if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; dragging = true; } if (drag.moved) T = drag.T0 - dx / (ws + gap); }
+  });
+  addEventListener('pointerup', () => { if (!drag) return; const was = drag.moved; drag = null; dragging = false; if (was) { T = Math.round(T); suppress = true; setTimeout(() => suppress = false, 0); } });
+  document.addEventListener('pointerover', e => { cur.classList.toggle('btn', !!e.target.closest('button,a') && !e.target.closest('.shelf')); });
+  addEventListener('resize', measure);
+
+  /* ----- cursor ----- */
+  const cur = $('#cur');
+
+  /* ----- detail ----- */
+  const dlg = $('#detail'), lines = $$('.dm > *'), blobsG = $('#blobs');
+  const BL = [[150, 330, 0], [340, 600, 120], [250, 120, 220], [90, 760, 300], [400, 250, 360], [260, 860, 420], [230, 470, 180]];
+  BL.forEach(b => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', b[0]); c.setAttribute('cy', b[1]); c.setAttribute('r', 0); c.setAttribute('fill', '#fff'); blobsG.appendChild(c); });
+  const blobs = [...blobsG.children]; let inkStart = 0, inkRaf = 0;
+  const EASE_SHEET = 'cubic-bezier(.76,0,.18,1)', EASE_TXT = 'cubic-bezier(.2,.8,.2,1)';
+  function activeCoverRect() { let best = tapes[0]; tapes.forEach(t => { if (Math.abs(t.r) < Math.abs(best.r)) best = t; }); return best.cv.getBoundingClientRect(); }
+  const clipFrom = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`;
+  function inkLoop(now) {
+    const t = now - inkStart; let alive = false;
+    blobs.forEach((b, i) => { const p = clamp((t - 520 - BL[i][2]) / 1250); b.setAttribute('r', 720 * (1 - Math.pow(1 - p, 3))); if (p < 1) alive = true; });
+    if (alive || t < 2400) inkRaf = requestAnimationFrame(inkLoop);
+  }
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  function openDetail() {
+    if (detailOpen) return; T = Math.round(T); const f = FILMS[mod(T, N)];
+    $('#dSub').textContent = `${f.romaji} / ${f.kanji}`; $('#dTi').textContent = f.title; $('#dMe').textContent = `${f.year} / ${f.genre} / ${f.min} min`; $('#dSy').textContent = f.syn;
+    const [sh, x, y, w, h] = CROP['cover-' + f.id], [url, SW, SH] = SHEET[sh], im = $('#pimg');
+    im.setAttribute('href', url); im.setAttribute('x', -x * 474 / w); im.setAttribute('y', -y * 900 / h); im.setAttribute('width', SW * 474 / w); im.setAttribute('height', SH * 900 / h);
+    blobs.forEach(b => b.setAttribute('r', 0));
+    const r = activeCoverRect(); detailOpen = true; cur.classList.remove('open', 'spine');
+    dlg.style.visibility = 'visible'; dlg.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+    const k = rm ? 1 : 1050; dlg.getAnimations().forEach(a => a.cancel());
+    dlg.animate([{ clipPath: clipFrom(r), transform: 'rotate(-4.5deg)' }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', transform: 'rotate(0deg)' }], { duration: k, easing: EASE_SHEET, fill: 'both' });
+    lines.forEach((l, i) => l.animate([{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }], { duration: rm ? 1 : 900, delay: rm ? 0 : 620 + i * 75, easing: EASE_TXT, fill: 'both' }));
+    cancelAnimationFrame(inkRaf); inkStart = performance.now() - (rm ? 5000 : 0); inkRaf = requestAnimationFrame(inkLoop);
+  }
+  function closeDetail() {
+    if (!detailOpen) return; const r = activeCoverRect();
+    const a = dlg.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)', transform: 'rotate(0deg)' }, { clipPath: clipFrom(r), transform: 'rotate(-4.5deg)' }], { duration: rm ? 1 : 850, easing: EASE_SHEET, fill: 'both' });
+    a.finished.then(() => { dlg.style.visibility = 'hidden'; dlg.getAnimations().forEach(x => x.cancel()); lines.forEach(l => l.getAnimations().forEach(x => x.cancel())); detailOpen = false; cancelAnimationFrame(inkRaf); });
+  }
+  $('#close').addEventListener('click', closeDetail);
+  $('#back').addEventListener('click', e => { e.preventDefault(); if (detailOpen) closeDetail(); });
+  $('.watch').addEventListener('click', e => e.preventDefault());
+  $$('.foot a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+  /* ----- loop ----- */
+  const ring = $('#ring'); let last = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const k = rm ? 1 : 1 - Math.exp(-(dragging ? 18 : 5.2) * dt);
+    s += (T - s) * k; if (Math.abs(T - s) < 1e-4) s = T;
+    if (Math.abs(s) > 48) { s -= 12 * Math.sign(s) * 4; T -= 12 * Math.sign(s) * 4 * 0; }
+    if (s > 70) { s -= 36; T -= 36; } else if (s < -20) { s += 36; T += 36; }
+    const ai = mod(Math.round(s), N); if (ai !== active) setActive(ai, Math.sign(T - s) || 1, active < 0);
+
+    // cover test / tilt
+    const sc = Hh / 2; onCover = !detailOpen && Math.abs(mx - W / 2) < .55 * d && Math.abs(my - sc) < .55 * H && Math.abs(T - s) < .3;
+    const ttY = onCover ? clampS((mx - W / 2) / (.55 * d)) * 9 : (mx - W / 2) / W * 5, ttX = onCover ? -clampS((my - sc) / (H / 2)) * 6 : 0;
+    const tk = 1 - Math.exp(-7 * dt); tiltY += (ttY - tiltY) * tk; tiltX += (ttX - tiltX) * tk;
+
+    const lim = W / 2 + 1.5 * d, hk = rm ? 1 : 1 - Math.exp(-12 * dt);
+    tapes.forEach(t => {
+      let r = t.v - s; r -= TOT * Math.round(r / TOT); t.r = r;
+      const x = r * (ws + gap) + (d - ws + 1.6 * gap) * Bf(r);
+      if (Math.abs(x) > lim) { t.el.style.visibility = 'hidden'; return; } t.el.style.visibility = '';
+      const o = smooth(Math.max(0, 1 - Math.abs(r)));
+      t.lift += ((hover === t.v && Math.abs(r) > .5 ? 1 : 0) - t.lift) * hk;
+      const ry = -90 * o + tiltY * o, rx = tiltX * o, rz = -4.5 * o, z = o * .2 * H, y = -o * .025 * H - t.lift * .045 * H;
+      t.el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      t.el.style.zIndex = Math.round(100 - Math.abs(r) * 4);
+      t.sp.style.setProperty('--shade', o * .55); t.cv.style.setProperty('--shade', (1 - o) * .5);
+    });
+
+    // play ring
+    const rs = detailOpen ? 0 : smooth(Math.max(0, 1 - Math.abs(T - s) * 3));
+    ring.style.left = (W / 2 - .5 * d - 6) + 'px'; ring.style.top = (Hh / 2 + .36 * H) + 'px'; ring.style.transform = `scale(${rs})`; ring.style.pointerEvents = rs > .5 ? 'auto' : 'none';
+
+    // cursor
+    if (fine) {
+      const ck = 1 - Math.exp(-16 * dt); cx += (mx - cx) * ck; cy += (my - cy) * ck; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      const overSpine = hover >= 0 && Math.abs(tapes[hover].r) > .5 && !detailOpen;
+      cur.classList.toggle('open', onCover && !detailOpen); cur.classList.toggle('spine', overSpine && !onCover);
+    }
+  }
+  function clampS(v) { return Math.max(-1, Math.min(1, v)); }
+
+  /* ----- boot ----- */
+  measure(); setActive(mod(Math.round(s), N), 1, true);
+  if (document.fonts) document.fonts.ready.then(() => placeInd(true));
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

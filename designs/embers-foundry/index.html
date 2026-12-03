@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embers Foundry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Onest:wght@400..500&display=swap">
+<style>
+@font-face{font-family:"Archivo Wide";src:url(https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2) format("woff2");font-weight:300 600;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Onest";src:url(https://fonts.gstatic.com/s/onest/v11/gNMKW3F-SZuj7xmf-HY.woff2) format("woff2");font-weight:400 500;font-display:swap}
+
+:root{
+  --deep:#121110;--dark:#1F1815;--accent:#5D3827;--soft:#C5794B;--light:#EDE3DA;
+  --u:min(calc(100vw/1440),calc(100vh/810));
+  --s:calc(100vw/1440);
+  --mb:0px;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --disp:"Archivo Wide","Archivo",system-ui,sans-serif;
+  --body:"Onest",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--deep);color:var(--light);overscroll-behavior:none}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0}
+
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--deep)}
+.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center}
+.plate-s2{opacity:0}
+.cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.stage.cam-on .cam{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(18,17,16,.72) 0%,rgba(18,17,16,.18) 22%,rgba(18,17,16,0) 40%,rgba(18,17,16,0) 75%,rgba(18,17,16,.35) 100%)}
+
+/* foreground */
+.fg{position:absolute;left:0;right:0;bottom:0;height:calc(810*var(--s));overflow:hidden;pointer-events:none}
+.word{position:absolute;left:calc(-44*var(--s));top:calc(452*var(--s) + var(--mb));font-family:var(--disp);font-stretch:125%;font-weight:600;font-size:calc(340.6*var(--s));line-height:1;letter-spacing:-.035em;color:var(--light);white-space:nowrap}
+.word span{display:inline-block;transform:scaleX(1.05);transform-origin:top left}
+.word i{display:inline-block;font-style:normal}
+.mounds{position:absolute;left:0;bottom:0;width:100%;height:calc(810*var(--s)*.64 + var(--mb));object-fit:fill}
+.mound-l{clip-path:inset(0 50% 0 0)}
+.mound-r{clip-path:inset(0 0 0 50%)}
+
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:5;height:calc(86*var(--u));display:flex;align-items:center;justify-content:space-between;padding:0 calc(30*var(--u)) 0 calc(26*var(--u))}
+.logo{display:block}
+.logo svg{display:block;width:max(40px,calc(52*var(--u)));height:auto;fill:none;stroke:var(--light);stroke-width:1.6}
+.nav-links{list-style:none;position:absolute;left:calc(436*var(--u));top:50%;transform:translateY(-50%);display:flex;gap:calc(80*var(--u))}
+.nav-links li{overflow:hidden}
+.nav-links a{display:inline-block;padding:6px 0;line-height:14px;font-size:max(11px,calc(12.5*var(--u)));font-weight:500;letter-spacing:.02em;text-transform:uppercase;opacity:.92;transition:opacity .3s}
+.nav-links a:hover{opacity:.6}
+.menu{width:max(28px,calc(32*var(--u)));height:max(28px,calc(24*var(--u)));display:flex;flex-direction:column;justify-content:center;gap:max(6px,calc(9*var(--u)));cursor:pointer}
+.menu i{display:block;height:1.5px;background:var(--light)}
+
+.glyphs{position:absolute;z-index:4;left:calc(32*var(--u));top:calc(211*var(--u));display:flex;flex-direction:column;gap:calc(13.8*var(--u))}
+.glyphs svg{width:max(11px,calc(17*var(--u)));height:auto;display:block;color:rgba(237,227,218,.8);fill:none;stroke:currentColor;stroke-width:1}
+
+/* hero */
+.h1,.s2{position:absolute;inset:0;pointer-events:none}
+.h1 > *{pointer-events:auto}
+.h1 h1{position:absolute;left:calc(38*var(--u));top:calc(93*var(--u));overflow:hidden;padding-bottom:.08em;font-family:var(--disp);font-stretch:100%;font-weight:400;font-size:calc(48.4*var(--u));line-height:1.2;letter-spacing:-.012em;word-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.h1 h1 span,.h1 .body span{display:block}
+.h1 .body{position:absolute;left:calc(1210*var(--u));top:calc(99*var(--u));width:calc(194*var(--u));overflow:hidden;font-size:max(11px,calc(12.6*var(--u)));line-height:1.36;color:rgba(237,227,218,.86)}
+.vcard{position:absolute;left:calc(92*var(--u));top:calc(206*var(--u));width:calc(164*var(--u));height:calc(114*var(--u));border:1px solid rgba(237,227,218,.18);background:#1f1815 url(https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85) 100% 100%/200% 200% no-repeat;overflow:hidden;display:grid;place-items:center}
+.vcard::before{content:"";position:absolute;inset:0;background:rgba(18,17,16,.18)}
+.vcard svg{position:relative;width:max(16px,calc(26*var(--u)));height:auto;fill:none;stroke:#EDE3DA;stroke-width:1.4}
+.caps{position:absolute;left:0;right:0;bottom:calc(14*var(--u));height:calc(40*var(--u))}
+.cap{position:absolute;bottom:0;overflow:hidden}
+.cap .mi{display:flex;align-items:center;gap:calc(14*var(--u))}
+.cap .n{font-family:var(--disp);font-stretch:104%;font-weight:300;font-size:calc(33.3*var(--u));line-height:1}
+.cap .t{border-left:1px solid rgba(237,227,218,.4);padding-left:calc(12*var(--u));font-size:max(11px,calc(11.6*var(--u)));line-height:1.3;color:rgba(237,227,218,.82);white-space:nowrap}
+.cap:nth-child(1){left:calc(37*var(--u))}
+.cap:nth-child(2){left:calc(411*var(--u))}
+.cap:nth-child(3){left:calc(786*var(--u))}
+.cap:nth-child(4){left:calc(1173*var(--u))}
+
+/* section 2 */
+.s2 > *{position:absolute;opacity:0;pointer-events:auto}
+.stage.is-s2 .s2 > *{opacity:1}
+.stage.is-s2 .h1,.stage.is-s2 .fg{visibility:hidden}
+.s2 h2{left:calc(74*var(--u));top:calc(124*var(--u));font-family:var(--disp);font-stretch:90%;font-weight:400;font-size:calc(37.7*var(--u));line-height:calc(43*var(--u));text-transform:uppercase}
+.s2 .para{left:calc(74*var(--u));top:calc(289*var(--u));width:calc(246*var(--u));font-size:max(11px,calc(14.2*var(--u)));line-height:1.5;color:rgba(237,227,218,.86)}
+.s2 .arrow{left:calc(73*var(--u));top:calc(472*var(--u));width:max(24px,calc(26*var(--u)));height:auto;fill:none;stroke:var(--light);stroke-width:1.5}
+.card{width:calc(216*var(--u));height:calc(246*var(--u));background:#1f1815;border:1px solid rgba(237,227,218,.12);overflow:hidden;display:block}
+.card .img{position:absolute;inset:0;background:url(https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85) no-repeat;background-size:200% 200%;transition:transform .9s var(--ease-out)}
+.card:hover .img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(18,17,16,0) 55%,rgba(18,17,16,.55) 100%)}
+.card b{position:absolute;z-index:1;left:calc(16*var(--u));bottom:calc(14*var(--u));font-size:max(11px,calc(16.5*var(--u)));font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.s2 .c1{left:calc(704*var(--u));top:calc(480*var(--u))}
+.s2 .c2{left:calc(939*var(--u));top:calc(480*var(--u))}
+.s2 .c3{left:calc(1174*var(--u));top:calc(480*var(--u))}
+.c1 .img{background-position:0 0}.c2 .img{background-position:100% 0}.c3 .img{background-position:0 100%}
+
+/* pre-intro */
+.pre .plate-h1{transform:scale(1.3)}
+.pre .logo,.pre .nav-links li,.pre .menu,.pre .fg,.pre .glyphs,.pre .h1 > *{opacity:0}
+.rm .card .img{transition:none}
+.rm.is-s2 .fg{visibility:hidden}
+
+/* ---------- small screens ---------- */
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  :root{--u:calc(100vw/390);--mb:96px;--tt:min(26px,6.4vw);--t2:min(24px,6vw);--cw:calc((100vw - 52px)/3)}
+  .fg{height:calc(100vw*810/1440 + 192px)}
+  .nav{height:auto;padding:16px 18px 0;flex-wrap:wrap}
+  .logo svg{width:42px}
+  .nav-links{position:static;transform:none;order:3;width:100%;justify-content:space-between;gap:8px;margin-top:4px}
+  .nav-links a{font-size:11px}
+  .menu{width:30px;height:28px;gap:7px}
+  .shade{background:linear-gradient(to bottom,rgba(18,17,16,.9) 0%,rgba(18,17,16,.62) 30%,rgba(18,17,16,.25) 48%,rgba(18,17,16,0) 60%,rgba(18,17,16,.45) 100%)}
+  .glyphs{left:18px;top:94px;flex-direction:row;gap:12px}
+  .glyphs svg{width:13px}
+  .h1 h1{left:18px;right:18px;top:118px;white-space:normal;font-size:var(--tt);line-height:1.2}
+  .h1 .body{left:18px;top:calc(118px + 3*1.2*var(--tt) + 14px);width:min(300px,60vw);font-size:12.5px}
+  .vcard{left:auto;right:18px;top:calc(118px + 3*1.2*var(--tt) + 14px);width:min(120px,26vw);height:min(84px,18vw)}
+  .caps{left:18px;right:18px;bottom:16px;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cap{position:static}
+  .cap:nth-child(n){left:auto}
+  .cap .mi{gap:10px}
+  .cap .n{font-size:22px}
+  .cap .t{font-size:11px;padding-left:10px}
+  .s2 h2{left:18px;top:118px;font-size:var(--t2);line-height:1.28}
+  .s2 .para{left:18px;top:calc(118px + 3*1.28*var(--t2) + 16px);width:min(330px,calc(100vw - 36px));font-size:12.5px}
+  .card{width:var(--cw);height:auto;aspect-ratio:216/246}
+  .card b{font-size:11px;left:8px;bottom:8px}
+  .s2 .c1{left:18px;top:auto;bottom:20px}
+  .s2 .c2{left:calc(18px + var(--cw) + 8px);top:auto;bottom:20px}
+  .s2 .c3{left:calc(18px + 2*var(--cw) + 16px);top:auto;bottom:20px}
+  .s2 .arrow{left:18px;top:auto;bottom:calc(20px + var(--cw)*246/216 + 12px);width:24px}
+}
+@media (min-width:600px) and (max-aspect-ratio:1/1){
+  :root{--u:calc(100vw/760);--mb:76px;--tt:min(40px,5.4vw);--t2:min(34px,4.6vw);--cw:calc((100vw - 92px)/3)}
+  .fg{height:calc(100vw*810/1440 + 152px)}
+  .nav-links{position:absolute;left:50%;top:44px;transform:translateX(-50%);order:0;width:auto;gap:36px;margin:0}
+  .nav-links a{font-size:12px}
+  .h1 h1{top:130px}
+  .h1 .body{top:calc(130px + 3*1.2*var(--tt) + 14px);width:300px;font-size:14px}
+  .vcard{top:calc(130px + 3*1.2*var(--tt) + 14px);width:200px;height:140px}
+  .caps{grid-template-columns:repeat(4,1fr)}
+  .s2 .c1{left:46px;bottom:20px}
+  .s2 .c2{left:calc(46px + var(--cw) + 14px)}
+  .s2 .c3{left:calc(46px + 2*var(--cw) + 28px)}
+  .s2 .arrow{left:46px}
+  .s2 h2,.s2 .para{left:46px}
+}
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  :root{--u:calc(100vh/470);--mb:36px}
+  .fg{height:calc(100vw*810/1440 + 36px)}
+  .nav{height:calc(86*var(--u));padding:0 18px;flex-wrap:nowrap}
+  .nav-links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);order:0;width:auto;gap:22px;margin:0}
+  .glyphs,.vcard,.s2 .arrow{display:none}
+  .h1 h1{left:18px;right:auto;top:70px;width:58vw;font-size:clamp(15px,2.6vw,22px)}
+  .h1 .body{left:auto;right:18px;top:70px;width:34vw;font-size:11px}
+  .caps{left:18px;right:18px;bottom:8px;grid-template-columns:repeat(4,1fr)}
+  .s2 h2{left:18px;top:70px;font-size:clamp(15px,2.6vw,22px);line-height:1.28}
+  .s2 .para{left:18px;top:140px;width:44vw;font-size:11px}
+  .card{width:min(150px,15vw)}
+  .s2 .c1{left:auto;right:calc(18px + 2*(min(150px,15vw) + 8px));bottom:8px}
+  .s2 .c2{left:auto;right:calc(18px + min(150px,15vw) + 8px);bottom:8px}
+  .s2 .c3{left:auto;right:18px;bottom:8px}
+}
+</style>
+</head>
+<body>
+<main class="stage pre" id="stage">
+  <img class="plate plate-h1" id="plateH" alt="" fetchpriority="high" decoding="async" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061107_c3030a30-c49e-4b74-be3f-c8a0750c193b.png&w=1344&q=85">
+  <img class="plate plate-s2" id="plateS" alt="" decoding="async" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_af2262a5-c52c-472a-be3c-ccfbdf621c3a.png&w=1344&q=85">
+  <canvas class="cam" id="cam" width="1280" height="720"></canvas>
+  <div class="shade"></div>
+
+  <div class="fg" id="fg">
+    <div class="word" id="word"><span><i>E</i><i>m</i><i>b</i><i>e</i><i>r</i><i>s</i></span></div>
+    <img class="mounds mound-l" id="mL" alt="" crossorigin="anonymous">
+    <img class="mounds mound-r" id="mR" alt="" crossorigin="anonymous">
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="#" aria-label="Embers Foundry home">
+      <svg viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="26"/>
+        <circle cx="28" cy="28" r="21" stroke-width=".8" stroke-dasharray="1.5 3"/>
+        <path d="M28 13c1 6 7 9 7 16a7 7 0 0 1-14 0c0-4 2-6 4-9 0 3 1 4 2 4 1-3 0-7 1-11z" fill="#EDE3DA" stroke="none"/>
+        <path d="M17 41h22M20 45h16" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Forges</a></li><li><a href="#">Halls</a></li><li><a href="#">Relics</a></li><li><a href="#">Braziers</a></li><li><a href="#">Ashes</a></li>
+    </ul>
+    <button class="menu" id="menu" aria-label="Menu"><i></i><i></i></button>
+  </header>
+
+  <div class="glyphs" id="glyphs" aria-hidden="true">
+    <svg viewBox="0 0 16 16"><path d="M8 1v14M5 5h6"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8z"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
+    <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="1"/><circle cx="8" cy="2.5" r="1"/><circle cx="8" cy="13.5" r="1"/><circle cx="2.5" cy="8" r="1"/><circle cx="13.5" cy="8" r="1"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M8 0.5C8.6 5.5 10.5 7.4 15.5 8 10.5 8.6 8.6 10.5 8 15.5 7.4 10.5 5.5 8.6 0.5 8 5.5 7.4 7.4 5.5 8 0.5z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M8 2 14.5 14H1.5z"/><path d="M5.5 10h5"/></svg>
+  </div>
+
+  <section class="h1">
+    <h1><span>Forging ancient fire into lasting wisdom.</span></h1>
+    <p class="body"><span>A timeless craft, where heat and patience shape something greater than metal.</span></p>
+    <a class="vcard" href="#" aria-label="Play film"><svg viewBox="0 0 24 24" id="play"><path d="M7 4 19 12 7 20z"/></svg></a>
+    <div class="caps">
+      <div class="cap"><div class="mi"><span class="n">01</span><span class="t">Ancient techniques,<br>modern purpose.</span></div></div>
+      <div class="cap"><div class="mi"><span class="n">02</span><span class="t">Crafted by fire,<br>refined by time.</span></div></div>
+      <div class="cap"><div class="mi"><span class="n">03</span><span class="t">More than metal,<br>enduring legacy.</span></div></div>
+      <div class="cap"><div class="mi"><span class="n">04</span><span class="t">The forge lives<br>in what we build.</span></div></div>
+    </div>
+  </section>
+
+  <section class="s2">
+    <h2>Unveiling<br>deep halls<br>of the forge.</h2>
+    <p class="para">Step into the heart of the foundry, where stone and fire work together. Here, ancient craftsmanship meets enduring purpose, and every corner holds a story of resilience, skill and the timeless pursuit of something lasting.</p>
+    <svg class="arrow" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23 23 3M8 3h15v15"/></svg>
+    <a class="card c1" href="#"><div class="img"></div><b>Exploring</b></a>
+    <a class="card c2" href="#"><div class="img"></div><b>Exploring</b></a>
+    <a class="card c3" href="#"><div class="img"></div><b>Exploring</b></a>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const stage = $('#stage');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const QOUT = 'cubic-bezier(.25,1,.5,1)', COUT = 'cubic-bezier(.33,1,.68,1)', CIN = 'cubic-bezier(.32,0,.67,0)';
+  const VIDEO = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261123_061238_19527355-b1cd-46dc-b72e-6eb7e0efd788.mp4';
+  const MOUNDS = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85';
+
+  const plateH = $('#plateH'), plateS = $('#plateS'), cam = $('#cam'), camCtx = cam.getContext('2d');
+  const mL = $('#mL'), mR = $('#mR'), fg = $('#fg'), word = $('#word');
+  const letters = $$('#word i');
+  const links = $$('#navLinks a'), menu = $('#menu'), glyphs = $('#glyphs');
+  const title = $('.h1 h1 span'), body = $('.h1 .body span'), vcard = $('.vcard'), play = $('#play');
+  const capRows = $$('.cap .mi');
+  const s2els = [$('.s2 h2'), $('.s2 .para'), $('.s2 .arrow'), $('.s2 .c1'), $('.s2 .c2'), $('.s2 .c3')];
+
+  /* ---------- animation registry ---------- */
+  let reg = [];
+  function A(el, kf, o) { const a = el.animate(kf, Object.assign({ fill: 'both' }, o)); reg.push(a); return a; }
+  function settle() {
+    reg.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); });
+    reg = [];
+  }
+  const T = (x, y) => ({ transform: `translate(${x},${y})` });
+
+  /* ---------- mounds clean-up ---------- */
+  function cleanMounds() {
+    return new Promise(resolve => {
+      const done = (url) => {
+        mL.src = url; mR.src = url;
+        Promise.all([mL.decode(), mR.decode()]).then(resolve, resolve);
+      };
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          const x = c.getContext('2d');
+          x.drawImage(img, 0, 0);
+          const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+          const ss = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+          for (let i = 0; i < p.length; i += 4) {
+            if (!p[i + 3]) continue;
+            const m = Math.max(p[i], p[i + 2]), dd = (p[i + 1] - m) / 255;
+            if (dd > 0) { p[i + 3] *= (1 - ss(.10, .38, dd)); p[i + 1] = Math.min(p[i + 1], m * .96); }
+          }
+          x.putImageData(d, 0, 0);
+          c.toBlob(b => b ? done(URL.createObjectURL(b)) : done(MOUNDS), 'image/png');
+        } catch (e) { done(MOUNDS); }
+      };
+      img.onerror = () => { mL.crossOrigin = mR.crossOrigin = null; done(MOUNDS); };
+      img.src = MOUNDS;
+    });
+  }
+
+  /* ---------- camera clip frame cache ---------- */
+  const cache = { frames: [], ready: false, bm: new Map(), pending: new Set() };
+
+  function parseMP4(buf) {
+    const dv = new DataView(buf), u8 = new Uint8Array(buf);
+    const type = o => String.fromCharCode(u8[o], u8[o + 1], u8[o + 2], u8[o + 3]);
+    function* kids(s, e) {
+      let o = s;
+      while (o + 8 <= e) {
+        let sz = dv.getUint32(o), h = 8;
+        const t = type(o + 4);
+        if (sz === 1) { sz = Number(dv.getBigUint64(o + 8)); h = 16; } else if (sz === 0) sz = e - o;
+        if (sz < h) break;
+        yield { t, s: o, ds: o + h, e: Math.min(o + sz, e) };
+        o += sz;
+      }
+    }
+    const find = (b, t) => { for (const k of kids(b.ds, b.e)) if (k.t === t) return k; return null; };
+    const moov = find({ ds: 0, e: buf.byteLength }, 'moov');
+    if (!moov) throw new Error('no moov');
+    let trak = null;
+    for (const k of kids(moov.ds, moov.e)) {
+      if (k.t !== 'trak') continue;
+      const mdia = find(k, 'mdia'), hdlr = mdia && find(mdia, 'hdlr');
+      if (hdlr && type(hdlr.ds + 8) === 'vide') { trak = k; break; }
+    }
+    if (!trak) throw new Error('no video track');
+    const mdia = find(trak, 'mdia'), mdhd = find(mdia, 'mdhd');
+    const timescale = dv.getUint32(mdhd.ds + (u8[mdhd.ds] === 1 ? 20 : 12));
+    const stbl = find(find(mdia, 'minf'), 'stbl');
+
+    const stsd = find(stbl, 'stsd');
+    const ent = stsd.ds + 8, entSize = dv.getUint32(ent);
+    let avcC = null;
+    for (const k of kids(ent + 8 + 78, ent + entSize)) if (k.t === 'avcC') avcC = k;
+    if (!avcC) throw new Error('no avcC');
+    const description = u8.slice(avcC.ds, avcC.e);
+    const hex = n => n.toString(16).padStart(2, '0');
+    const codec = 'avc1.' + hex(description[1]) + hex(description[2]) + hex(description[3]);
+    const width = dv.getUint16(ent + 8 + 24), height = dv.getUint16(ent + 8 + 26);
+
+    const stsz = find(stbl, 'stsz'), n = dv.getUint32(stsz.ds + 8), fixed = dv.getUint32(stsz.ds + 4);
+    const sizes = [];
+    for (let i = 0; i < n; i++) sizes.push(fixed || dv.getUint32(stsz.ds + 12 + i * 4));
+
+    const stsc = find(stbl, 'stsc'), scN = dv.getUint32(stsc.ds + 4), sc = [];
+    for (let i = 0; i < scN; i++) sc.push({ first: dv.getUint32(stsc.ds + 8 + i * 12), per: dv.getUint32(stsc.ds + 12 + i * 12) });
+
+    let co = [], stco = find(stbl, 'stco');
+    if (stco) { const c = dv.getUint32(stco.ds + 4); for (let i = 0; i < c; i++) co.push(dv.getUint32(stco.ds + 8 + i * 4)); }
+    else { stco = find(stbl, 'co64'); const c = dv.getUint32(stco.ds + 4); for (let i = 0; i < c; i++) co.push(Number(dv.getBigUint64(stco.ds + 8 + i * 8))); }
+
+    let sync = null;
+    const stss = find(stbl, 'stss');
+    if (stss) { sync = new Set(); const c = dv.getUint32(stss.ds + 4); for (let i = 0; i < c; i++) sync.add(dv.getUint32(stss.ds + 8 + i * 4) - 1); }
+
+    const dts = [];
+    const stts = find(stbl, 'stts'); let acc = 0;
+    { const c = dv.getUint32(stts.ds + 4); for (let i = 0; i < c; i++) { const cnt = dv.getUint32(stts.ds + 8 + i * 8), dl = dv.getUint32(stts.ds + 12 + i * 8); for (let j = 0; j < cnt; j++) { dts.push(acc); acc += dl; } } }
+    const off = new Array(n).fill(0);
+    const ctts = find(stbl, 'ctts');
+    if (ctts) { const ver = u8[ctts.ds], c = dv.getUint32(ctts.ds + 4); let k = 0; for (let i = 0; i < c; i++) { const cnt = dv.getUint32(ctts.ds + 8 + i * 8), v = ver ? dv.getInt32(ctts.ds + 12 + i * 8) : dv.getUint32(ctts.ds + 12 + i * 8); for (let j = 0; j < cnt && k < n; j++) off[k++] = v; } }
+
+    const samples = []; let si = 0;
+    for (let ch = 0; ch < co.length && si < n; ch++) {
+      let per = sc[0].per;
+      for (const e of sc) if (e.first <= ch + 1) per = e.per;
+      let o = co[ch];
+      for (let j = 0; j < per && si < n; j++, si++) {
+        samples.push({ o, size: sizes[si], key: sync ? sync.has(si) : true, ts: Math.round((dts[si] + off[si]) * 1e6 / timescale) });
+        o += sizes[si];
+      }
+    }
+    return { codec, description, width, height, samples, u8 };
+  }
+
+  async function buildCacheWebCodecs() {
+    const res = await fetch(VIDEO, { mode: 'cors' });
+    const buf = await res.arrayBuffer();
+    const m = parseMP4(buf);
+    const cfg = { codec: m.codec, description: m.description, codedWidth: m.width, codedHeight: m.height };
+    const sup = await VideoDecoder.isConfigSupported(cfg);
+    if (!sup.supported) throw new Error('unsupported');
+    const c = document.createElement('canvas'); c.width = 1280; c.height = 720;
+    const x = c.getContext('2d');
+    const out = [];
+    const dec = new VideoDecoder({
+      output: f => {
+        x.drawImage(f, 0, 0, 1280, 720);
+        const ts = f.timestamp; f.close();
+        out.push(new Promise(r => c.toBlob(b => r({ ts, blob: b }), 'image/jpeg', .86)));
+      },
+      error: e => console.warn(e)
+    });
+    dec.configure(cfg);
+    for (const s of m.samples) {
+      dec.decode(new EncodedVideoChunk({ type: s.key ? 'key' : 'delta', timestamp: s.ts, data: m.u8.subarray(s.o, s.o + s.size) }));
+      if (dec.decodeQueueSize > 8) await new Promise(r => setTimeout(r, 0));
+    }
+    await dec.flush(); dec.close();
+    const all = (await Promise.all(out)).filter(f => f.blob).sort((a, b) => a.ts - b.ts);
+    cache.frames = all.map(f => f.blob);
+  }
+
+  async function buildCacheFallback() {
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.crossOrigin = 'anonymous'; v.src = VIDEO;
+    const c = document.createElement('canvas'); c.width = 1280; c.height = 720;
+    const x = c.getContext('2d');
+    const out = [];
+    await new Promise((res, rej) => {
+      v.addEventListener('ended', res); v.addEventListener('error', rej);
+      const tick = () => {
+        x.drawImage(v, 0, 0, 1280, 720);
+        out.push(new Promise(r => c.toBlob(r, 'image/jpeg', .86)));
+        if (!v.ended) v.requestVideoFrameCallback(tick);
+      };
+      v.requestVideoFrameCallback(tick);
+      v.play().catch(rej);
+    });
+    cache.frames = (await Promise.all(out)).filter(Boolean);
+  }
+
+  function startCache() {
+    setTimeout(async () => {
+      try {
+        if ('VideoDecoder' in window && 'EncodedVideoChunk' in window) {
+          try { await buildCacheWebCodecs(); } catch (e) { console.warn('webcodecs path failed', e); cache.frames = []; }
+        }
+        if (cache.frames.length <= 20 && 'requestVideoFrameCallback' in HTMLVideoElement.prototype) await buildCacheFallback();
+        cache.ready = cache.frames.length > 20;
+        if (cache.ready) { want(0); want(cache.frames.length - 1); }
+      } catch (e) { console.warn('camera cache failed', e); }
+    }, 1200);
+  }
+  function want(i) {
+    if (i < 0 || i >= cache.frames.length || cache.bm.has(i) || cache.pending.has(i) || cache.pending.size >= 4) return;
+    cache.pending.add(i);
+    createImageBitmap(cache.frames[i]).then(b => { cache.bm.set(i, b); cache.pending.delete(i); }, () => cache.pending.delete(i));
+  }
+  function drawP(p, dir) {
+    const n = cache.frames.length, i = Math.round(p * (n - 1));
+    for (let k = 0; k <= 6; k++) want(i + dir * k);
+    let j = -1;
+    for (let d = 0; d < n; d++) { if (cache.bm.has(i - dir * d)) { j = i - dir * d; break; } }
+    if (j < 0) for (let d = 1; d < n; d++) { if (cache.bm.has(i + dir * d)) { j = i + dir * d; break; } }
+    if (j >= 0) camCtx.drawImage(cache.bm.get(j), 0, 0, 1280, 720);
+    if (cache.bm.size > 24) for (const [k, b] of cache.bm) if (Math.abs(k - i) > 10) { b.close(); cache.bm.delete(k); }
+  }
+
+  let camRaf = 0;
+  function runCamera(forward, delay, duration) {
+    cancelAnimationFrame(camRaf);
+    if (!cache.ready || rm) {
+      plateS.animate([{ opacity: forward ? 0 : 1 }, { opacity: forward ? 1 : 0 }], { delay, duration, easing: COUT, fill: 'both' })
+        .finished.then(() => { plateS.style.opacity = forward ? 1 : 0; }).catch(() => {});
+      return;
+    }
+    const dir = forward ? 1 : -1;
+    drawP(forward ? 0 : 1, dir);
+    setTimeout(() => {
+      stage.classList.add('cam-on');
+      const t0 = performance.now();
+      const step = now => {
+        const x = Math.min(1, (now - t0) / duration), e = 1 - Math.pow(1 - x, 3);
+        drawP(forward ? e : 1 - e, dir);
+        if (x < 1) camRaf = requestAnimationFrame(step);
+        else {
+          plateS.style.opacity = forward ? 1 : 0;
+          if (!forward) stage.classList.remove('cam-on');
+        }
+      };
+      camRaf = requestAnimationFrame(step);
+    }, delay);
+  }
+
+  /* ---------- hero entrance / exit ---------- */
+  function heroIn(base, replay) {
+    const mf = replay ? 51 : 45;
+    A(mR, [T(mf + '%', 0), { transform: 'none' }], { delay: base, duration: 1700, easing: QOUT });
+    A(mL, [T(-mf + '%', 0), { transform: 'none' }], { delay: base + 40, duration: 1700, easing: QOUT });
+    A(title, [T(0, '-100%'), { transform: 'none' }], { delay: base + 390, duration: 950, easing: COUT });
+    A(body, [T(0, '100%'), { transform: 'none' }], { delay: base + 450, duration: 900, easing: COUT });
+    A(vcard, [{ opacity: 0 }, { opacity: 1 }], { delay: base + 570, duration: 260, easing: 'linear' });
+    A(play, [{ opacity: 0 }, { opacity: 1 }], { delay: base + 970, duration: 230, easing: 'linear' });
+    const ld = [0, 100, 270, 240, 200, 370];
+    letters.forEach((l, i) => A(l, [{ opacity: 0, transform: 'translateY(.06em)' }, { opacity: 1, transform: 'none' }], { delay: base + 630 + ld[i], duration: 450, easing: COUT }));
+    [730, 870, 970, 1000].forEach((d, i) => A(capRows[i], [T(0, '100%'), { transform: 'none' }], { delay: base + d, duration: 220, easing: COUT }));
+  }
+  function introFull() {
+    stage.classList.remove('pre');
+    A(plateH, [{ transform: 'scale(1.3)' }, { transform: 'none' }], { duration: 1350, easing: QOUT });
+    links.forEach((a, i) => A(a, [T(0, '-110%'), { transform: 'none' }], { delay: 100 + i * 100, duration: 300, easing: COUT }));
+    A(menu, [{ opacity: 0 }, { opacity: 1 }], { delay: 530, duration: 200, easing: 'linear' });
+    A(glyphs, [{ opacity: 0, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }], { delay: 600, duration: 400, easing: COUT });
+    heroIn(0, false);
+  }
+  function heroOut() {
+    A(title, [{ transform: 'none' }, T(0, '-100%')], { duration: 280, easing: CIN });
+    A(body, [{ transform: 'none' }, T(0, '100%')], { delay: 50, duration: 250, easing: CIN });
+    capRows.forEach((r, i) => A(r, [{ transform: 'none' }, T(0, '100%')], { delay: i * 20, duration: 260, easing: CIN }));
+    A(vcard, [{ opacity: 1 }, { opacity: 0 }], { delay: 350, duration: 130, easing: 'linear' });
+    const D = fg.getBoundingClientRect().bottom - word.getBoundingClientRect().top + 8;
+    letters.forEach((l, i) => A(l, [{ transform: 'translateY(0)' }, { transform: `translateY(${D}px)` }], { delay: i * 65, duration: 450, easing: CIN }));
+    A(mL, [{ transform: 'none' }, T('-51%', 0)], { delay: 20, duration: 560, easing: CIN });
+    A(mR, [{ transform: 'none' }, T('51%', 0)], { delay: 150, duration: 450, easing: CIN });
+  }
+
+  /* ---------- section 2 curve ---------- */
+  function curve(forward) {
+    const H = innerHeight, kf = [];
+    for (let k = 0; k < 55; k++) {
+      const t = k / 54 * 1.8;
+      let f = t < .47 ? 1 - 1.506 * t : .293 * Math.exp(-(t - .47) / .232);
+      if (k === 54) f = 0;
+      kf.push({ offset: k / 54, transform: `translateY(${(forward ? f : 1 - f) * H}px)`, opacity: 1 });
+    }
+    return kf;
+  }
+  let s2anims = [];
+  function s2run(forward) {
+    const lag = forward ? [0, 100, 100, 0, 150, 300] : [100, 0, 0, 300, 150, 0];
+    const base = forward ? 180 : 0;
+    s2anims = s2els.map((el, i) => el.animate(curve(forward), { delay: base + lag[i], duration: 1800, easing: 'linear', fill: 'both' }));
+  }
+  function s2clear() { s2anims.forEach(a => a.cancel()); s2anims = []; }
+
+  /* ---------- state machine ---------- */
+  let state = 'hero', locked = true;
+  function toS2() {
+    if (locked || state !== 'hero') return;
+    locked = true; state = 's2';
+    if (rm) { stage.classList.add('is-s2'); plateS.style.opacity = 1; locked = false; return; }
+    settle();
+    heroOut();
+    s2run(true);
+    runCamera(true, 550, 1700);
+    setTimeout(() => { stage.classList.add('is-s2'); s2clear(); locked = false; }, 2300);
+  }
+  function toHero() {
+    if (locked || state !== 's2') return;
+    locked = true; state = 'hero';
+    stage.classList.remove('is-s2');
+    if (rm) { plateS.style.opacity = 0; locked = false; return; }
+    settle();
+    s2clear();
+    s2run(false);
+    runCamera(false, 200, 1700);
+    heroIn(800, true);
+    setTimeout(() => { s2clear(); }, 2150);
+    setTimeout(() => { locked = false; }, 2300);
+  }
+  const go = dir => dir > 0 ? toS2() : toHero();
+
+  addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) > 4) go(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  let ty = null;
+  addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (ty === null) return;
+    const dy = ty - e.touches[0].clientY;
+    if (Math.abs(dy) > 30) { ty = null; go(dy > 0 ? 1 : -1); }
+  }, { passive: false });
+  addEventListener('touchend', () => { ty = null; });
+  addEventListener('keydown', e => {
+    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(1); }
+    else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+  });
+  $$('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+  /* ---------- boot ---------- */
+  let started = false;
+  function start() {
+    if (started) return; started = true;
+    if (rm) { stage.classList.remove('pre'); stage.classList.add('rm'); locked = false; return; }
+    introFull();
+    setTimeout(() => { locked = false; }, 1450);
+  }
+  const fonts = document.fonts ? Promise.all([
+    document.fonts.load('600 100px "Archivo Wide"'), document.fonts.load('400 14px "Onest"'), document.fonts.ready
+  ]).catch(() => {}) : Promise.resolve();
+  const plateReady = plateH.decode ? plateH.decode().catch(() => {}) : Promise.resolve();
+  Promise.all([fonts, plateReady, cleanMounds()]).then(() => requestAnimationFrame(() => requestAnimationFrame(start)));
+  setTimeout(start, 2500);
+  startCache();
+})();
+</script>
+</body>
+</html>

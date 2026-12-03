@@ -35,7 +35,7 @@
   }
 
   * { box-sizing:border-box; margin:0; padding:0; }
-  html,body{ overflow-x:hidden; }
+  html,body{ overflow-x:clip; }
   body{
     background:var(--bg); color:var(--ink);
     font-family:'DM Sans', sans-serif;
@@ -79,6 +79,9 @@
   .beat.on .fx.d1{ transition-delay:.05s; }
   .beat.on .fx.d2{ transition-delay:.10s; }
   .beat.on .fx.d3{ transition-delay:.15s; }
+  /* elements without .fx (eyebrows, big titles) must also be hidden while their beat is off */
+  .beat:not(.on) .eyebrow, .beat:not(.on) .title{ opacity:0; transform:translateY(14px); }
+  .beat .eyebrow, .beat .title{ transition:opacity .3s ease-out, transform .5s var(--ease); }
 
   .eyebrow{ font-weight:600; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
   .copy{ font-size:17.5px; line-height:1.32; color:var(--ink); }
@@ -100,10 +103,11 @@
   @media (max-width:820px), (max-aspect-ratio:1/1){
     .hero-head{ font-size:min(19vw,104px); bottom:max(28px,4vh); }
   }
-  .hero-head .ln{ overflow:hidden; line-height:1.08; padding-top:.02em; margin-bottom:-.12em; }
+  .hero-head .ln{ display:block; overflow:hidden; line-height:1.08; padding-top:.02em; margin-bottom:-.12em; }
   .hero-head .ln span{ display:block; transform:translateY(105%); transition:transform .45s var(--ease); }
   html.loaded .hero-head .ln span{ transform:translateY(0); transition:transform 1s var(--ease); }
   html.loaded .hero-head .ln.l2 span{ transition-delay:.08s; }
+  html.loaded .beat:not(.on) .hero-head .ln span{ transform:translateY(105%); transition:transform .45s var(--ease); transition-delay:0s; }
 
   .scroll-badge{
     position:absolute; left:40px; bottom:36px; width:128px; height:128px; display:grid; place-items:center;
@@ -111,7 +115,7 @@
   @media (max-width:820px), (max-aspect-ratio:1/1){
     .scroll-badge{ width:92px; height:92px; right:18px; left:auto; bottom:calc(100vh - 100vh); }
   }
-  .scroll-badge svg{ position:absolute; inset:0; }
+  .scroll-badge > svg{ position:absolute; inset:0; }
   .scroll-badge .ring-text{ animation: spin 14s linear infinite; transform-origin:60px 60px; }
   @media (prefers-reduced-motion:reduce){ .scroll-badge .ring-text{ animation:none; } }
   @keyframes spin{ to{ transform:rotate(360deg); } }
@@ -600,7 +604,8 @@
   }
   function drawFrameCanvas(cv, R){
     ctx.save(); ctx.scale(DPR,DPR);
-    ctx.drawImage(cv, 0, 0, R.w, R.h, R.x, R.y, R.w, R.h);
+    var sw = cv.naturalWidth || cv.width, sh = cv.naturalHeight || cv.height;
+    ctx.drawImage(cv, 0, 0, sw, sh, R.x, R.y, R.w, R.h);
     ctx.restore();
   }
 
