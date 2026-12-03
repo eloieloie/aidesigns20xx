@@ -380,28 +380,190 @@ VERIFY: the opening section loads (brief pulsing-wordmark curtain, then the orb 
     title: 'Fernhollow — Night Flower Valley',
     description: 'Full-screen hero over an interactive 3D night valley of glowing flowers: scroll to fly the camera, the cursor pushes and lights the blooms, and hovering the arrow scatters them into particles.',
     type: 'Page',
-    prompt: `Give me a single-file, full-screen hero for a regenerative design studio called Fernhollow. It sits on top of an interactive 3D night valley of glowing flowers. A centred cream headline "Grown, not built." in tall condensed type sits over the valley, with a short caption, a round arrow button, a top nav and a sound toggle.
+    prompt: `# Fernhollow — Night Flower Valley Hero (exact recreation prompt)
 
-Valley behaviour:
-- Flowers: thousands of point-sprite flowers and leaves scattered over a terrain. Flowers bloom from small to full size as they approach the camera; leaves grow in further back.
-- Camera path: the camera flies along a closed path. Wheel or touch moves along it (touch has a 20x multiplier). When idle it drifts forward slowly by itself.
-- Mouse: pushes every point on screen away from the cursor in screen space, strongest close by. Points nearest the cursor glow, and the camera tilts slightly toward the mouse.
-- Effects: bloom, a split-RGB noise pass, depth fog, light-ray sprites, dust particles and a vignette that tightens as you move faster.
-- Hover transition: startHoverTransition() eases the flight to a stop, disperses the flowers outward into floating glowing particles and muffles the ambient sound through a low-pass filter. stopHoverTransition() reverses it.
-- Audio: a looping ambient track via Web Audio. It starts muted and fades in/out when toggled.
+Give me a single-file, full-screen hero for a regenerative design studio called **Fernhollow**. It sits on top of an interactive 3D night valley of glowing flowers. A centred cream headline "Grown, not built." in tall condensed type sits over the valley, with a short caption, a round arrow button, a top nav and a sound toggle.
 
-Page basics: title "Fernhollow"; fonts Antonio (headline) and Manrope (everything else); black background, cream #f5efe2 text, dark #151510 on the cream pill. Unit --u: min(100vw/1600, 100vh/900), which becomes 1px at 820px and below. html/body overflow hidden; #valley is fixed full-screen and holds .js-canvas-container.
+The valley is the 3D flower valley from gladeye.com, used with permission. It is not rebuilt. The page runs the original compiled engine: their webpack runtime and chunks, including three.js r154, the valley scene class, its shaders and its post-processing. It also loads their ten valley assets. The supplied **HTML Code** section contains everything inlined in one file: every script chunk, every asset as a base64 data URI, and both fonts. Use that file as the source of truth. The prompt below describes the interface layer and how the valley is started.
 
-Interface (fixed above the canvas, pointer-events none except links/buttons):
-- Header (24u top, 44u sides): wordmark "Fernhollow" 26u weight 500; right side Work / About / Journal at 14.5u uppercase .16em tracking with 44u gap, then a cream pill "Let's talk" 46u tall with 26u side padding.
-- Hero centred (top:50%, translateY(-46%)): "Grown, not built." in Antonio 400 at 158u, line-height .92, tracking -.012em, no wrapping; caption "Rooted in nature. / Built for what's next." at 20u, 48u below; a 58u circle with a 1.5px cream border holding a right arrow, 34u below, filling cream on hover.
-- Bottom right at 44u: "Scroll to wander" 12.5u uppercase .16em, a 1px divider 26u tall, a 28u speaker icon button (speaker with X when muted, with waves when playing).
-- Loader: black full-screen cover with one pulsing 9u cream dot, fading out over 1s when the engine has loaded.
-- Interface reveal: starts at opacity 0 and fades in over 1.6s the first time the engine reports its intro has finished.
+How the valley behaves (all from the original engine):
+- **Flowers:** thousands of point-sprite flowers and leaves are scattered over a terrain map. Flowers bloom from small to full size as they approach the camera, and leaves grow in further back.
+- **Camera path:** the camera flies along a path baked into \`camera-path07.glb\`. Wheel or touch moves along it through a virtual scroller (20× touch multiplier). When idle it drifts forward slowly by itself.
+- **Mouse:** pushes every point on screen away from the cursor in screen space, with the strongest push close by. Points nearest the cursor glow, and the camera tilts slightly toward the mouse.
+- **Effects:** bloom, a split-RGB noise pass, depth fog, light ray sprites, dust particles and a vignette that tightens as you move faster.
+- **Hover transition:** \`startHoverTransition()\` eases the flight to a stop, disperses the flowers outward into floating glowing particles, and muffles the ambient sound through a low-pass filter. \`stopHoverTransition()\` reverses all of it.
+- **Audio:** a looping ambient track through the three.js \`AudioListener\`. It starts muted and fades in and out when toggled.
 
-Phones (820px and below): header padding 18px, nav links hidden so only the pill shows (40px tall, 12px text), headline clamp(64px,19vw,96px) and may wrap, caption 17px, "Scroll to wander" and the sound button centred at the bottom 30px up.
+---
 
-Engine API: new Valley(container, onLoaded, onIntroDone) with startHoverTransition()/stopHoverTransition(); an audio store with initAudio(), toggleMute(), isInitialized. onIntroDone is called every frame after the intro.`
+## 1. Page basics
+
+- Title: \`Fernhollow\`
+- Meta description: \`A regenerative design studio. Wander through a night valley of flowers that grows as you move.\`
+- Fonts: \`https://fonts.googleapis.com/css2?family=Antonio:wght@400&family=Manrope:wght@400;500&display=swap\`. Antonio is the headline face, and Manrope is used for everything else. The supplied file embeds both.
+- Colours: black background, cream \`#f5efe2\` text, dark text \`#151510\` on the cream pill.
+- Unit: \`--u:min(calc(100vw/1600),calc(100vh/900))\`, which becomes \`1px\` at 820px and below.
+- \`html\` and \`body\` have overflow hidden. \`#valley\` is fixed full screen and holds \`.js-canvas-container\`, which the engine mounts its canvas into. The engine's debug panel (\`.lil-gui\`) is hidden.
+
+## 2. Interface (fixed above the canvas, \`pointer-events:none\` except links and buttons)
+
+- **Header,** padding 24u top and 44u sides: the wordmark \`Fernhollow\` at 26u, weight 500. On the right, \`Work\`, \`About\`, \`Journal\` at 14.5u uppercase with .16em tracking and 44u gap, then the cream pill \`Let’s talk\`, 46u tall with 26u side padding.
+- **Hero,** centred horizontally and vertically (\`top:50%\`, \`translateY(-46%)\`):
+  - \`Grown, not built.\` in Antonio 400 at 158u, line height .92, tracking -.012em, no wrapping.
+  - \`Rooted in nature.\` / \`Built for what’s next.\` at 20u, line height 1.3, 48u below.
+  - A 58u circle with a 1.5px cream border holding a right arrow, 34u below. It fills cream on hover.
+- **Bottom right,** at 44u: \`Scroll to wander\` at 12.5u uppercase with .16em tracking, a 1px divider 26u tall, then a 28u speaker icon button. It shows a speaker with an X when muted and with waves when playing.
+- **Loader:** a black full-screen cover with one pulsing 9u cream dot. It fades out over 1s when the engine reports it has loaded.
+- **Interface reveal:** it starts at opacity 0 and fades in over 1.6s the first time the engine reports its intro has finished.
+
+## 3. Starting the original engine
+
+After all chunks have run:
+
+\`\`\`js
+self.webpackChunk_N_E.push([[90001],{},function(r){window.__req=r}]);
+__req(889);                                   // the valley module
+const Valley=window.__GE.et(), audioStore=window.__GE.Y();
+let introShown=false;
+const valley=new Valley(document.getElementById('valley'),
+  ()=>loader.classList.add('gone'),           // onLoaded
+  ()=>{ if(!introShown){ introShown=true; ui.classList.add('on') } });  // onIntroDone, called every frame after the intro
+audioStore().initAudio();
+sound.onclick=()=>{ const s=audioStore(); if(!s.isInitialized) return; const muted=s.toggleMute(); sound.setAttribute('aria-pressed', String(!muted)) };
+go.addEventListener('pointerenter',()=>valley.startHoverTransition());
+go.addEventListener('pointerleave',()=>valley.stopHoverTransition());
+\`\`\`
+
+The page chunk is patched with one line before its \`var ew=e=>{\` so the module exposes its classes: \`window.__GE={et:()=>et,Y:()=>Y};\`
+
+In the single-file version, each \`"valley/…"\` asset path inside the page chunk is replaced by its data URI. The camera path GLB URI must include \`name=camera-path.glb\`, because the engine picks its loader from the text after the first dot.
+
+## 4. Phones (820px and below)
+
+Header padding is 18px, and the nav links are hidden so only the \`Let’s talk\` pill shows (40px tall, 12px text). The headline is \`clamp(64px,19vw,96px)\` and may wrap. The caption is 17px. \`Scroll to wander\` and the sound button are centred at the bottom, 30px up.
+
+---
+
+## Interface code
+
+This is the interface page as served next to the original \`_next/static/chunks/\` and \`valley/\` files. The HTML Code section has the same page with all of them inlined.
+
+\`\`\`html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fernhollow</title>
+<meta name="description" content="A regenerative design studio. Wander through a night valley of flowers that grows as you move.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--u:min(calc(100vw/1600),calc(100vh/900));--cream:#f5efe2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{color:var(--cream);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#valley{position:fixed;inset:0}
+.js-canvas-container{position:absolute;inset:0}
+.js-canvas-container canvas{display:block;width:100%!important;height:100%!important}
+.lil-gui{display:none!important}
+.ui{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.ui.on{opacity:1}
+.ui a,.ui button{pointer-events:auto}
+header{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(24*var(--u)) calc(44*var(--u)) 0}
+.logo{font-size:calc(26*var(--u));font-weight:500;letter-spacing:-.02em}
+nav{display:flex;align-items:center;gap:calc(44*var(--u));font-size:calc(14.5*var(--u));font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+nav a:not(.pill){transition:opacity .2s}nav a:not(.pill):hover{opacity:.6}
+.pill{display:inline-flex;align-items:center;height:calc(46*var(--u));padding:0 calc(26*var(--u));border-radius:99px;background:var(--cream);color:#151510;transition:transform .25s}
+.pill:hover{transform:translateY(-1px)}
+.hero{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{font:400 calc(158*var(--u))/.92 Antonio,"Arial Narrow",sans-serif;letter-spacing:-.012em;white-space:nowrap}
+.cap{margin-top:calc(48*var(--u));font-size:calc(20*var(--u));line-height:1.3}
+.go{display:grid;place-items:center;margin-top:calc(34*var(--u));width:calc(58*var(--u));height:calc(58*var(--u));border:1.5px solid var(--cream);border-radius:50%;transition:background .3s,color .3s}
+.go:hover{background:var(--cream);color:#151510}
+.go svg{width:calc(22*var(--u));height:calc(22*var(--u));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.corner{position:absolute;right:calc(44*var(--u));bottom:calc(44*var(--u));display:flex;align-items:center;gap:calc(18*var(--u));font-size:calc(12.5*var(--u));font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.corner i{width:1px;height:calc(26*var(--u));background:rgba(245,239,226,.45)}
+.sound{display:grid;place-items:center;width:calc(28*var(--u));height:calc(28*var(--u))}
+.sound svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sound .w{transition:opacity .3s}.sound[aria-pressed=false] .w{opacity:0}
+.sound[aria-pressed=true] .x{opacity:0}
+.loader{position:fixed;inset:0;z-index:3;display:grid;place-items:center;background:#000;transition:opacity 1s ease;pointer-events:none}
+.loader.gone{opacity:0}
+.loader span{width:calc(9*var(--u));height:calc(9*var(--u));min-width:6px;min-height:6px;border-radius:50%;background:var(--cream);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.4);opacity:.4}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+@media (max-width:820px){
+  :root{--u:1px}
+  header{padding:18px 18px 0}
+  nav a:not(.pill){display:none}
+  .pill{height:40px;padding:0 18px;font-size:12px}
+  .hero{left:20px;right:20px}
+  .corner{left:20px;justify-content:center}
+  h1{font-size:clamp(64px,19vw,96px);white-space:normal}
+  .cap{font-size:17px}
+  .corner{right:20px;bottom:30px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.loader span{animation:none}}
+</style>
+</head>
+<body>
+<div id="valley" aria-hidden="true"><div class="js-canvas-container"></div></div>
+<div class="ui" id="ui">
+  <header>
+    <a class="logo" href="#" aria-label="Fernhollow">Fernhollow</a>
+    <nav aria-label="Main"><a href="#">Work</a><a href="#">About</a><a href="#">Journal</a><a class="pill" href="#">Let’s talk</a></nav>
+  </header>
+  <section class="hero">
+    <h1>Grown, not built.</h1>
+    <p class="cap">Rooted in nature.<br>Built for what’s next.</p>
+    <a class="go" href="#" id="go" aria-label="See our work"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </section>
+  <div class="corner"><span>Scroll to wander</span><i></i>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="Ambient sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="m16 10 4 4m0-4-4 4"/></svg></button>
+  </div>
+</div>
+<div class="loader" id="loader"><span></span></div>
+<script src="_next/static/chunks/webpack-a76c04a7ba9aa4ef.js"></script>
+<script src="_next/static/chunks/fd9d1056-76aadce26f555392.js"></script>
+<script src="_next/static/chunks/123-3b7f3df3cc5866d7.js"></script>
+<script src="_next/static/chunks/450-96e2a31dde902aa5.js"></script>
+<script src="_next/static/chunks/567-6466d5cc81546a43.js"></script>
+<script src="_next/static/chunks/340-4c85e05b44fc7370.js"></script>
+<script src="_next/static/chunks/15-91b52fecfdd8e21a.js"></script>
+<script src="_next/static/chunks/780-35f43a00462f78e8.js"></script>
+<script src="_next/static/chunks/419-c9aec889e32d9e7b.js"></script>
+<script src="_next/static/chunks/131-8efcfd03f067c029.js"></script>
+<script src="_next/static/chunks/app/layout-681f1a9fe4dd4628.js"></script>
+<script src="_next/static/chunks/4b5b508e-6dceef0b9f02cb18.js"></script>
+<script src="_next/static/chunks/8-5234b317a5794281.js"></script>
+<script src="_next/static/chunks/785-3ec288b614fa287f.js"></script>
+<script src="_next/static/chunks/b536a0f1-51636bd4ac051d8f.js"></script>
+<script src="_next/static/chunks/596-40a806be0d0d2bb3.js"></script>
+<script src="_next/static/chunks/app/page-4c279de0997d388f.js"></script>
+<script>
+// boot the original flower valley from its own bundle, outside of its React page
+self.webpackChunk_N_E.push([[90001],{},function(r){window.__req=r}]);
+__req(889);
+const Valley=window.__GE.et(),audioStore=window.__GE.Y();
+let introShown=false;
+const valley=new Valley(document.getElementById('valley'),
+  ()=>document.getElementById('loader').classList.add('gone'),
+  ()=>{if(!introShown){introShown=true;document.getElementById('ui').classList.add('on')}});
+audioStore().initAudio();
+const sound=document.getElementById('sound');
+sound.onclick=()=>{const s=audioStore();if(!s.isInitialized)return;const muted=s.toggleMute();sound.setAttribute('aria-pressed',String(!muted))};
+// hovering the arrow eases the camera to a stop and muffles the sound, like the original call to action
+const go=document.getElementById('go');
+go.addEventListener('pointerenter',()=>valley.startHoverTransition());
+go.addEventListener('pointerleave',()=>valley.stopHoverTransition());
+</script>
+</body>
+</html>
+\`\`\``
   },
   {
     folder: 'maison-vell',
@@ -445,170 +607,1797 @@ Dependencies: React, ReactDOM, Tailwind CSS and Vite only.`
     title: 'Try the Look — Runway',
     description: 'Nike streetwear outfit carousel: six models turn on a 3D ring, a "View look" popup pins each piece, and a styling bag tracks sizes and bundle pricing.',
     type: 'Page',
-    prompt: `Build a single page that recreates a Shopify "runway" section called "Try the Look." exactly as specified. It is a Nike-branded streetwear outfit carousel. Six full-body models stand on a white stage, arranged in depth on a turning 3D ring with blurred outer figures. The carousel advances every 5 seconds, with a 01–06 progress bar, arrows and a pause button. It has a custom "Drag / View" cursor and a "View look" popup with numbered product pins. A right-hand "In this look" panel lists the pieces with plus buttons and size pickers, and ends with a "Complete the look" bundle price and an "Add full look to bag" button. A local "styling bag" dialog keeps the shortlist. Keep every Nike name, product name, price and shop link exactly as listed below.
+    prompt: `# Try the Look. — Runway: exact recreation prompt
 
-Write plain HTML, CSS and vanilla JavaScript with no frameworks. The section is a custom element \`<runway-section>\` defined with \`customElements.define\`.
+Build a single page that recreates the user's own static export of a Shopify "runway" section called "Try the Look." exactly as it is. It is a Nike-branded streetwear outfit carousel. Six full-body models stand on a white stage, arranged in depth on a turning 3D ring with blurred outer figures. The carousel advances every 5 seconds, with a 01–06 progress bar, arrows and a pause button. It has a custom "Drag / View" cursor and a "View look" popup with numbered product pins. A right-hand "In this look" panel lists the pieces with plus buttons and size pickers, and ends with a "Complete the look" bundle price and an "Add full look to bag" button. A local "styling bag" dialog keeps the shortlist. Keep every Nike name, product name, price and shop link exactly as listed below.
 
-Page basics: \`<html lang="en">\`, title "Try the Look — Runway", meta description "Six looks, styled head to toe. Explore the runway, isolate a look, and tap a pin to see the piece.", preload the first model image. Global reset with Helvetica/Arial/sans-serif body font, colour #151413, background #fff, overflow-x hidden. Document order: a site header (class shopify-section-group-header-group, height 88px, Nike swoosh logo, nav links Home/Nike Orbit/Hand Rail Pro/Runway, a bag button with count badge), then <main> holding <runway-section>, then a styling-bag <dialog>, a toast div, and the deferred script.
+Write plain HTML, CSS and vanilla JavaScript with no frameworks. The section is a custom element \`<runway-section>\` defined with \`customElements.define\`. Every number in this brief comes from the final source and must be used as given.
 
-The <runway-section> carries id, classes "rw rw--add-icon rw--popup rw--list has-dividers has-border", and data attributes: data-feel="balanced" (spring stiffness 95, critically damped), data-blur="true", data-style="ring" (desktop 3D ring layout), data-mstyle="classic" (phone diagonal-line layout), data-fit="true", data-height-mode="original", data-mheight-mode="custom", data-mheight-vh="109", data-autoplay="true", data-speed="5000", data-msg-choose="Pick a size for: [items]", data-msg-error="Couldn't add to bag. Please try again.", data-msg-soldout="Sold out".
+---
 
-Assets (use exactly, do not re-host): Nike swoosh SVG, six model cut-out WebPs (640px src + 1080px srcset) at https://reel-ref-try-the-look.vercel.app/assets/model-1..6-640.webp and original-look-1..6.webp, non-sequential per look (look 2 uses model-5, look 3 uses model-4, look 4 uses model-6, look 5 uses model-3, look 6 uses model-2), and 8 product thumbnails (source-tatum-5-orbit-copy, source-tatum-5-orbit, source-air-jordan-12-retro-copy, source-tshirt, source-sweatshirt, source-sweatshirt-plus, source-hoodie, source-hoodie-black, all .webp) under the same assets path. Inter 600 woff2 loads for header nav only; everything else uses Helvetica/Arial/sans-serif system stack.
+## 1. Page basics
 
-Design tokens on the section: --rw-c-stage/#ffffff, --rw-c-text/#151413, --rw-c-muted/#66625c, --rw-c-accent/#0e0e0e, --rw-c-line/#c8c8c8, heading size 46px desktop/24px phone, panel width 380px, easings --rw-ease: cubic-bezier(.16,1,.3,1) (used almost everywhere), --rw-ease-spring: cubic-bezier(.34,1.56,.64,1) for pin pop-ins.
+- \`<html lang="en">\`, \`<meta charset="utf-8">\`, \`<meta name="viewport" content="width=device-width,initial-scale=1">\`, \`<meta name="theme-color" content="#ffffff">\`.
+- Title: \`Try the Look — Runway\`.
+- Meta description: \`Six looks, styled head to toe. Explore the runway, isolate a look, and tap a pin to see the piece.\`
+- Preload the first model: \`<link rel="preload" as="image" href="https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp" fetchpriority="high">\`.
+- Global reset: \`* {box-sizing:border-box}\`. \`html, body\` have margin 0, padding 0, max-width 100%, font-family \`Helvetica, Arial, sans-serif\`, colour \`#151413\` and background \`#fff\`. \`body\` has \`overflow-x:hidden\`. Buttons, inputs and selects use \`font: inherit\`. Links have \`color: inherit\` and no underline. Buttons have \`color: inherit\`. Buttons and links have \`-webkit-tap-highlight-color: transparent\`. \`button:focus-visible\` and \`a:focus-visible\` get \`outline: 2px solid #151413; outline-offset: 4px\`. \`[hidden]\` is \`display:none !important\`. \`:root\` has \`color-scheme: light\`.
+- Root theme variables (mirroring Shopify Horizon tokens): \`--font-body--family: Helvetica,Arial,sans-serif\`, \`--font-body--weight: 400\`, \`--font-heading--family: Helvetica,Arial,sans-serif\`, \`--font-heading--weight: 400\`, \`--color-primary-button-background: #151413\`, \`--color-primary-button-text: #fff\`, \`--style-border-radius-buttons-primary: 0px\`.
+- Document order inside \`<body>\`:
+  1. \`<header class="site-header shopify-section-group-header-group">\`. The class name \`shopify-section-group-header-group\` matters because the script measures it to fit the section under the header.
+  2. \`<main>\` holding the \`<runway-section>\`.
+  3. \`<dialog id="bag-dialog">\`, the styling bag.
+  4. \`<div id="bag-status" role="status" aria-live="polite">\`, the toast.
+  5. The script (deferred).
 
-Layout: desktop ≥1100px is a grid (flexible stage column | 380px panel) inside a sticky frame sized to fill the viewport minus the 88px header. Left column: title "Try the Look.", subtitle, the stage (actors layer with 12 queue bodies — 6 originals + 6 clones — placed on a 3D ring via trig math: cx/R/P/floor/horizon constants, per-body phi/z/persp/scale/x/opacity/blur computed from a spring-animated continuous position, a front hero overlay that swaps seamlessly with the front body at rest, a light-sweep flash on every look change, a custom "Drag"/"View" cursor that lerps toward the pointer), and a controls row (prev/next arrows, six width-animating ticks with a 5s autoplay fill bar and look name, autoplay toggle). Right column: "In this look" panel with per-look product rows (thumbnail, vendor line, name, price, a plus-button size picker with pill radios, add-to-bag states loading/added with spinner/checkmark/burst-ring), and a bundle footer (~~$547.00~~ **$492.30**, "Add full look to bag" CTA that adds all ready-sized pieces and opens pending size pickers for the rest).
+### 1.1 Site header
 
-Each look's exact data: 1 "The City Edit" (Air Jordan 12 Retro · Tshirt · Sweatshirt), 2 "Gallery Opening" (Tatum 5 Orbit · Hoodie Black[New] · Tshirt), 3 "Gallery Opening" (Sweatshirt Plus · Tatum 5 Orbit[New] · Tshirt), 4 "Studio Day" (Hoodie Black · Air Jordan 12 Retro · Tshirt), 5 "Studio Day" (Sweatshirt · Tatum 5 Orbit · Tshirt), 6 "Studio Day" (Hoodie · Luka 5 · Tshirt). Each look holds one $149 shoe and two $199 apparel pieces = $547, bundle at 10% off = $492.30. Products: Air Jordan 12 Retro / Tatum 5 Orbit / Luka 5 (shoe sizes 40–46, vendor line literally "Nikey | Password: 1"), Tshirt / Sweatshirt / Sweatshirt Plus / Hoodie / Hoodie Black (sizes S, L, M, XL in that order, vendor "Nike"), each at https://nike-makknzjs.myshopify.com/products/<slug>. Three numbered product pins per look (hero + popup), each linked to its panel row; pins are hidden on the runway hero itself and only shown inside the "View look" popup (opened by clicking the front hero or a FLIP-animated grow transition from the runway spot).
+- Height 88px, padding \`0 40px\`, flex row, \`align-items:center\`, gap 32px, \`border-bottom: 1px solid #e4e4e4\`, background \`#fff\`, \`position:relative\`, z-index 50.
+- Brand link \`<a href="./" class="brand" aria-label="Runway home">\` with \`margin-right:auto\`, inline-flex. It holds \`<img>\` of the Nike swoosh (https://reel-ref-try-the-look.vercel.app/assets/nike-logo.svg) with \`width=68 height=24 alt="Nike"\`. The image is display block, 68×24 px, \`object-fit: contain\`.
+- \`<nav aria-label="Main navigation">\`: flex, gap 28px, font-size 14px, font-weight 600, font-family \`Inter, Helvetica, Arial, sans-serif\` (the only place Inter is used). Each link has padding \`12px 0\`. On hover the link gets \`text-decoration: underline; text-underline-offset: 4px\`. The links, in order:
+  1. \`Home\` → \`./\`
+  2. \`Nike Orbit\` → \`https://nike-makknzjs.myshopify.com/pages/nike-orbit\` (\`target="_blank" rel="noopener noreferrer"\`)
+  3. \`Hand Rail Pro\` → \`https://nike-makknzjs.myshopify.com/pages/scene-rail\` (\`target="_blank" rel="noopener noreferrer"\`)
+  4. \`Runway\` → \`./\` with \`aria-current="page"\`
+- Bag button \`<button id="open-bag" aria-label="Open styling bag">\`: flex, centred, gap 5px, no background or border, min 44×44, pointer cursor. It contains:
+  - An outline shopping-bag SVG, 22×24, viewBox \`0 0 24 26\`, no fill, \`stroke="currentColor"\`, stroke-width 1.3, path \`M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2\`.
+  - \`<span data-cart-count>0</span>\` at 10px.
 
-Interactions: pointer drag/swipe on the stage (ring mode advances continuously with momentum and snap-to-nearest on release; phone "classic" mode is a one-swipe-per-look diagonal receding line with per-body follow-lag springs), trackpad horizontal wheel, ArrowLeft/ArrowRight keys, clicking a tick/arrow/pin/queue-body, Escape closes the popup or a mobile size sheet. A localStorage "styling bag" (key runway-styling-bag-v3) persists {id,quantity} entries validated against the 8-product/variant catalog, shows a toast on add, and the header bag button opens a <dialog> listing rows with a remove button, a reference subtotal, and a "Download outfit shortlist" button that exports a .txt file. On phones (≤749px) the carousel becomes a horizontal snap-scroll product list, the control row is replaced by a thin progress line, and the size picker opens as a bottom sheet with a scrim. Respect prefers-reduced-motion by removing springs/entrance animations and jumping values directly to their targets.`
+### 1.2 The section element and its attributes
+
+The \`<runway-section>\` has \`id="Runway-template--28035983671601__the_runway_wdM8BG"\` and classes \`rw rw--add-icon rw--popup rw--list has-dividers has-border\`. Its data attributes, which the script reads:
+
+| attribute | value | meaning |
+|---|---|---|
+| \`data-feel\` | \`balanced\` | spring stiffness 95, follow lag 0.04 s per place in line |
+| \`data-blur\` | \`true\` | depth blur on queue bodies |
+| \`data-mblur\` | \`true\` | motion blur (line mode only, desktop; unused in ring) |
+| \`data-style\` | \`ring\` | desktop layout = 3D ring |
+| \`data-mstyle\` | \`classic\` | phone layout = classic diagonal line |
+| \`data-fit\` | \`true\` | desktop frame = viewport minus header height |
+| \`data-height-mode\` | \`original\` | desktop height rule |
+| \`data-height-vh\` | \`100\` | (unused in original mode) |
+| \`data-mheight-mode\` | \`custom\` | phone height = custom percentage |
+| \`data-mheight-vh\` | \`109\` | phone frame = 109% of the viewport height |
+| \`data-reflect\` | \`false\` | no floor reflection |
+| \`data-autoplay\` | \`true\` | autoplay on |
+| \`data-speed\` | \`5000\` | 5 s per look |
+| \`data-after-add\` | \`stay\` | stay on page after adding |
+| \`data-bundle-code\` | \`""\` | no discount code |
+| \`data-msg-choose\` | \`Pick a size for: [items]\` | message when sizes are missing |
+| \`data-msg-error\` | \`Couldn’t add to bag. Please try again.\` | error copy (curly apostrophe) |
+| \`data-msg-soldout\` | \`Sold out\` | sold-out label |
+
+Its inline style sets the design tokens listed in section 4.
+
+---
+
+## 2. Assets
+
+All images are referenced by absolute URL on the user's deployment, \`https://reel-ref-try-the-look.vercel.app/assets/…\`. Do not re-host them and do not use relative \`assets/\` paths. Model and product images are transparent-background WebP cut-outs (they have an alpha channel), and they sit directly on the white stage and panel.
+
+### 2.1 Logo
+
+| URL | shows | where |
+|---|---|---|
+| https://reel-ref-try-the-look.vercel.app/assets/nike-logo.svg | Black Nike swoosh, viewBox \`135.5 361.38 1000 356.39\` (no fill set, so it renders black) | Header brand, 68×24 desktop / 48×17 phone, \`object-fit: contain\` |
+
+### 2.2 Model cut-outs (runway figures)
+
+Each look uses one 640-wide image as \`src\` and its 1080-wide original in \`srcset\`. Every model \`<img>\` has \`srcset="<640 url> 640w, <1080 url> 1080w"\`, \`sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px"\`, \`loading="eager"\`, \`decoding="async"\`, \`width="1100" height="1956"\`, \`draggable="false"\`, the attribute \`data-model-image\`, and \`alt\` = the look name. Clones made by the script get \`loading="lazy"\`.
+
+| Look # (index) | 640 px src (640×1138) | 1080 px srcset (1080×1920) | shows |
+|---|---|---|---|
+| 1 (0) "The City Edit" | https://reel-ref-try-the-look.vercel.app/assets/model-1-640.webp | https://reel-ref-try-the-look.vercel.app/assets/original-look-1.webp | Young man with curly dark hair, arms crossed, charcoal-grey crew knit, wide light-blue denim, grey sneakers |
+| 2 (1) "Gallery Opening" | https://reel-ref-try-the-look.vercel.app/assets/model-5-640.webp | https://reel-ref-try-the-look.vercel.app/assets/original-look-5.webp | Man with braids, white oversized tee, very wide washed vintage denim, white sneakers |
+| 3 (2) "Gallery Opening" | https://reel-ref-try-the-look.vercel.app/assets/model-4-640.webp | https://reel-ref-try-the-look.vercel.app/assets/original-look-4.webp | Man in olive-green chunky knit, brown wide trousers, tan shoes |
+| 4 (3) "Studio Day" | https://reel-ref-try-the-look.vercel.app/assets/model-6-640.webp | https://reel-ref-try-the-look.vercel.app/assets/original-look-6.webp | Man in sunglasses, black tee, chain necklace, pale wide jeans, white sneakers |
+| 5 (4) "Studio Day" | https://reel-ref-try-the-look.vercel.app/assets/model-3-640.webp | https://reel-ref-try-the-look.vercel.app/assets/original-look-3.webp | Man in burgundy/rust knit over white tee, grey wide jeans, black shoes |
+| 6 (5) "Studio Day" | https://reel-ref-try-the-look.vercel.app/assets/model-2-640.webp | https://reel-ref-try-the-look.vercel.app/assets/original-look-2.webp | Man in light-grey crew sweatshirt, light washed wide denim, white sneakers |
+
+Note the non-sequential file mapping: look 2 uses model-5, look 3 uses model-4, look 4 uses model-6, look 5 uses model-3 and look 6 uses model-2. Each model image appears three times in the DOM:
+- in the queue body (\`.rw__model\`) for the look,
+- in the clone of that body (the script clones bodies 0–5 into bodies 6–11),
+- in the matching hero (\`.rw__hero\`).
+
+The hero's \`data-probe\` attribute holds the same 640 URL, which the script uses for feet detection (section 8.6). In the popup the clone's \`sizes\` is rewritten to \`round(h × 0.5625)px\`.
+
+Model images start at \`opacity:0\`. When \`image.decode()\` resolves (or on load, if decode throws but \`naturalWidth\` exists), they get class \`is-decoded\`, which sets \`opacity:1\`. There is no transition: the image appears in one step.
+
+### 2.3 Product images (panel thumbnails, size-sheet thumbnails, bag rows)
+
+| URL | natural size | shows | used for product |
+|---|---|---|---|
+| https://reel-ref-try-the-look.vercel.app/assets/source-tatum-5-orbit-copy.webp | 400×400 | Low-top sneaker, light grey/cream with dark-brown swoosh and small pink accents, side view | "Air Jordan 12 Retro" |
+| https://reel-ref-try-the-look.vercel.app/assets/source-tatum-5-orbit.webp | 400×400 | Air Jordan 3 style: white leather, black collar, grey elephant print, red accents | "Tatum 5 Orbit" |
+| https://reel-ref-try-the-look.vercel.app/assets/source-air-jordan-12-retro-copy.webp | 400×400 | Black low-top leather sneaker with white midsole | "Luka 5" |
+| https://reel-ref-try-the-look.vercel.app/assets/source-tshirt.webp | 400×563 | Black jersey tee on a hanger, pink rib collar, white gothic "Reign" print with a star | "Tshirt" |
+| https://reel-ref-try-the-look.vercel.app/assets/source-sweatshirt.webp | 400×581 | Beige crew-neck sweatshirt on a hanger, small chest print | "Sweatshirt" |
+| https://reel-ref-try-the-look.vercel.app/assets/source-sweatshirt-plus.webp | 393×600 (HTML says 400×610) | Bottle-green hoodie, cream varsity "VERDO ORIGINAL" lettering | "Sweatshirt Plus" |
+| https://reel-ref-try-the-look.vercel.app/assets/source-hoodie.webp | 400×555 | Heather-grey hoodie with black "THANK GOD I'M AN ATHEIST" print | "Hoodie" |
+| https://reel-ref-try-the-look.vercel.app/assets/source-hoodie-black.webp | 400×536 | Black hoodie with a grey star/snowflake graphic | "Hoodie Black" |
+
+In the panel these are \`<img loading="lazy" decoding="async" alt="">\` with \`width=400\` and \`height\` = the natural height from the table. Shoes are 400. The others are tee 563, sweatshirt 581, sweatshirt plus 610, hoodie 555, hoodie black 536. In the mobile size sheet they are \`width=160\` with heights scaled the same way: shoes 160, tee 225, sweatshirt 232, sweatshirt plus 244, hoodie 222, hoodie black 214.
+
+### 2.4 Data and other files
+
+- Product catalog JSON for the bag: https://reel-ref-try-the-look.vercel.app/native-catalog.json (described in section 6.3). In the standalone version, inline its contents as a JS object, with every \`image\` rewritten to the absolute asset URL above, rather than fetching a relative \`native-catalog.json\`.
+- Font: https://reel-ref-try-the-look.vercel.app/assets/inter-600.woff2 (section 3).
+- The original registers a service worker \`./sw.js\` (https://reel-ref-try-the-look.vercel.app/sw.js) with errors swallowed. Leave it out in the standalone.
+- Complete list of asset URLs used (22): inter-600.woff2, model-1…6-640.webp, original-look-1…6.webp, nike-logo.svg, and source-air-jordan-12-retro-copy, source-hoodie-black, source-hoodie, source-sweatshirt-plus, source-sweatshirt, source-tatum-5-orbit-copy, source-tatum-5-orbit and source-tshirt (all .webp). Every one sits under \`https://reel-ref-try-the-look.vercel.app/assets/\`.
+
+---
+
+## 3. Fonts
+
+- **Inter 600 (header nav only).** Declare \`@font-face { font-family: Inter; src: url(<woff2>) format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }\`. In the standalone file, embed the woff2 as a base64 data URI (\`data:font/woff2;base64,…\`). The original file is https://reel-ref-try-the-look.vercel.app/assets/inter-600.woff2 (39,620 bytes). Apply it only to \`.site-header nav\` (\`font-family: Inter, Helvetica, Arial, sans-serif\`), at 14px / 600 on desktop and 11px on phones.
+- **Everything else** uses the system stack \`Helvetica, Arial, sans-serif\`, at weight 400 by default. The heading family \`--rw-hf\` resolves to the same stack at weight \`--rw-hw: 400\`. Product names, buttons and the bundle title use weight 500. Pin numbers, thumbnail number badges and the "New" tag use 600. Nothing loads from Google Fonts.
+- The section uses \`-webkit-font-smoothing: antialiased\`. Tick labels, the popup kicker and counts use \`font-variant-numeric: tabular-nums\`.
+
+---
+
+## 4. Tokens
+
+### 4.1 Inline tokens on the section (exact values)
+
+| token | value |
+|---|---|
+| \`--rw-c-stage\` | \`#ffffff\` (stage background) |
+| \`--rw-c-panel\` | \`#ffffff\` (panel background) |
+| \`--rw-c-text\` | \`#151413\` |
+| \`--rw-c-muted\` | \`#66625c\` |
+| \`--rw-c-accent\` | \`#0e0e0e\` |
+| \`--rw-c-on-accent\` | \`#ffffff\` |
+| \`--rw-c-line\` | \`#c8c8c8\` |
+| \`--rw-card\` | \`#DFDFDF\` (card mode only, unused in list mode) |
+| \`--rw-hf\` | \`var(--font-heading--family, inherit)\` |
+| \`--rw-hw\` | \`400\` |
+| \`--rw-h-d\` / \`--rw-h-m\` | \`46px\` / \`24px\` (title) |
+| \`--rw-sub-d\` / \`--rw-sub-m\` | \`12px\` / \`12px\` |
+| \`--rw-eyebrow-d\` / \`-m\` | \`11px\` / \`10px\` (no eyebrow element in this export) |
+| \`--rw-label-d\` / \`-m\` | \`10px\` / \`9px\` |
+| \`--rw-chip-d\` / \`-m\` | \`17px\` / \`18px\` (popup look name) |
+| \`--rw-ph-d\` / \`-m\` | \`18px\` / \`16px\` (panel heading) |
+| \`--rw-pt-size-d\` / \`-m\` | \`13px\` / \`12px\` (product title) |
+| \`--rw-price-d\` / \`-m\` | \`12px\` / \`12px\` |
+| \`--rw-opt-d\` / \`-m\` | \`11px\` / \`11px\` |
+| \`--rw-total-d\` / \`-m\` | \`16px\` / \`16px\` |
+| \`--rw-thumb-d\` / \`-m\` | \`92px\` / \`62px\` |
+| \`--rw-tag-top\` / \`--rw-tag-left\` | \`18px\` / \`0px\` |
+| \`--rw-thumb-radius\` | \`0px\` |
+| \`--rw-morph\` | \`900ms\` |
+| \`--rw-bar-r\` | \`20px\` (mobile docked panel radius) |
+| \`--rw-panel-w\` | \`380px\` |
+| \`--rw-panel-pad-d\` | \`32px\` |
+| \`--rw-radius\` | \`0px\` |
+| \`--rw-max\` | \`none\` |
+| \`--rw-speed\` | \`5s\` |
+| \`--rw-ax\` | \`40%\` (rewritten by the script to the hero x in %) |
+| \`--rw-btn-radius\` | \`0px\` |
+| \`--rw-pill-radius\` | \`30px\` |
+| \`--rw-add-radius\` | \`20px\` |
+
+### 4.2 Derived tokens (on \`runway-section\`)
+
+- Desktop sizes: \`--rw-h\`, \`--rw-sub\`, \`--rw-label\`, \`--rw-chip\`, \`--rw-ph\`, \`--rw-pt-size\`, \`--rw-price\`, \`--rw-opt\`, \`--rw-total\` and \`--rw-thumb\` take their \`-d\` values. \`--rw-panel-pad\` = 32px. \`--rw-model-h\` defaults to 560px and is overwritten by the script.
+- Colours: \`--rw-stage\` = #ffffff, \`--rw-panel\` = #ffffff, \`--rw-text\` = \`--rw-head\` = #151413, \`--rw-muted\` = #66625c, \`--rw-accent\` = #0e0e0e, \`--rw-on-accent\` = #ffffff, \`--rw-line\` = #c8c8c8.
+- Buttons: \`--rw-btn-bg\` = \`--color-primary-button-background\` = #151413, \`--rw-btn-fg\` = #fff, \`--rw-btn-radius\` = \`--style-border-radius-buttons-primary\` = 0px.
+- Easings:
+  - \`--rw-ease: cubic-bezier(.16,1,.3,1)\`: long, silky deceleration, used almost everywhere.
+  - \`--rw-ease-silk: cubic-bezier(.65,0,.35,1)\`: symmetric, for the light sweep.
+  - \`--rw-ease-spring: cubic-bezier(.34,1.56,.64,1)\`: overshoot, for pin pop-ins and pills.
+  - \`--rw-ease-sheet: cubic-bezier(.32,.72,0,1)\`: bottom-sheet slide.
+- \`--rw-pin-base: .15s\` (\`.6s\` only in morph modes).
+- The section is \`display:block; position:relative\`, with colour \`--rw-text\`, background \`--rw-panel\` and the body font family and weight.
+
+---
+
+## 5. Layout
+
+### 5.1 Frame and grid (desktop ≥1100px)
+
+- \`.rw__sticky\` has height \`var(--rw-frame-h, 100svh)\` and is a flex column. The script sets \`--rw-frame-h\` (section 8.1). On desktop this is \`max(380, innerHeight − 88)\`, so the header plus the section fill exactly one screen.
+- \`.rw__grid\` is a grid with \`grid-template-columns: minmax(0,1fr) 380px\` and \`grid-template-rows: minmax(0,1fr)\`, full width, \`max-width: none\`, centred.
+- **Left column \`.rw__left\`**: relative, flex column, background white (stage), \`overflow:hidden\`. It contains \`.rw__head\`, \`.rw__stage\`, \`.rw__controls\` and the popup \`.rw__lb\`.
+- **Right column \`.rw__panel.has-rule\`**: background white, \`border-left: 1px solid #c8c8c8\`. \`.rw__panel-inner\` is \`position:absolute; inset:0\`, a flex column.
+
+### 5.2 Head
+
+- \`.rw__head\` is flex, \`justify-content: space-between\`, \`align-items: flex-end\`, gap 24px, padding \`44px 56px 0\`, z-index 5.
+- \`.rw__intro\` is a flex column, gap 12px, max-width 640px. It contains:
+  - \`<h2 class="rw__title">Try the Look.</h2>\`: margin 0, heading family, weight 400, 46px, line-height 1, letter-spacing −0.02em, colour #151413.
+  - \`<p class="rw__sub">Six looks, styled head to toe. Tap a pin to see the piece.</p>\`: 12px, line-height 1.55, colour #66625c, max-width 46ch.
+- Next to the intro is the visually hidden live region \`<span class="rw__sr" aria-live="polite" aria-atomic="true" data-rw-live>\`. It announces e.g. "Look 2: Gallery Opening" on each change.
+- \`.rw__sr\` is the standard screen-reader-only style: absolute, 1×1, \`clip: rect(0,0,0,0)\`, nowrap.
+
+### 5.3 Stage
+
+- \`.rw__stage[data-rw-stage]\` has \`tabindex="0" role="region" aria-roledescription="carousel"\` and \`aria-label="Try the Look. — use arrow keys or swipe to change look"\`. It is relative, \`flex: 1 1 auto\`, \`min-height: 0\`, \`touch-action: pan-y\`, \`user-select: none\`, \`cursor: grab\` (\`grabbing\` while dragging), no outline, \`overflow: hidden\`, z-index 0. \`:focus-visible\` gives \`box-shadow: inset 0 0 0 2px #0e0e0e\`.
+- Children, in order:
+  1. \`.rw__actors[data-rw-actors]\` (absolute, inset 0) with the six \`.rw__model\` queue bodies. The script appends six clones to it.
+  2. \`.rw__heroes[data-rw-heroes]\` (absolute, inset 0, \`pointer-events:none\`, z-index 1500) with the six \`.rw__hero\` elements.
+  3. \`<span class="rw__sweep">\` (absolute, inset 0, z-index 1550, \`mix-blend-mode: soft-light\`, no pointer events).
+  4. The custom cursor \`<span class="rw__cursor" data-rw-cursor>\`, which contains \`<span class="rw__cursor-in">\` holding \`<span class="rw__cursor-label rw__cursor-drag">Drag</span><span class="rw__cursor-label rw__cursor-view">View</span>\`.
+  5. \`<span class="rw__walk"><span class="rw__walk-line"></span></span>\` (phone-only progress line).
+- **Queue body** \`.rw__model[data-rw-model][data-index=i][aria-hidden=true]\` is absolute at left 0, bottom 0, with \`transform-origin: 50% 100%\`, \`will-change: transform, opacity\` and initial opacity 0. Inside it:
+  - \`<span class="rw__shadow">\`.
+  - \`.rw__figure\` with style \`--rw-ar: 0.5625\`: relative, height \`var(--rw-model-h)\`, \`aspect-ratio: var(--rw-ar)\` (9:16).
+  - Inside the figure, \`.rw__art\` (absolute, inset 0, \`transform: translateY(calc(var(--rw-foot,0) * 100%))\`) holds the \`<img>\` and a \`<button class="rw__hit" data-rw-go="i" aria-label="Look N: Name" tabindex="-1">\`.
+  - The image is absolute, inset 0, 100%×100%, \`object-fit: contain\`, \`object-position: 50% 100%\`, no pointer events, not draggable.
+  - \`.rw__hit\` is absolute, inset 0, z-index 1, transparent, no border, radius 24px, pointer cursor. On \`:focus-visible\` it gets a 2px accent outline at 6px offset.
+- **Contact shadow** \`.rw__shadow\`: absolute, left 58%, bottom 0, width 150%, height 9% (min 14px, max 46px), \`transform: translate(-50%, 50%)\`, \`filter: blur(2px)\`. Background \`radial-gradient(closest-side, rgb(20 16 12/.30), rgb(20 16 12/.14) 45%, rgb(20 16 12/.04) 75%, rgb(20 16 12/0))\`.
+- **Hero** \`.rw__hero[data-rw-hero][data-index=i]\` carries \`data-name\`, \`data-label="Look N: Name"\` and \`data-probe=<640 URL>\`. The first hero has class \`is-on\`. It is absolute at \`left: var(--rw-hx, 72%)\` and \`bottom: var(--rw-hy, 30px)\`, with \`transform: translateX(-50%) scale(var(--rw-fs,1))\` and origin \`50% 100%\`. It contains \`.rw__morph\`, which holds a shadow and a figure. The figure's art holds the image, then:
+  - \`<button class="rw__zoom" data-rw-zoom aria-label="View look: Name" tabindex="-1">\`: absolute, inset 0, z-index 1, transparent, radius 24px, \`cursor: zoom-in\`.
+  - \`.rw__pins\` with three pin buttons (data in section 6.2).
+- **Pin** \`<button class="rw__pin" data-rw-pin="n" data-tip="Product" style="left:X%; top:Y%; --pi:n" aria-label="n: Product" tabindex="-1">\` contains \`<span class="rw__pin-dot">n</span>\`.
+  - Hit area is 44×44, centred on the point with \`margin: -22px 0 0 -22px\`, transparent, grid centred.
+  - The dot is 24×24, circular, background \`rgb(255 255 255/.86)\` with \`backdrop-filter: blur(6px)\`, text #151413, 11px, weight 600, line-height 1, shadow \`0 4px 14px -4px rgb(0 0 0/.35)\`.
+  - Pin styling and animation are in section 9.4.
+  - Because the section has class \`rw--popup\`, the pins inside the runway heroes are \`display:none !important\`. Pins only appear in the "View look" popup.
+
+### 5.4 Controls row
+
+- \`.rw__controls\` is flex, centred vertically, gap 20px, padding \`6px 44px 30px\`, z-index 5. Left to right:
+  1. **Prev** \`<button class="rw__icon" data-rw-prev aria-label="Previous look">\` with a 26×14 arrow SVG (stroke currentColor, width 1.3, round caps and joins, path \`M25 7H1M7 1L1 7l6 6\`).
+  2. **Ticks** \`.rw__ticks\`: flex 1, gap 6px, min-width 0. It holds six \`<button class="rw__tick" data-rw-tick="i" aria-current="true|false" aria-label="Look N: Name">\`. Each contains \`<span class="rw__tick-bar">\` and \`<span class="rw__tick-label">0N<span class="rw__tick-name">&nbsp;&nbsp;Name</span></span>\`. The labels are \`01  The City Edit\`, \`02  Gallery Opening\`, \`03  Gallery Opening\`, \`04  Studio Day\`, \`05  Studio Day\`, \`06  Studio Day\`, with two non-breaking spaces before the name.
+  3. **Autoplay** \`<button class="rw__icon rw__auto" data-rw-auto aria-pressed="false" aria-label="Autoplay">\` with a play SVG (14×14, viewBox 0 0 24 24, fill currentColor, path \`M7 4.5v15l12.5-7.5z\`) and a pause SVG (path \`M6.5 4.5h3.5v15H6.5zM14 4.5h3.5v15H14z\`). The pause icon shows while \`is-playing\`; otherwise the play icon shows.
+  4. **Next** \`<button class="rw__icon" data-rw-next aria-label="Next look">\` with arrow path \`M1 7h24M19 1l6 6-6 6\`.
+- \`.rw__icon\` is 44×44, grid centred, no border or background, colour #151413, \`position: relative\`.
+  - \`::before\` is a ring: inset 2px, circular, 1px currentColor border, opacity 0, \`scale(.55)\`, transitioning transform \`.7s var(--rw-ease)\` and opacity \`.4s\`. On hover it goes to opacity .22 and \`scale(1)\`.
+  - On hover the SVG of prev moves \`translateX(-4px)\` and the SVG of next moves \`translateX(4px)\`. On \`:active\` the SVG scales to .88. SVG transitions are \`.5s cubic-bezier(.2,1.6,.4,1)\`.
+  - Focus-visible: 2px accent outline, offset 2px, radius 4px.
+- **Tick**: \`flex: 0 1 44px\`, min-width 14px, height 44px, flex column centred, gap 9px, colour #66625c, left aligned. It transitions \`flex-basis .8s cubic-bezier(.2,1.25,.3,1)\` and \`color .3s\`.
+  - The current tick (\`aria-current="true"\`) is \`flex: 0 0 190px\` in #151413.
+  - On hover the colour becomes #151413 and the bar gets \`scaleY(1.5)\` (\`.5s var(--rw-ease)\`).
+  - **Bar**: 2px tall, full width, overflow hidden, background \`color-mix(in srgb, #151413 14%, transparent)\`. Its \`::after\` fill is #151413 at \`scaleX(0)\` with origin left, transitioning transform \`1s var(--rw-ease)\`, opacity \`.4s\` and background \`.4s\`.
+  - Past ticks (\`.is-past\`): fill \`scaleX(1)\` at opacity .35. The current tick: fill \`scaleX(1)\` in the accent colour at opacity 1 (overridden by autoplay, section 8.5).
+  - **Label**: 10px, letter-spacing .12em, nowrap, ellipsis, tabular numbers. \`.rw__tick-name\` is hidden except on the current tick. There it shows inline and animates \`rw-name-in 1.1s var(--rw-ease) .1s backwards\`, which goes from opacity 0 and letter-spacing .34em to normal.
+
+### 5.5 Panel ("In this look")
+
+- **Head** \`.rw__panel-head\`: flex, space-between, baseline, gap 12px, padding \`44px 32px 18px\`. It contains \`<h3 class="rw__panel-title">In this look</h3>\` and \`<span class="rw__label" data-rw-pieces>\`.
+  - The title is heading family, 400, 18px, line-height 1.1.
+  - The script fills the label from the active look's \`<template data-rw-pieces-text>3 pieces</template>\`, so it shows "3 pieces". \`.rw__label\` is 10px, letter-spacing .16em, uppercase, #66625c, nowrap. On each change it replays \`rw-fade .8s var(--rw-ease)\` (opacity 0, translateY 6px → normal).
+- **Look panels**: six \`<div class="rw__look-panel" data-rw-panel="i">\`. Only the active one is visible; the others have \`hidden\`. The first starts with class \`is-in\`. Each is a flex column, \`flex: 1 1 auto\`, \`min-height: 0\`, and contains:
+  1. \`.rw__mhead\`, the phone-only header: \`<span class="rw__mhead-title">Look name</span><span class="rw__label">3 pieces</span>\`. It is hidden on desktop.
+  2. \`<ul class="rw__items" role="list">\`: no list style, padding \`6px 32px 20px\`, flex column, \`overflow-y: auto\`, \`flex: 1 1 auto\`, \`min-height: 0\`, \`overscroll-behavior: contain\`, thin scrollbar.
+  3. \`.rw__bundle.has-rule\`, the bundle footer (section 10.4).
+  4. \`<template data-rw-pieces-text>3 pieces</template>\`.
+- **Product row** \`<li class="rw__item" data-rw-card="n" style="--i:n" data-title="Product">\`:
+  - It is relative, a grid with columns \`var(--rw-thumb) minmax(0,1fr) 44px\` (92px | text | 44px), column-gap 18px, centred, padding \`18px 0\`.
+  - List mode with dividers: \`border-top: 1px solid #c8c8c8\`; the last row also gets \`border-bottom\`.
+  - \`::after\` is a 1px accent underline at the bottom (bottom −1px, left/right 0) at \`scaleX(0)\` with origin left, transitioning \`.9s var(--rw-ease)\`. It reaches \`scaleX(1)\` on \`.is-hot\` and on hover (hover-capable devices).
+  - **Children**, in order:
+    - Optional tag \`<span class="rw__tag"><span class="rw__tag-text">New</span></span>\`.
+    - \`<a class="rw__media" href=<product url> target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">\` containing the thumbnail \`<img>\` and \`<span class="rw__num">n</span>\`.
+    - \`.rw__info\`, a flex column with gap 5px:
+      - \`<span class="rw__type">\`: the vendor line, 10px, .14em, uppercase, muted, ellipsis.
+      - \`<a class="rw__name" href=… target="_blank" rel="noopener noreferrer">\`: 13px, weight 500, line-height 1.3, \`align-self: flex-start\`. It has an animated underline: \`background: linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat\`, which grows to \`100% 1px\` on hover over \`.7s var(--rw-ease)\`.
+      - \`<span class="rw__price"><span>$149.00</span></span>\`: 12px, flex, gap 8px.
+    - The add button.
+    - The picker.
+  - **Media**: block, \`aspect-ratio: 4/5\`, radius 0, overflow hidden, background \`color-mix(in srgb, #151413 5%, #fff)\`. The image fills it with \`object-fit: cover\` and \`transition: transform 1.4s var(--rw-ease)\`. On row hover the image scales to 1.07 (none on \`hover:none\` devices).
+  - **Number badge** \`.rw__num\`: absolute, top 6px, right 6px, 20×20, circular, \`rgb(255 255 255/.9)\`, #151413, 10px, weight 600. Background and colour transition \`.3s\`; transform transitions \`.45s cubic-bezier(.2,1.6,.4,1)\`. When the row is hot or hovered it turns accent (#0e0e0e) with white text and \`scale(1.12)\`.
+  - **Tag** \`.rw__tag\`:
+    - Absolute at \`top: calc(18px − 7px) = 11px\` and \`left: calc(0px + 8px) = 8px\`, z-index 2, flex column, \`transform-origin: 10px 0\`, no pointer events.
+    - \`::before\` is a 1px × 11px string line with \`margin-left: 10px\`, coloured \`color-mix(#151413 50%, transparent)\`.
+    - The text sits on a #151413 background with white (panel) text: 9px, weight 600, .14em, uppercase, padding \`4px 6px\`, radius 2px.
+    - On row hover it swings with \`rw-swing 1.4s cubic-bezier(.3,.7,.4,1)\`, rotating −16° → 11° → −7° → 4° → −2° → 0 at 0/25/45/65/82/100%.
+  - **Add button** \`<button class="rw__add" data-rw-add aria-expanded="false" aria-controls="Picker-…" aria-label="Add to bag: Product" data-added-label="Added to bag: Product">\`:
+    - 44×44, grid, no border or background, \`align-self: end\`. It holds three stacked SVGs (\`grid-area: 1/1\`):
+      - plus: 20×20, stroke 1.3, path \`M12 4v16M4 12h16\`.
+      - check: 20×20, stroke 1.5, path \`M4.5 12.5l5 5L19.5 7\`.
+      - spinner: 18×18, stroke 1.5, path \`M12 3a9 9 0 1 1-9 9\`.
+    - Check and spinner start at opacity 0. The SVGs transition transform \`.55s cubic-bezier(.2,1.6,.4,1)\` and opacity \`.2s\`.
+    - \`::before\` is a hover ring: inset 4px, radius \`var(--rw-add-radius)\` = 20px, 1px currentColor border, opacity 0 at \`scale(.55)\`, going to opacity .22 at \`scale(1)\` (\`.7s var(--rw-ease)\`).
+    - States are in section 10.1.
+
+---
+
+## 6. Data
+
+### 6.1 Looks
+
+| # | index | look name | model image | pieces (row order) | pieces label | bundle |
+|---|---|---|---|---|---|---|
+| 01 | 0 | The City Edit | model-1 / original-look-1 | Air Jordan 12 Retro · Tshirt · Sweatshirt | 3 pieces | ~~$547.00~~ **$492.30** |
+| 02 | 1 | Gallery Opening | model-5 / original-look-5 | Tatum 5 Orbit · Hoodie Black (tag "New") · Tshirt | 3 pieces | ~~$547.00~~ **$492.30** |
+| 03 | 2 | Gallery Opening | model-4 / original-look-4 | Sweatshirt Plus · Tatum 5 Orbit (tag "New") · Tshirt | 3 pieces | ~~$547.00~~ **$492.30** |
+| 04 | 3 | Studio Day | model-6 / original-look-6 | Hoodie Black · Air Jordan 12 Retro · Tshirt | 3 pieces | ~~$547.00~~ **$492.30** |
+| 05 | 4 | Studio Day | model-3 / original-look-3 | Sweatshirt · Tatum 5 Orbit · Tshirt | 3 pieces | ~~$547.00~~ **$492.30** |
+| 06 | 5 | Studio Day | model-2 / original-look-2 | Hoodie · Luka 5 · Tshirt | 3 pieces | ~~$547.00~~ **$492.30** |
+
+Catalog look descriptions (in the JSON, not displayed):
+1. "A charcoal knit and easy denim."
+2. "A clean white tee and relaxed denim."
+3. "Olive knitwear. A grounded palette."
+4. "Black, white and laid-back denim."
+5. "Burgundy layers. A tailored perspective."
+6. "A grey crew and your favourite denim."
+
+The catalog \`source\` is \`https://nike-makknzjs.myshopify.com/pages/runway\`.
+
+### 6.2 Pins per look (hero/popup, \`left\` / \`top\` as % of the figure box)
+
+| look | pin 1 | pin 2 | pin 3 |
+|---|---|---|---|
+| 1 The City Edit | "Air Jordan 12 Retro" 47% / 27% | "Tshirt" 48% / 58% | "Sweatshirt" 45% / 96% |
+| 2 Gallery Opening | "Tatum 5 Orbit" 50% / 28% | "Hoodie Black" 48% / 58% | "Tshirt" 45% / 88% |
+| 3 Gallery Opening | "Sweatshirt Plus" 50% / 28% | "Tatum 5 Orbit" 48% / 58% | "Tshirt" 45% / 88% |
+| 4 Studio Day | "Hoodie Black" 50% / 28% | "Air Jordan 12 Retro" 48% / 58% | "Tshirt" 45% / 88% |
+| 5 Studio Day | "Sweatshirt" 50% / 28% | "Tatum 5 Orbit" 48% / 58% | "Tshirt" 45% / 88% |
+| 6 Studio Day | "Hoodie" 50% / 28% | "Luka 5" 48% / 58% | "Tshirt" 45% / 88% |
+
+Each pin's \`data-tip\` is the product name (the tooltip text), \`aria-label\` is "n: Name", and \`--pi\` = n (used for stagger). Pin n is linked to panel row \`data-rw-card="n"\` of the same look.
+
+### 6.3 Products (8 unique; the same product can appear in several looks)
+
+| catalog id | displayed name | vendor line (\`.rw__type\`) | price | option legend | values (in this order; first is pre-checked) | link |
+|---|---|---|---|---|---|---|
+| tatum-5-orbit-copy | Air Jordan 12 Retro | \`Nikey \\| Password: 1\` | $149.00 | Shoe size | 40, 41, 42, 43, 44, 45, 46 | https://nike-makknzjs.myshopify.com/products/tatum-5-orbit-copy |
+| tshirt | Tshirt | \`Nike\` | $199.00 | Size | S, L, M, XL | https://nike-makknzjs.myshopify.com/products/tshirt |
+| sweatshirt | Sweatshirt | \`Nike\` | $199.00 | Size | S, L, M, XL | https://nike-makknzjs.myshopify.com/products/sweatshirt |
+| tatum-5-orbit | Tatum 5 Orbit | \`Nikey \\| Password: 1\` | $149.00 | Shoe size | 40–46 | https://nike-makknzjs.myshopify.com/products/tatum-5-orbit |
+| hoodie-black | Hoodie Black | \`Nike\` | $199.00 | Size | S, L, M, XL | https://nike-makknzjs.myshopify.com/products/hoodie-black |
+| sweatshirt-plus | Sweatshirt Plus | \`Nike\` | $199.00 | Size | S, L, M, XL | https://nike-makknzjs.myshopify.com/products/sweatshirt-plus |
+| hoodie | Hoodie | \`Nike\` | $199.00 | Size | S, L, M, XL | https://nike-makknzjs.myshopify.com/products/hoodie |
+| air-jordan-12-retro-copy | Luka 5 | \`Nikey \\| Password: 1\` | $149.00 | Shoe size | 40–46 | https://nike-makknzjs.myshopify.com/products/air-jordan-12-retro-copy |
+
+The vendor line is literally \`Nikey | Password: 1\` for the three shoes. Keep it verbatim. Apparel sizes are in the store's order S, L, M, XL, not S, M, L, XL. The catalog's \`type\` is "From the original lookbook" for every item (not displayed).
+
+**Variant IDs.** Each \`.rw__picker\` holds a \`<script type="application/json" data-rw-variants>\` array of \`{id, a:true, o:[value]}\`. All variants are available. The IDs are listed in option order.
+
+| product | variant ids |
+|---|---|
+| Air Jordan 12 Retro | 40: 57015167025457 · 41: 57015167058225 · 42: 57015167090993 · 43: 57015167123761 · 44: 57015167156529 · 45: 57015167189297 · 46: 57015167222065 |
+| Tatum 5 Orbit | 40: 57015166730545 · 41: 57015166763313 · 42: 57015166796081 · 43: 57015166828849 · 44: 57015166861617 · 45: 57015166894385 · 46: 57015166927153 |
+| Luka 5 | 40: 57015176364337 · 41: 57015176397105 · 42: 57015176429873 · 43: 57015176462641 · 44: 57015176495409 · 45: 57015176528177 · 46: 57015176560945 |
+| Tshirt | S: 56835911582001 · L: 56835911614769 · M: 56835911647537 · XL: 56835911680305 |
+| Sweatshirt | S: 56835806396721 · L: 56835806429489 · M: 56835806462257 · XL: 56835806495025 |
+| Sweatshirt Plus | S: 56836143743281 · L: 56836143776049 · M: 56836143808817 · XL: 56836143841585 |
+| Hoodie | S: 56836002185521 · L: 56836002218289 · M: 56836002251057 · XL: 56836002283825 |
+| Hoodie Black | S: 56836251681073 · L: 56836251713841 · M: 56836251746609 · XL: 56836251779377 |
+
+**Element ids.**
+- Picker ids follow \`Picker-template--28035983671601__the_runway_wdM8BG-look_<key>-<n>\`.
+- Radio names follow \`Opt-template--28035983671601__the_runway_wdM8BG-look_<key>-<n>-1\`.
+- Look keys in order: \`bndthK\`, \`XckgG6\`, \`rLfAhC\`, \`FKg67q\`, \`8KREEE\`, \`N3bfm9\`.
+- Radios carry \`data-rw-option="0"\`.
+
+**Catalog JSON shape** (native-catalog.json): \`{ source, looks: [{name, description, image, products:[ids]}], items: [{id, name, type, price (number), image, sizes, variants:[{id,a,o}], url}] }\`. Items are listed in the order of the product table above.
+
+### 6.4 Bundle maths
+
+- Every look holds one shoe ($149) and two apparel pieces ($199 each): 149 + 199 + 199 = **$547.00**.
+- The bundle note reads "Bundle all 3 and save 10%", so the bundle price is 547 × 0.9 = **$492.30**.
+- These values are static in the markup, identical for all six looks:
+  - \`<s>$547.00</s>\` and \`<strong>$492.30</strong>\`.
+  - The phone CTA reads \`Add full look — $492.30\`, with an em dash.
+- The discount is display-only. \`data-bundle-code\` is empty, and the bag sums each piece at its full catalog price.
+
+---
+
+## 7. Carousel math (desktop "ring", phone "classic")
+
+### 7.1 Bodies and state
+
+- n = 6 looks. Body count N = n × ceil(8 / n) = **12**. Bodies 0–5 are the originals; bodies 6–11 are deep clones of bodies 0–5, marked \`data-rw-clone\` with their images set to lazy loading. Body a shows look \`a mod 6\`.
+- State values:
+  - \`index\`: active look 0–5.
+  - \`target\`: continuous position the ring is heading to; it can grow past 5 or go negative.
+  - \`cur\`: current rendered position.
+  - \`vel\`: velocity.
+- Feel \`balanced\`: K = 95, C = 2√K ≈ 19.49 (critically damped, no overshoot), lag = 0.04 s.
+- Entrance offset: \`start\` = 1.15, or 0 under reduced motion. At start \`cur\` = −1.15 while \`target\` = 0, so on first view the ring turns 1.15 steps (34.5°) into place. In classic mode every body starts 1.15 places further back and walks forward.
+
+### 7.2 Frame and model height (computed in \`measure()\`)
+
+- **Desktop**: \`frameH = max(380, innerHeight − headerHeight)\`. The header height is the summed height of visible \`.shopify-section-group-header-group\` / \`#shopify-section-header\` / \`#shopify-section-announcement-bar\` elements that do not contain the section, which here is 88px. The result is written to \`--rw-frame-h\`.
+- **Phone**: \`frameH = vh × clamp(109, 50, 120) / 100 = 1.09 × vh\`. Here vh is the stored innerHeight. It is only re-latched when the width changes or the height changes by 160px or more, which ignores URL-bar resizes.
+- Stage rect gives W and H.
+- \`fs\` = 1.08 in ring mode (the active model stands 8% taller) and 1 otherwise. It is written to \`--rw-fs\`.
+- Model height:
+  - ring: \`modelH = max(200, round((H − 34 − 18) / 1.08))\`.
+  - classic: \`max(200, round(H − 24 − 18))\` on phone (36 instead of 24 on desktop).
+  - The result is written to the stage as \`--rw-model-h\`.
+- The hero anchor \`--rw-hx\` / \`--rw-hy\` is written on the stage:
+  - ring: \`hx = 0.5W\`, \`hy = 34px\`.
+  - classic phone: \`hx = 0.3W\`, \`hy = 22px\`.
+  - \`--rw-ax\` on the section = hx / W in %.
+- Each body's width \`s.w\` = offsetWidth, which is roughly modelH × 0.5625.
+
+### 7.3 Placement primitive \`put(s, x, bottom, scale, opacity, blur, z)\`
+
+- If \`x + w·scale/2 < −4\` or \`x − w·scale/2 > W + 4\`, opacity is forced to 0 (off-screen cull).
+- \`transform: translate3d(x px, −bottom px, 0) translateX(−50%) scale(scale)\`, with origin 50% 100% from CSS.
+- \`opacity\` gets 3 decimals and \`z-index\` gets z. \`visibility\` is hidden when opacity < 0.01. \`pointer-events\` is none when opacity < 0.5.
+- \`filter: blur(b px)\` with b rounded to 0.1, written only when it changes, and removed when b ≤ 0.05.
+
+### 7.4 Ring mode (desktop ≥750px, \`data-style="ring"\`)
+
+Constants: cx = 0.5W, R = 0.62W (0.72W if mobile), P = 1.65W (1.9W if mobile), floor = H − 34, horizon = 0.36H, unit = max(120, 0.3W) (90 minimum on mobile), step = 2π/12 = 30°.
+
+For each body a:
+- φ = ((a − cur) · step) mod 2π, wrapped into (−π, π]
+- z = R · (1 − cos φ)  (depth)
+- persp = P / (P + z)
+- sl = |φ| / step  (slots from the front)
+- scale = persp · (1 + (fs − 1) · clamp(1 − sl, 0, 1))
+- x = cx + R · sin φ · persp
+- feet = horizon + (floor − horizon) · persp, so bottom = H − feet
+- blur = sl ≤ 1 ? 1.8·sl : min(1.8 + (sl − 1)·2, 6.5)
+- opacity = clamp((cos φ + 0.55) / 0.3, 0, 1)
+- At rest (\`still\`) and sl < 0.02, opacity = 0, because the identical hero takes the front place.
+- z-index = round(scale · 1000)
+
+Resulting slots on desktop (mirror x around 0.5W for negative slots):
+
+| slot | scale | x | blur | opacity | z |
+|---|---|---|---|---|---|
+| 0 (front) | 1.080 | 0.500W | 0 | 1 (0 at rest; hero shown instead) | 1080 |
+| ±1 | 0.952 | 0.795W / 0.205W | 1.8px | 1 | 952 |
+| ±2 | 0.842 | 0.952W / 0.048W | 3.8px | 1 | 842 |
+| ±3 | 0.727 | 0.951W / 0.049W | 5.8px | 1 | 727 |
+| ±4 | 0.640 | 0.843W / 0.157W | 6.5px | 0.167 | 640 |
+| ±5, 6 | 0.588, 0.571 | – | 6.5px | 0 | – |
+
+The back of the ring shrinks toward the horizon line at 36% of the stage height, so the outer figures stand higher and smaller, giving a turning carousel of 7–9 visible figures. Larger z draws in front.
+
+Spring (ring): each animation frame, dt = min(0.034, Δt/1000) (1/60 on the first frame), split into 3 sub-steps. In each sub-step, \`acc = −K(cur − target) − C·vel; vel += acc·h; cur += vel·h\`. The ring has settled when |cur − target| ≤ 0.0005 and |vel| ≤ 0.0005; it then snaps to the target. Every frame calls \`renderAll()\`.
+
+### 7.5 Classic mode (phones ≤749px, \`data-mstyle="classic"\`)
+
+- Constants (phone): ax = 0.3, ay = 22, sx = 0.32, sy = 22, sr = 0.76, ex = 0.55, d = 4. unit = max(90, W · 0.32 · 1.6).
+- Desktop classic values exist but are unused here: ax .4, ay 36, sx .125, sy 58, sr .76, ex .38, d 5.
+- Each body has its own spring. \`goal = wrapN(a − target)\`, which is the place in line from 0 to 11.
+  - A "trip" starts when the goal jumps by more than N/2 (the body wraps from front to back or back to front). At that moment \`from = x\`.
+  - Follow target g eases toward goal with \`g += (goal − g)·(1 − e^(−dt/τ))\`. τ is 0.016 while dragging, 0.1 on a trip, and otherwise 0.03 + 0.04·min(goal, 4). That gives the staggered walk: bodies further back follow later.
+  - x then springs to g with K = 95 and C = 19.49 (3 sub-steps). A body settles at 0.0006 tolerance; a trip ends when |x − goal| < 0.02.
+- Place k = x (e = −1), except:
+  - Trip forward (goal > from), with u = |x − from| / |goal − from|:
+    - u < 0.5: exit e = 2u · 1.4.
+    - otherwise: k = goal + 2(1 − u), re-entering from two places further back.
+  - Trip backward:
+    - u < 0.5: k = from + 2u.
+    - otherwise: e = 2(1 − u) · 1.4, entering from the camera side.
+  - Not on a trip but k < 0: e = min(−k, 1.4).
+- Exit pose (e ≥ 0): x = W(ax − ex·e), bottom = ay − 22e, scale = 1 + 0.14e, opacity = max(0, 1 − 1.05e), blur = 4·min(e, 1), z = 1100. The model walks out past the camera to the left, growing.
+- Line pose: x = W(ax + sx·k), bottom = ay + sy·k, scale = sr^k.
+  - Opacity = 1 − 0.13k for k ≤ d − 1 = 3; otherwise max(0, 0.61 · (4 − k)).
+  - Blur = min(0.9k, 3.2).
+  - z = 1000 − round(10k).
+  - At rest, k ≈ 0 has opacity 0 because the hero shows instead.
+- Phone slots: k = 0 at 0.30W (scale 1); k = 1 at 0.62W, bottom 44px, scale .76, opacity .87, blur .9px; k = 2 at 0.94W, bottom 66px, scale .578, opacity .74, blur 1.8px; k ≥ 3 is culled off-screen.
+
+### 7.6 Hero ↔ body hand-off (ring and classic are not "morph" modes)
+
+- Only cinema and scroll modes morph. In ring and classic, \`.rw__morph\` has no transition, filter or transform.
+- The active hero (\`.is-on\`) is hidden while anything is moving. It shows (opacity 1, visible) only when the section has \`rw--still\`, at the same moment the matching front body drops to opacity 0. The hero sits at \`left: hx; bottom: hy; scale(fs)\`, exactly over the front body, so the swap is invisible.
+- \`setStill(false)\` runs on every moving frame. When the loop settles, \`setStill(true)\` applies and the frame re-renders.
+- For reference, the morph-mode CSS is kept:
+  - \`.rw__morph\` starts at opacity 0, visibility hidden, \`filter: blur(16px) brightness(1.25)\`, \`transform: scale(.96,.97)\`.
+  - Transitions: opacity \`calc(900ms·.9) cubic-bezier(.4,0,.2,1)\`, filter \`900ms\`, transform \`calc(900ms·1.2) cubic-bezier(.19,1,.22,1)\`, visibility \`0s linear 900ms\`.
+  - \`.was\` uses \`scale(1.04,1.03)\`.
+  - \`.is-on\` returns to normal with a delay of \`900ms·.18\` on each property.
+
+### 7.7 Light sweep
+
+Every non-silent look change (when motion is allowed) replays class \`is-sweep\` on the stage. \`.rw__sweep::before\` is a band:
+- top −20%, bottom −20%, width 42%.
+- Background \`linear-gradient(100deg, transparent, rgb(255 255 255/.25) 42%, rgb(255 255 255/.55) 50%, rgb(255 255 255/.25) 58%, transparent)\`.
+- Rest position \`translateX(−130%) skewX(−12deg)\`, opacity 0.
+- Animation \`rw-sweep 1.5s var(--rw-ease-silk)\`: at 0% it is at −130% with opacity 0, at 18% opacity 1, and at 100% it is at \`translateX(330%)\` with opacity 0.
+- It blends with \`soft-light\` above the models.
+
+### 7.8 Render loop
+
+\`requestAnimationFrame\` runs only while the section is visible (IntersectionObserver, threshold 0) and the document is not hidden. It stops when everything has settled and nothing is being dragged. \`kick()\` restarts it on visibility, resize, index change and drag.
+
+---
+
+## 8. Autoplay, timing and lifecycle
+
+### 8.1 Measure and resize
+
+- \`measure()\` runs on init. It runs again on window resize (debounced 120ms) and from a ResizeObserver on the stage.
+- At the 749/750px boundary it switches mode (ring ↔ classic). It also re-docks any open mobile sheet into its card when going back to desktop.
+
+### 8.2 Intro reveal
+
+- The script adds \`rw--js\`. That hides the title, sub and panel head (opacity 0, translateY(22px), blur(8px); the title also gets letter-spacing .03em), and also the stage, controls and panel (opacity 0).
+- A second IntersectionObserver (threshold 0, rootMargin \`0px 0px -22% 0px\`) waits for the section to be visible. Two nested rAFs later it adds \`is-revealed\`. The transitions then are:
+  - title / sub / panel head: opacity 1.1s, transform 1.4s, filter 1.1s and letter-spacing 1.8s, all \`var(--rw-ease)\`. The title's letter-spacing goes from .03em to −.02em. Delays: title .12s, sub .26s, panel head .34s.
+  - stage: opacity 1.6s with delay .1s.
+  - panel: opacity 1.2s with delay .25s.
+  - controls: opacity 1.2s with delay .55s.
+- At the same time the ring walks in from −1.15 steps.
+- Under reduced motion \`is-revealed\` is added immediately and nothing transitions.
+
+### 8.3 Index change \`setIndex(i)\`
+
+- Updates \`index\` and kicks the loop.
+- Accessibility of queue bodies: for each body, rank k is computed (ring rank is signed, in −6..6). Bodies with k ≠ 0 and |k| ≤ 2 (ring) or ≤ 3 (classic) get \`tabIndex = 0\` on their \`.rw__hit\`, aria-hidden false, and the body loses \`aria-hidden\`. Every other body is aria-hidden with \`tabIndex = −1\`.
+- On a real change:
+  - Closes the popup and, on phones, closes any size sheet.
+  - Sets \`--rw-progress = (i + 1)/6\` (3 decimals) on the section.
+  - Toggles heroes: \`.is-on\` on the new one, \`.was\` on the old one, aria-hidden, and the zoom button \`tabIndex\` 0 only on the active one.
+  - Replays the sweep.
+  - Writes the live region text (e.g. "Look 3: Gallery Opening").
+  - Updates ticks: \`aria-current\`, and \`.is-past\` for j < i.
+  - Shows the active panel (\`hidden = false\`), removes \`is-in\` from all panels, forces reflow, then adds \`is-in\` to the new one to replay the row entrance.
+  - Sets the pieces label to "3 pieces" and replays \`is-swap\`.
+  - Clears hot states and restarts the autoplay bar.
+- The first call is silent: no sweep, no announcement, no entrance replay. The first panel already has \`is-in\` in the markup.
+
+### 8.4 Navigation functions
+
+- \`next()\` = \`moveTo(round(target) + 1)\`. \`prev()\` = \`moveTo(round(target) − 1)\`.
+- \`go(i)\` takes the shortest way round the loop: d = (i − index) mod 6, and if d > 3 then d −= 6. It then calls \`moveTo(round(target) + d)\`.
+- \`moveTo(T)\` sets \`target = T\`, calls \`setStill(false)\` and \`setIndex(T mod 6)\`. The ring loops forever in either direction.
+
+### 8.5 Autoplay
+
+- It starts on init when \`data-autoplay="true"\`, unless reduced motion or the Shopify editor is active. \`play(true)\` adds \`is-playing\` and sets \`aria-pressed="true"\` on the autoplay button, which then shows the pause icon.
+- **Progress bar**: while playing, the current tick's fill is \`scaleX(0)\`. Restarting the bar removes \`is-run\` from every tick, forces reflow and adds \`is-run\` to the current tick. That tick's fill then runs \`rw-fill 5s linear forwards\` (\`var(--rw-speed)\`), going from scaleX 0 to 1. When it is not playing, the current fill is full and accent-coloured. Past ticks are full at .35 opacity, and future ticks are empty on a 14% track.
+- **Timer**: \`setTimeout(5000)\`. When it fires, \`next()\` runs if \`playing && visible && !dragging && !document.hidden && !panelHover && !zoomed && !engaged\`. Otherwise the bar and timer simply restart. Every \`setIndex\` restarts the bar and timer, so a manual change gives the new look a full 5 s.
+- **Panel hover** (mouse pointerenter on \`.rw__panel\`) sets \`panelHover\`. The look then holds, and the bar keeps restarting each cycle. Pointerleave clears it and restarts the bar.
+- **Engage** (shopper working with products) sets \`engaged = true\` and calls \`play(false)\`, which stops autoplay for good. It fires on:
+  - any click on a button, a, input, select or label inside the panel,
+  - any \`change\` in the panel or the size sheet,
+  - a pin click,
+  - opening the popup.
+- **Autoplay button**: if not playing, it first clears \`engaged\`, then toggles \`play(!playing)\`.
+- On phones the controls are hidden, but autoplay still runs (classic is not scroll mode) and the walk line shows progress.
+
+---
+
+## 9. Interactions
+
+### 9.1 Pointer drag / swipe (stage)
+
+- **pointerdown**: primary mouse button or any touch. Records the start x/y, \`t = target\`, the pointer id and velocity samples (keeping the last 6 \`{x, time}\`).
+- **pointermove**:
+  - Becomes a drag once |dx| > 8 and |dx| > 1.2·|dy|. It then adds \`is-dragging\` to the section and captures the pointer.
+  - If |dy| > 10 first, the gesture is abandoned, leaving vertical page scroll.
+  - A mouse move with the button released ends the drag.
+  - While dragging, \`target = t − dx / unit\` (ring and classic; cinema would add) and the loop is kicked. In ring mode, dragging left turns the ring toward the next look.
+- **pointerup / pointercancel**:
+  - Velocity vx = (last.x − first.x) / (last.time − first.time) in px/ms. sign = −1. from = round(t).
+  - **Phones**: one swipe moves one look. If |dx| > 30 or |vx| > 0.3, \`moveTo(from + sign · (dx>0 ? 1 : −1))\`, so a swipe right goes to the previous look and a swipe left to the next. Otherwise \`moveTo(from)\`.
+  - **Desktop** momentum: i = round(target + sign·vx·160 / unit). If i == from and |vx| > 0.3, step one look in the fling direction. Then clamp i to from ± 2 and \`moveTo(i)\`.
+  - Clicks are suppressed for 60ms after a drag (capture-phase click handler).
+
+### 9.2 Trackpad, keyboard and clicks
+
+- **Trackpad horizontal wheel** (|deltaX| > |deltaY|): \`preventDefault\`, accumulate deltaX. When |acc| > 45, positive acc (fingers moving left) calls \`next()\` and negative calls \`prev()\` (inverted only in cinema). Then reset acc and lock for 520ms.
+- **Keyboard**:
+  - On the focused stage, ArrowRight calls \`next()\` and ArrowLeft calls \`prev()\` (preventDefault).
+  - Escape anywhere in the section closes an open phone size sheet first and returns focus to its plus button. Otherwise it closes the popup.
+- **Clicks** (delegated on the section, in this priority order):
+  1. pick-close
+  2. popup close button
+  3. click on the popup backdrop or popup stage (beside the model) closes the popup
+  4. \`[data-rw-zoom]\` opens the popup
+  5. next
+  6. prev
+  7. tick: \`go(i)\`
+  8. autoplay toggle
+  9. pin: engage, then \`hot(n, scroll=true)\`
+  10. queue body \`[data-rw-go]\`: if its rank k ≠ 0 and |k| < 6, \`moveTo(round(target) + k)\` brings that model to the front. If k = 0 it opens the popup.
+  11. size confirm
+  12. plus button
+  13. "add full look"
+- Ticks, arrows and the autoplay toggle are real buttons with focus-visible outlines.
+
+### 9.3 Custom cursor (desktop with \`(hover: hover) and (pointer: fine)\` only; otherwise the element is removed)
+
+- The section gets \`rw--cursor\`, which sets \`cursor: none\` on the stage and everything in it.
+- \`.rw__cursor\` is an absolute 0×0 point at the stage's top-left, z-index 1700, no pointer events, moved by \`translate3d(x, y, 0)\`.
+- **Inertia**: on every mouse pointermove the target is the pointer position relative to the stage. A rAF loop lerps \`x += (tx − x)·0.18\` (1 under reduced motion) until the remaining distance is under 0.2px. On first entry it jumps straight to the pointer and adds \`is-on\`.
+- **Ring** \`.rw__cursor-in\`:
+  - Absolute at −42/−42, 84×84, circular, grid-centred, colour #151413.
+  - Border \`1px solid color-mix(#151413 28%, transparent)\`, background \`color-mix(#fff 40%, transparent)\`, \`backdrop-filter: blur(6px)\`.
+  - Hidden state: opacity 0, \`scale(.3)\`. Transitions: transform \`.6s var(--rw-ease)\`, and opacity, background, border-color and colour \`.35s\`.
+- **Labels**: "Drag" and "View" are stacked in one grid cell. They are 10px, letter-spacing .24em with padding-left .24em to optically centre, uppercase, nowrap. Opacity transitions \`.25s\` and letter-spacing \`.7s var(--rw-ease)\`.
+- **States**:
+  - \`is-on\`: opacity 1, scale 1. It shows "Drag" by default.
+  - \`is-view\`: shows "View" when hovering the front hero's \`.rw__zoom\` and not dragging.
+  - \`is-link\`: over a pin or a queue body's \`.rw__hit\`, not dragging. The ring shrinks to \`scale(.2)\` and fills with the accent, with a transparent border and hidden labels, leaving a small black dot.
+  - Dragging: \`scale(.74)\`, accent fill and border, white text, letter-spacing .42em, so "DRAG" spreads out.
+- Pointerleave on the stage removes \`is-on\`, \`is-link\` and \`is-view\`.
+
+### 9.4 Pins and hot linking
+
+- **Pin dot halos**:
+  - \`::after\`: inset −5px, circular, \`1px solid rgb(255 255 255/.8)\`, running \`rw-ring 2.6s cubic-bezier(.2,.6,.3,1) infinite\` (scale .8 at opacity .9 → scale 1.7 at opacity 0).
+  - \`::before\`: the same with border alpha .55 and a 1.3s delay, giving a double ripple.
+- **Dot hover or \`.is-hot\`**: \`scale(1.3)\`, background #0e0e0e, white number. Halo shadow \`0 0 0 6px color-mix(#0e0e0e 22%, transparent), 0 8px 20px -6px rgb(0 0 0/.45)\`. Transitions: transform \`.5s cubic-bezier(.2,1.6,.4,1)\`, background and colour \`.25s\`. On \`:focus-visible\` the dot gets \`box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0e0e0e\`.
+- **Tooltip** (\`.rw__pin::after\`, content \`attr(data-tip)\`):
+  - Placed at \`left: calc(100% − 6px)\`, \`top: 50%\`, max-width 200px (150px on phones), ellipsis, padding \`7px 12px\`, radius 999px.
+  - Background \`rgb(255 255 255/.88)\` with \`backdrop-filter: blur(10px)\`, #151413 text at 11px, weight 500, letter-spacing .04em, line-height 1, shadow \`0 10px 26px -12px rgb(0 0 0/.4)\`.
+  - Hidden state: opacity 0, \`translate(−8px, −50%) scale(.96)\` with origin left. Transitions: opacity \`.35s\`, transform \`.6s var(--rw-ease)\`.
+  - It is shown (opacity 1, \`translate(0, −50%)\`) on \`.is-hot\`, on \`:focus-visible\`, and on hover where \`(hover: hover)\` applies.
+- **Hot linking**:
+  - \`hot(n)\` clears all \`.is-hot\`, then adds \`.is-hot\` to pin n (in the popup if it is open, otherwise in the front hero) and to row \`data-rw-card=n\` of the active panel.
+  - Hovering a panel row with a mouse calls \`hot(n)\` without scrolling. Pointerout that leaves the card clears it.
+  - Clicking a pin calls \`hot(n, true)\`, which reveals the row:
+    - If the list scrolls horizontally (phone), it smooth-scrolls to \`card.left − list.left − 20\`.
+    - Else if it scrolls vertically, it scrolls to \`card.offsetTop − list.offsetTop − 12\`.
+    - Else, if the card is outside the window (top < 0 or bottom > innerHeight − 140), it scrolls the window by \`card.top − 0.3·innerHeight\`.
+    - Smooth, or instant under reduced motion.
+
+---
+
+## 10. Panel & bag
+
+### 10.1 Plus button and single-piece add
+
+- No product has a direct \`data-variant-id\`, so the plus always toggles the size picker.
+- **Opening**:
+  - Opens the picker and focuses the checked radio (without scrolling). On desktop it also reveals the card.
+  - The row gets \`.is-picking\`: the plus rotates 45° (becoming ×) and the hover ring shows (opacity .22).
+  - \`aria-expanded\` becomes \`true\`.
+  - Pressing the plus again closes it.
+  - Opening one picker does not close others on desktop. On phones only one sheet is open at a time.
+- **Confirm** ("Add to bag") adds the selected variant: \`{id, quantity: 1}\` via the bag.
+- **States while adding**:
+  - \`.is-loading\`: plus hidden; spinner shown and spinning (\`rw-spin .8s linear infinite\`). A shimmer runs over the thumbnail: \`linear-gradient(100deg, transparent 30%, rgb(255 255 255/.5) 50%, transparent 70%)\`, translated −100% → 100% over 1.1s, infinitely.
+  - On success the row gets \`.is-added\`:
+    - The check shows in the accent colour, popping with \`rw-pop .6s cubic-bezier(.2,1.6,.4,1)\` (scale .4 → 1.25 → 1).
+    - Its path draws in: stroke-dasharray 24, offset 24 → 0, \`.7s var(--rw-ease)\` with a .1s delay.
+    - A burst ring (\`::after\`, inset 4px, 1px accent border) runs \`rw-burst 1s var(--rw-ease) forwards\` (scale .55 at opacity .9 → scale 1.7 at opacity 0). The hover ring hides.
+    - The picker closes and re-docks.
+    - The button's aria-label becomes "Added to bag: Product" and \`aria-expanded\` is removed.
+    - Phones vibrate for 12ms when supported and motion is allowed.
+    - An added row cannot be added again.
+  - On error: \`.is-loading\` is removed and the message line shows the error text.
+
+### 10.2 Inline picker (desktop)
+
+- \`.rw__picker[data-rw-picker][hidden]\` spans the full row (\`grid-column: 1 / -1\`), as a flex column with gap 14px and padding-top 16px.
+- When it opens: \`rw-drop .7s var(--rw-ease)\` (opacity 0, translateY(−8px) → normal). The fieldset and confirm button run \`rw-rise .8s var(--rw-ease)\` (opacity 0, translateY 14px → normal), with the confirm delayed .16s.
+- \`.rw__picker-head\` (thumbnail, title, price, close) is hidden on desktop.
+- **Fieldset** \`.rw__opt\`: no border, padding or margin. Legend \`.rw__opt-name\` is "Shoe size" or "Size", 11px, #151413, margin-bottom 8px.
+- **Values** are flex-wrapped with gap 8px. Each pill is \`<label class="rw__pill"><input type="radio" …><span class="rw__pill-label">42</span></label>\`. The radio is invisible and covers the label.
+  - Pill label: inline-flex centred, min-width 44px, min-height 40px, padding \`0 14px\`, radius 30px, \`1px solid #c8c8c8\`, transparent background, #151413 text at 11px.
+  - Transitions: background, colour and border \`.3s\`; transform \`.45s var(--rw-ease-spring)\`; box-shadow \`.45s\`.
+  - Hover: border #151413. Checked: background #151413, white text, border #151413. Active: \`scale(.94)\`. Focus-visible: 2px accent outline, offset 2px.
+  - Unavailable values get \`.is-unavailable\`: muted text and a 1px diagonal strike drawn with a linear-gradient. With the current data none are unavailable.
+- **Confirm** \`<button class="rw__confirm" data-rw-confirm>\` contains \`<span data-rw-confirm-label data-add="Add to bag">Add to bag</span>\` and a hidden \`<span class="rw__sr"> — Product</span>\`.
+  - Min-height 46px, no border, radius 0, background #151413, white, 11px, weight 500, letter-spacing .02em, flex centred, gap 10px, relative, overflow hidden.
+  - Hover: \`translateY(−1px)\` (\`.4s cubic-bezier(.2,1.5,.4,1)\`), plus a shine sweep. The \`::before\` band is 60% wide, \`linear-gradient(100deg, transparent, rgb(255 255 255/.26) 50%, transparent)\`, moving from \`translateX(−140%) skewX(−18deg)\` to \`translateX(260%) skewX(−18deg)\` over 1.1s \`var(--rw-ease)\`.
+  - Disabled (no available match): opacity .45 and the label "Sold out".
+- **Option change**:
+  - Recomputes the selected values and finds the matching variant.
+  - Toggles \`is-unavailable\` per value: a value is available if some available variant has it and matches the other current selections.
+  - Enables or disables confirm.
+  - Stores \`card.dataset.selected = variantId\`. Any non-initial change also sets \`card.dataset.touched = "1"\`.
+  - Clicking confirm also marks the card touched.
+
+### 10.3 Bag (localStorage "styling bag")
+
+- **Storage**: key \`runway-styling-bag-v3\`. Entries are \`[{id, quantity}]\`; on load they are filtered to safe integers with quantity between 1 and 20, and capped at 50 entries. Every storage access is wrapped in try/catch.
+- **Catalog**: loaded once from the catalog JSON and validated. Every item needs a string id and name, a finite price ≥ 0, and variants with safe-integer id, boolean \`a\` and string-array \`o\`. A failed load throws "The product list could not load."; a failed validation throws "The product list is unavailable."
+- **Adding**: \`add(items)\` takes a list of \`{id, quantity: 1}\`. Each id must match an available variant, or it throws "Please choose an available size." An existing entry's quantity increments (max 20); otherwise a new entry is pushed. Then it saves, re-renders and shows a toast:
+  - one item: "Piece saved to your styling bag".
+  - several: "Look saved to your styling bag".
+- **Counter**: every \`[data-cart-count]\` shows the sum of quantities. It starts at 0.
+- **Toast** \`#bag-status\`: fixed, bottom 24px, centred with \`translateX(−50%)\`, background #151413, white, padding \`12px 20px\`, 12px, z-index 2147483002, opacity 0 with a \`.25s\` transition, no pointer events. \`.is-on\` sets opacity 1 for 2.5 s; each new toast restarts the timer.
+- **Dialog** \`<dialog id="bag-dialog">\`, opened by the header bag button with \`showModal()\` after a render:
+  - Border \`1px solid #d9d9d9\`, white, #151413, padding 24px, width \`min(560px, 100vw − 32px)\`, max-height 85dvh, scrolls. Backdrop \`#0005\` with \`backdrop-filter: blur(4px)\`.
+  - Head \`.bag-heading\`: flex, space-between, gap 20px. It holds \`<h2>Your styling bag</h2>\` (25px, weight 400, margin 0) and \`<button id="close-bag" aria-label="Close styling bag">×</button>\` (28px, 44×44, no background).
+  - \`<p class="bag-note">A local outfit shortlist. No payment or order is collected here. Open a piece on the original demo to continue.</p>\` at 12px, #666, line-height 1.5.
+  - \`#bag-items\`:
+    - Empty: \`<p class="bag-note">Your styling bag is empty. Choose a size beside a piece to save it.</p>\`.
+    - Otherwise one \`.bag-row\` per entry: grid \`60px 1fr auto\`, gap 18px, centred, padding \`18px 0\`, \`border-bottom: 1px solid #ddd\`.
+    - Row image: 60×80, \`object-fit: contain\`, using the catalog image URL (absolute) with alt = product name.
+    - Row details: \`<h3>\` with the name (14px, weight 400, margin \`0 0 8px\`), then \`<p>Size 42 · Quantity 1 · $149.00</p>\` (12px; the money format is en-US USD), then the link \`View original piece ↗\` (12px, underline, offset 3px, new tab).
+    - The link URL must have hostname \`nike-makknzjs.myshopify.com\`, or the render throws.
+    - Remove button: \`×\` (20px, padding 12px, aria-label "Remove Name"). It deletes the entry, saves and re-renders.
+  - \`<p id="bag-total">\`: right-aligned 15px, padding \`12px 0\`, reading "Reference subtotal $X" (sum of price × qty), or empty.
+  - \`<button id="export-bag">Download outfit shortlist</button>\`: background #151413, white, no border, padding \`16px 20px\`, full width. It is disabled (opacity .4) when the bag is empty.
+    - It downloads \`runway-outfit-shortlist.txt\` (text/plain; utf-8; the object URL is revoked after 1 s).
+    - The text joins these parts with a blank line between each: \`RUNWAY — STYLING SHORTLIST\`, \`Reference prices; no order or payment has been placed.\`, an empty part, then one \`Name · Size X · Quantity N\` line plus the product URL per entry.
+  - Clicking the backdrop (outside the dialog rect) closes it.
+
+### 10.4 Bundle footer and "Add full look to bag"
+
+- \`.rw__bundle.has-rule\`: padding \`20px 32px 30px\`, flex column, gap 16px, white, \`border-top: 1px solid #c8c8c8\`. It contains:
+  - \`<p class="rw__msg" data-rw-msg role="status" aria-live="polite">\`: 11px, line-height 1.45, accent colour. It is hidden when empty and plays \`rw-rise .6s\` when filled.
+  - \`.rw__bundle-row\`: flex, space-between, flex-end, gap 12px.
+    - \`.rw__bundle-copy\` (column, gap 3px): \`<span class="rw__bundle-title">Complete the look</span>\` (13px, weight 500) and \`<span class="rw__bundle-note">Bundle all 3 and save 10%</span>\` (11px, muted).
+    - \`.rw__bundle-price\` (flex, baseline, gap 10px, nowrap): \`<s>$547.00</s>\` (11px, muted) and \`<strong>$492.30</strong>\` (heading family, weight 400, 16px).
+  - CTA \`<button class="rw__cta" data-rw-all>\` containing:
+    - \`<span class="rw__cta-add">Add full look to bag</span>\`
+    - \`<span class="rw__cta-m">Add full look — $492.30</span>\` (phone only)
+    - \`<span class="rw__cta-done">Full look in your bag</span>\` (hidden until complete)
+    - an arrow SVG: 22×12, viewBox 0 0 26 14, stroke 1.4, path \`M1 7h24M19 1l6 6-6 6\`
+    - a spinner SVG: 16×16, stroke 1.8
+- **CTA style**: relative, overflow hidden, min-height 56px, full width, no border, radius 0, background #151413, white, 13px, weight 500, letter-spacing .02em, flex centred, gap 12px.
+  - Transitions: transform \`.6s var(--rw-ease)\`, background and colour \`.45s\`, box-shadow \`.6s var(--rw-ease)\`.
+  - Hover: \`translateY(−2px)\`, shadow \`0 18px 34px -22px color-mix(#151413 80%, transparent)\`, the same shine sweep as confirm, and the arrow moves \`translateX(4px)\` (\`.5s cubic-bezier(.2,1.6,.4,1)\`).
+  - Active: \`scale(.985)\`.
+  - \`.is-loading\`: the arrow is replaced by the spinning spinner. Disabled: opacity .5.
+- **Entrance** with each look's \`is-in\`: the bundle row runs \`rw-rise 1s var(--rw-ease) backwards\` with delay .38s, and the CTA the same with delay .46s.
+- **Add full look logic**:
+  - Ignored if the panel is complete or the CTA is loading.
+  - The cards considered are the panel's cards that are not yet added (and not sold out).
+  - Ready cards are those with a direct variant id, or with \`touched\` set and a selected variant. Sizes are never guessed, so the pre-checked default size does not count unless the shopper changed or confirmed it.
+  - Ready items go to the bag in one call. During the call the CTA and those rows are \`is-loading\`; afterwards each ready row is marked added, and the CTA's loading state is removed.
+  - Pending cards: their pickers open (all of them on desktop, only the first on phones), the panel scrolls the first into view, and the message line reads \`Pick a size for: Air Jordan 12 Retro, Tshirt, Sweatshirt\` (the \`data-msg-choose\` template with \`[items]\` replaced by the pending titles joined with ", ").
+  - The message clears at the start of each attempt.
+- **Completion**: once every card in the panel (at least 2) is added, the panel gets \`is-complete\`. The CTA turns accent (#0e0e0e) with white text and plays \`rw-glow 1.8s var(--rw-ease)\`, a box-shadow ring growing from 0 to 16px while fading from 55% accent to 0. The label switches to "Full look in your bag", entering with \`rw-rise .7s\`. The message clears. Further clicks do nothing.
+
+### 10.5 Row entrance on each look change (\`.is-in\`)
+
+- Each \`.rw__item\` runs \`rw-item-in 1.1s var(--rw-ease) backwards\` (opacity 0, translateY(26px), blur(8px) → normal) with delay \`i·85ms + 140ms\`, where i = 1, 2, 3.
+- Its \`.rw__media\` curtains open with \`rw-curtain 1.2s\` (clip-path \`inset(0 0 100% 0)\` → \`inset(0)\`) with delay \`i·85ms + 200ms\`.
+- The thumbnail runs \`rw-media-in 1.8s\` (from \`scale(1.22)\` with \`saturate(.4) brightness(1.08)\` → normal) with the same delay.
+
+---
+
+## 11. Popups
+
+### 11.1 "View look" popup (lightbox)
+
+- **Markup** (last child of \`.rw__left\`): \`<div class="rw__lb" data-rw-lb data-word="Look" role="region" aria-label="View look" aria-hidden="true">\` containing:
+  - \`<div class="rw__lb-stage" data-rw-lb-stage>\`.
+  - \`.rw__lb-top\` with \`<p class="rw__lb-cap"><span class="rw__lb-kicker" data-rw-lb-kicker></span><span class="rw__lb-name" data-rw-lb-name></span></p>\` and a close button \`<button class="rw__lb-close" data-rw-zoom-close aria-label="Close">\`. Its × SVG is 16×16, stroke 1.5, path \`M5 5l14 14M19 5L5 19\`.
+  - \`<p class="rw__lb-hint">Tap a dot to shop the piece</p>\`.
+- **Opened by** clicking the front hero (\`.rw__zoom\`, where the cursor reads "View") or the front body's hit area. Opening:
+  - engages (stops autoplay) and clears hot states.
+  - clones the front hero's shadow and figure into a new \`.rw__lb-model\` wrapper. The clone loses the zoom button; its pins get \`tabIndex 0\`, its images are eager and decoded, and it copies \`--rw-foot\`.
+  - sets the kicker to \`Look 0N\` (data-word plus a zero-padded number) and the name to the look name.
+  - adds \`rw--zoom\` to the section, sets aria-hidden false and focuses the close button.
+- **Layout**:
+  - \`.rw__lb\` is absolute, inset 0, z-index 40. When closed it has \`visibility: hidden\` (with a \`.95s\` delay) and no pointer events.
+  - Its \`::before\` fills the column with the stage colour (white), fading in at \`.45s\` when opening and out at \`.6s var(--rw-ease)\` with a .15s delay when closing.
+  - With \`rw--zoom\`, the runway actors, heroes, head and walk line fade to opacity 0 (\`.35s\`) and lose pointer events. They come back with \`.7s var(--rw-ease)\` after a .2s delay.
+  - \`.rw__lb-stage\` is absolute, inset \`88px 48px 48px\`, flex, bottom-aligned, centred, \`cursor: zoom-out\`. The model is centred at its bottom.
+  - Model height h = max(160, min(stageHeight, stageWidth / 0.5625)), written as \`--rw-model-h\` on the wrapper. Image \`sizes\` = round(h·0.5625)px.
+  - \`.rw__lb-model\` is relative, \`flex: 0 0 auto\`, \`cursor: default\`, with \`transition: transform .95s var(--rw-ease)\`.
+- **FLIP grow**:
+  - a = runway figure rect, b = popup figure rect.
+  - The wrapper's \`transform-origin\` is \`0 100%\`. It is set with no transition to \`translate3d(a.left − b.left, a.bottom − b.bottom, 0) scale(a.height / b.height)\`. After a forced reflow the transform is cleared, so the model grows from her runway spot into the popup over .95s.
+  - **Closing** sets the same "at" transform again, so she shrinks back. It removes \`rw--zoom\`, sets aria-hidden true, empties the popup after 950ms, and returns focus to the stage if focus was inside.
+  - Under reduced motion there is no FLIP.
+- **Top bar** \`.rw__lb-top\`: absolute at the top, flex, space-between, gap 16px, padding \`32px 32px 0 56px\`. When hidden: opacity 0, translateY(−10px). It comes in with opacity \`.8s\` and transform \`1s var(--rw-ease)\` after a .35s delay.
+  - Kicker: 10px, .2em, uppercase, muted, tabular numbers.
+  - Name: heading family, 400, 17px (\`--rw-chip\`), line-height 1.1, ellipsis.
+  - Close: 48×48, circular, \`1px solid color-mix(#151413 22%, transparent)\`, background \`color-mix(#fff 55%, transparent)\` with blur(8px). Transition \`.6s var(--rw-ease)\`. Hover: \`rotate(90deg)\` and border #151413. Focus-visible: accent outline, offset 3px.
+- **Hint**: absolute, bottom 16px, centred, 10px, .2em, uppercase, muted, no pointer events. It fades in over 1s \`var(--rw-ease)\` after a 1.1s delay.
+- **Pins in the popup**: forced visible. Each dot springs in with \`rw-pin-in .9s var(--rw-ease-spring) backwards\` (scale 0 at opacity 0 → scale 1 at opacity 1), delayed \`pi·110ms + .6s\`, giving .71s, .82s and .93s. Then the halos ripple. Hover, focus or click shows the glass tooltip. A click highlights and reveals the matching panel row.
+- **Closed by**: the close button, a click on the popup background or stage beside the model, Escape, or any look change.
+
+### 11.2 Size sheet (phones) — see section 12.
+
+---
+
+## 12. Mobile
+
+### 12.1 Header (≤749px)
+
+- Height 68px, padding \`0 20px\`, gap 18px.
+- Logo 48×17.
+- Nav gap 14px, font 11px, link padding \`15px 0\`. "Nike Orbit" and "Hand Rail Pro" (2nd and 3rd links) are hidden, leaving "Home" and "Runway".
+- The bag button gets \`margin-left: 8px\`.
+
+### 12.2 Section (≤749px)
+
+- Token switch: title 24px, label 9px, chip 18px, panel heading 16px, product title 12px, thumb 62px, \`--rw-panel-pad\` 20px. The other sizes keep their values.
+- Mode \`classic\` (section 7.5), frame height = 1.09 × viewport height.
+- \`.rw__grid\` becomes a flex column (relative, overflow hidden).
+- \`.rw__left\`: \`flex: 1 1 auto\`, z-index 1, \`padding-bottom: 20px\` (bar radius).
+- **Head**: flex column stretched, gap 18px, padding \`30px 20px 0\`. Intro gap 10px. Title \`font-size: min(24px, 11.5vw)\`. The sub stays visible at 12px.
+- **Controls row** hidden (\`display:none\`). Instead \`.rw__walk\` shows:
+  - absolute, left 50%, bottom 8px, z-index 1600, width \`min(140px, 38%)\`, centred with \`translateX(−50%)\`.
+  - \`.rw__walk-line\` is a 2px track at 14% text colour with an accent fill \`scaleX(var(--rw-progress))\`. Progress is 1/6, 2/6 … 6/6, transitioning \`1.1s var(--rw-ease)\`.
+- **Docked panel**:
+  - relative, z-index 2, \`flex: 0 0 auto\`, no max-height, overflow visible, \`margin-top: −20px\` (overlapping the stage), radius \`20px 20px 0 0\`, no left border.
+  - \`.rw__panel-inner\` is static. The panel head ("In this look") is hidden.
+  - \`.rw__mhead\` shows: flex, baseline, space-between, gap 12px, padding \`12px 20px 6px\`. Title: heading family, 400, 16px, line-height 1.15, ellipsis. Count: "3 pieces" label. It replays \`rw-fade .8s\` on each look.
+- **Product rows** become a horizontal snap carousel:
+  - \`.rw__items\`: row direction, \`flex: 0 0 auto\`, gap 0, padding \`10px 20px 6px\`, \`overflow-x: auto\`, \`overflow-y: hidden\`, \`scroll-snap-type: x mandatory\`, \`scroll-padding-inline: 20px\`, \`overscroll-behavior-x: contain\`, no scrollbar, touch scrolling.
+  - Each \`.rw__item\`: \`flex: 0 0 calc(100% − 64px)\`, snap start, margin-right 16px (0 on the last), padding \`6px 16px 6px 0\`, column-gap 14px, no top or bottom borders. Every item except the last has \`border-right: 1px solid #c8c8c8\`.
+  - The plus is vertically centred. A pressed thumbnail scales to 1.04.
+  - "New" tag at left 6px, top −1px.
+  - Entrance: \`rw-card-in .9s var(--rw-ease) backwards\` (opacity 0, translateY(10px) → normal), delayed \`i·80ms + 100ms\`. No curtain or media animation.
+- **Bundle**:
+  - padding \`10px 20px calc(16px + env(safe-area-inset-bottom))\`, gap 10px, no top rule.
+  - The price row is hidden. The CTA shows \`Add full look — $492.30\`, with no arrow, at min-height 54px. When complete it shows "Full look in your bag".
+  - CTA entrance: \`rw-rise 1s\` with a .3s delay.
+- **Popup**:
+  - \`.rw__lb\` stops at \`bottom: 20px\`, clear of the docked panel's rounded top.
+  - Stage inset \`72px 16px 40px\`, top padding \`16px 12px 0 20px\`, close button 44×44, hint at bottom 12px, tooltips max 150px.
+
+### 12.3 Size sheet (phones)
+
+- On open, the picker moves out of the card into a host \`<div class="rw-sheet-host">\` appended to \`<body>\`, so theme transforms cannot trap the fixed position.
+- The host contains a scrim \`<button class="rw__pick-scrim" data-rw-pick-close tabindex="-1" aria-hidden="true">\`.
+- The host copies the section's computed values of \`--rw-panel\`, \`--rw-text\`, \`--rw-muted\`, \`--rw-line\`, \`--rw-accent\`, \`--rw-on-accent\`, \`--rw-btn-bg\`, \`--rw-btn-fg\`, \`--rw-btn-radius\`, \`--rw-pill-radius\`, \`--rw-bar-r\`, \`--rw-thumb-radius\`, \`--rw-pt-size\`, \`--rw-price\`, \`--rw-opt\`, \`--rw-ease\`, \`--rw-ease-sheet\` and \`--rw-ease-spring\`, plus its font-family and colour.
+- The host handles its own clicks (same click router), option changes (which also engage) and Escape.
+- **Scrim**: fixed, inset 0, z-index 2147483000, \`rgb(12 10 8/.38)\`. It goes from opacity 0 to 1 over \`.5s var(--rw-ease)\` while the host is \`.is-open\`. Tapping it closes the sheet.
+- **Sheet** \`.rw__picker\`:
+  - fixed to the bottom, full width, z-index 2147483001, max-height \`min(82vh, 640px)\`, scrolls with contained overscroll.
+  - gap 18px, padding \`14px 20px calc(20px + safe-area)\`, white background, radius \`20px 20px 0 0\`, shadow \`0 -24px 60px -24px rgb(0 0 0/.4)\`.
+  - It slides up with \`rw-sheet-up .65s var(--rw-ease-sheet)\` (translateY(100%) → 0).
+  - \`::before\` is a grabber: 34×4, radius 2px, 16% text colour, centred.
+- **Sheet head** (shown only here): grid \`52px 1fr 44px\`, gap 14px, padding-bottom 16px, \`border-bottom: 1px solid #c8c8c8\`.
+  - Thumbnail: the 160px product image, cover.
+  - Title: 12px, weight 500.
+  - Price: 12px, muted.
+  - Close: 44×44; on active it rotates 90° and scales to .9.
+- Confirm min-height is 54px.
+- Only one sheet is open at a time. The section gets \`rw--picking\` while one is open. Closing, adding, Escape or a look change docks the picker back into its card.
+- If the viewport grows past 749px while a sheet is open, every picker re-docks inline.
+
+### 12.4 Other breakpoints
+
+- **750–1099px**: panel column \`min(380px, 380px)\`. Head padding \`36px 32px 0\`, stacked as a column aligned left. Controls padding \`6px 22px 26px\`. Current tick 130px wide.
+- **≤374px**: head padding \`22px 16px 0\`. mhead, items and bundle side padding 16px (\`scroll-padding-inline\` 16px). Item width \`calc(100% − 44px)\`, column-gap 12px.
+- **Landscape phones** (max-height 520px): head padding-top 14px, sub hidden, title \`min(var(--rw-h), 36px)\`, panel head padding 18px top and 10px bottom, controls padding-bottom 8px.
+- **\`(hover: none)\`**: no thumbnail zoom on row hover.
+
+---
+
+## 13. Reduced motion (\`prefers-reduced-motion: reduce\`)
+
+- **Script**:
+  - The entrance offset is 0 and \`is-revealed\` is added at once.
+  - Autoplay does not start.
+  - The ring and line jump straight to their targets (no springs; classic bodies snap to their goals).
+  - No sweep, no FLIP on the popup, no haptics.
+  - The cursor follows the pointer exactly (lerp factor 1).
+  - Scrolls into view are instant (\`behavior: auto\`).
+- **CSS**:
+  - The intro states are shown with no transition.
+  - These animations are removed: the pin halos (\`::after\` and \`::before\`), pin pop-ins, tag swing, row, media, curtain and media-in entrances, picker drop and rise, bundle-row and CTA rise, CTA glow, tick-name in, label swap, burst, check draw, shimmer, message rise, the phone card and mhead entrances, the sheet slide-up and the popup pin springs.
+  - These transitions are removed: tick, icon, icon SVG, CTA, cursor ring, name underline, row underline, popup model, popup backdrop, top bar, hint, actors, heroes, head, walk line and scrim.
+  - \`scroll-behavior: auto\`. The toast has no transition.
+
+---
+
+## 14. Accessibility and miscellany
+
+- The stage is a focusable carousel region with arrow keys. The polite live region announces each look.
+- Ticks have \`aria-current\` and full "Look N: Name" labels.
+- The autoplay button uses \`aria-pressed\`.
+- Plus buttons use \`aria-expanded\` and \`aria-controls\` pointing at their picker id.
+- Visually hidden text gives confirm buttons the product name.
+- Thumbnail links are \`aria-hidden\` with \`tabindex="-1"\`; the product name link is the focusable one.
+- Every bag message, error and "Pick a size" line is in a \`role="status"\` region.
+- Shopify editor hooks (\`Shopify.designMode\` → \`rw--design\`, \`shopify:block:select\`) are harmless in the standalone and may be kept or omitted.
+- **Feet detection**: each look's 640 image (\`data-probe\`) is drawn into a 48px-wide canvas. The script scans from the bottom for the last row with any pixel whose alpha is above 40, then sets \`--rw-foot = clamp((h − 1 − lastRow)/h, 0, 0.4)\` on the hero and on every body of that look. \`.rw__art\` shifts down by that fraction so the soles touch the floor line. Use \`crossOrigin="anonymous"\` and wrap it in try/catch so a tainted canvas silently keeps offset 0.
+- **Disconnect**: cancel rAFs and timers, disconnect the observers, remove the window and document listeners, and dock and remove the sheet host.`
   },
   {
     folder: 'pancake-cafe',
     title: 'Stacks — Pinned Scroll-Story Pancake Hero',
     description: 'A single pinned scroll-story: a woman floats off a pancake stack, a syrup swatch dyes it with an organic blob, a third pancake drops, and she lands back on top.',
     type: 'Page',
-    prompt: `Build a single-page, single-section landing hero for a fictional pancake café called STACKS. The whole page is one pinned scroll story: the visitor scrolls through eight beats while a sticky full-screen stage stays in place. A young woman sits cross-legged on a giant two-pancake stack; on scroll she lifts off and floats out of the top of the screen while the camera turns to a front view; the visitor then picks a syrup and the stack "dyes" itself with an organic spreading blob; scrolling on drops a third pancake onto the stack; finally the woman drops back in and sits on the taller stack: "TOLD YOU. HARD TO SAY NO TO." Everything that moves inside the scene (the woman, the camera, the falling pancake) comes from three AI video clips that are scrubbed frame by frame by the scroll position. Code only draws those frames to a canvas, runs the dye mask, and animates the UI text.
+    prompt: `# STACKS — pinned scroll-story pancake hero: exact recreation brief
+
+Build a single-page, single-section landing hero for a fictional pancake café called STACKS. The whole page is one pinned scroll story: the visitor scrolls through eight beats while a sticky full-screen stage stays in place. A young woman sits cross-legged on a giant two-pancake stack; on scroll she lifts off and floats out of the top of the screen while the camera turns to a front view; the visitor then picks a syrup and the stack "dyes" itself with an organic spreading blob; scrolling on drops a third pancake onto the stack; finally the woman drops back in and sits on the taller stack: "TOLD YOU. HARD TO SAY NO TO." Everything that moves inside the scene (the woman, the camera, the falling pancake) comes from three AI video clips that are scrubbed frame by frame by the scroll position. Code only draws those frames to a canvas, runs the dye mask, and animates the UI text.
 
 Write it as one HTML file with inline CSS and inline JavaScript, no frameworks, no build step.
 
-Media (use exactly, served through the images.higgs.ai resizer at 1920px webp q85, crossOrigin="anonymous"): seven stills — hero (3/4 view, woman on two-pancake stack), honey/vanilla/straw/cocoa (four front-view syrup variants of the same two-pancake stack, pixel-aligned), three (three-pancake stack with honey), seated (woman seated front-facing on the three-stack) — plus three cloudfront MP4 clips at 1920×1080/25fps/CORS-enabled: clip 1 "float up" (4.24s/106 frames, she lifts off cross-legged, legs straighten, floats out top while camera orbits to front view; use frames 0–105), clip 2 "grow" (a third pancake drops and settles by frame 72; use frames 0–72), clip 3 "return" (she drops in and lands sitting on the three-stack, settled by frame 70; use frames 0–70).
+---
 
-Fonts: Anton 400 for the wordmark/headlines/prices (woff2 from fonts.gstatic.com/s/anton), DM Sans variable 100–1000 for everything else. Colour tokens: --bg #FAF2D8, --head #B8501A, --ink #3F2E12, --muted #8A7A5C, --paper #FFFBEF, --ease cubic-bezier(.25,.75,.2,1). Scaling unit --u = min(100vw/1440, 100vh/900), switching to 100vw/430 below 820px or in portrait.
+## 1. Media (use these exact URLs)
 
-Structure: a #story section whose height is (TOTAL screens + 1) × 100vh, containing a sticky #stage with a full-bleed <canvas>, an absolute header (STACKS wordmark + CART button with a bumping count badge), and four beat layers (hero, turn, two, more, told) that fade/slide in via a shared .fx/.on pattern. The story is a timeline of 8 segments measured in screens (hero 0.35, clip1-scrub 2.6, turn 1.0, two 1.8, clip2-scrub 1.5, more 1.8, clip3-scrub 1.4, told 0.9 — total 11.35 screens), where scroll position maps to a continuous "target" value that is exponentially smoothed into a "shown" value (lerp factor 1-e^(-dt/150ms)) driving which video frame is drawn; beat visibility switches instantly off the raw target so text reacts immediately while the picture glides.
+All images are served through the images.higgs.ai resizer at 1920 px wide, WebP, quality 85. All clips are 1920×1080, 25 fps, H.264 MP4, served with \`Access-Control-Allow-Origin: *\` (CORS is required because frames are copied into canvases). Load every image and video with \`crossOrigin = "anonymous"\`.
 
-Canvas rendering: fill #FAF2D8, then draw the current 1920×1080 frame (still image, or a sub-frame-blended pair of cached video frames: draw floor(f), then draw floor(f)+1 on top at globalAlpha = fractional part, so scrubbing between 25fps frames dissolves smoothly) into a centred rectangle scaled to 92% of viewport height in landscape (lifted 3.5% to leave room for the headline) or fit-cover in portrait, with a soft #FAF2D8 feather gradient over 20% width / 8% height at each edge so the canvas melts into the page background. Decode every clip once at load into an in-memory JPEG frame cache (via requestVideoFrameCallback or a seek-every-frame fallback) so playback and reverse-scrubbing are equally smooth — AI clips seek badly otherwise.
+| Key | What it shows | URL |
+|---|---|---|
+| hero | Hero plate: the woman (long wavy brown hair worn open, butter-yellow cardigan over a white collared blouse, long blue denim skirt, white socks, red Mary-Jane shoes) sitting cross-legged on top of two thick golden pancakes with honey drips and a pat of butter, on a cream plate, 3/4 high studio angle, flat cream background. This is also the first frame of clip 1. | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064826_180e5be9-7b69-4397-b0bd-d42953e9bc8b.png&w=1920&q=85 |
+| honey | Straight front view of the empty two-pancake stack with honey (end frame of clip 1, start of clip 2; also the honey dye state). | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064900_a814f648-5361-4144-8702-5565b0a058fe.png&w=1920&q=85 |
+| vanilla | Same front view, pixel-aligned with "honey": pale ivory pancakes with a thick vanilla cream glaze. | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064938_9e351d09-258e-4b7c-bfef-c8ab63ce88c9.png&w=1920&q=85 |
+| straw | Same front view, aligned: soft pink strawberry pancakes with pink strawberry syrup. | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064942_0eb4000d-6ed7-41c4-87c4-7c9a757fc0c6.png&w=1920&q=85 |
+| cocoa | Same front view, aligned: cocoa-brown pancakes with dark maple-chocolate syrup. | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064946_f0d3ce72-1fae-423a-8000-889dd3cceae5.png&w=1920&q=85 |
+| three | Front view of the three-pancake stack with honey (fallback for the "one more" beat). | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_064950_55427a9a-006f-4ddd-a99f-02659141874a.png&w=1920&q=85 |
+| seated | The woman sitting front-facing on the three-pancake stack, legs hanging over the front, ankles crossed, hands planted on either side (fallback for the final beat). | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_065031_edb169b4-37d5-4e4e-bb5f-94a23adad1b4.png&w=1920&q=85 |
+| clip 1 (float up) | 4.24 s, 106 frames. She lifts straight off the stack still cross-legged, her legs uncross and straighten as she rises, and she floats out through the top edge while the camera orbits from the 3/4 view to the straight front view. Use frames 0–105. | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_071946_40ed96f8-fbe7-46a9-96bd-b30b1275eb54.mp4 |
+| clip 2 (grow) | 4.24 s. A third pancake drops from above onto the two-stack, squashes and settles (settled by frame 72; the rest is static). Use frames 0–72. | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_065031_63806a5c-4d8e-455c-b359-1b564cb85bdd.mp4 |
+| clip 3 (return) | 4.24 s. The woman drops in from the top and lands sitting on the three-stack, bounces once and settles (settled by frame 70). Use frames 0–70. | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_065112_8bec2082-ad59-4ac7-9821-9ae353a54f5c.mp4 |
 
-Beat content: hero (eyebrow "STACKS · BUTTERMILK PANCAKES", a two-line masked headline "HARD TO / SAY NO TO." that rises from below on load, a rotating scroll badge with circular SVG text "ONE MORE BITE · SCROLL ·"); turn ("YOUR TURN." title only); two (eyebrow "STACKS · THE DOUBLE", price €12.90, four syrup swatch buttons — honey #F2C13F/vanilla #E9D9C6/strawberry #F4ACBB/cocoa #8D5433 — that each trigger a 760ms organic wobbly-blob dye transition drawn via a blurred polar-noise mask canvas, and an ADD button); more (eyebrow "STACKS · THE TRIPLE", price €16.40, three pancake-band hotspots that dim the other two pancakes and show a floating pill label on hover — "FRESH OFF THE GRIDDLE"/"BUTTERMILK ROUND"/"HONEY SOAKED" — plus ADD); told (price €16.40, ADD, title "TOLD YOU. HARD TO SAY NO TO." in a smaller size). A fixed cart drawer slides in from the right on ADD, listing each addition with a cropped thumbnail, syrup/size variant text, price, a running total, and a CHECKOUT button; a translucent veil behind it closes on click or Escape. Respect prefers-reduced-motion by disabling all transitions/animations, snapping scroll-smoothing to instant, and cutting the dye swap instead of animating it.`
+Every frame and still shares the same 1920×1080 frame space; all scene coordinates below are in that space.
+
+## 2. Fonts
+
+Two Google fonts, latin subset, \`font-display: swap\`:
+
+- **Anton** 400 (ultra-condensed heavy grotesk) for the wordmark, all giant uppercase headlines, prices and the cart title. WOFF2: https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2
+- **DM Sans** variable, weights 100–1000 (one file), for everything else. WOFF2: https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2
+
+(Equivalent: \`https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap\`.)
+
+## 3. Colour tokens and head
+
+Title: "STACKS · Buttermilk pancakes". Viewport meta \`width=device-width,initial-scale=1\`.
+
+| Token | Value | Use |
+|---|---|---|
+| --bg | #FAF2D8 | Page and stage colour; it is sampled from the clips' own flat background so the canvas edges disappear |
+| --head | #B8501A | Toasted orange: wordmark, headlines, prices, buttons, badge, hotspots, cart count |
+| --ink | #3F2E12 | Body text, nav text, swatch ring |
+| --muted | #8A7A5C | Eyebrows, price sub-lines, cart variant lines |
+| --paper | #FFFBEF | Cart drawer and hotspot pill background |
+| --ease | cubic-bezier(.25,.75,.2,1) | Soft glide for all UI moves |
+| canvas BG | #FAF2D8 / rgba(250,242,216,·) | Canvas fill, feathering and dimming |
+
+Reset: \`* { box-sizing: border-box; margin: 0; padding: 0 }\`. Body: background --bg, colour --ink, DM Sans, antialiased, \`overflow-x: hidden\`. Buttons: inherit font and colour, no background or border, pointer cursor.
+
+## 4. Scaling system
+
+One design unit \`--u = min(100vw / 1440, 100vh / 900)\` (the layout is drawn on a 1440×900 frame). Below 820 px wide, or whenever the viewport is portrait (\`max-aspect-ratio: 1/1\`), \`--u = 100vw / 430\` and the small-screen overrides in section 8 apply.
+
+## 5. Structure (DOM order)
+
+- \`section#story\`: \`position: relative; height: (TOTAL + 1) × 100vh\`, where TOTAL = 11.35 screens (set from JS as the CSS variable \`--screens = 12.35\`).
+  - \`div#stage\`: \`position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden\`.
+    - \`canvas#scene\`: absolute, fills the stage, \`display: block\`, aria-hidden. Drawn at devicePixelRatio (capped at 2).
+    - \`header.nav\`: absolute top, z-index 20, flex space-between, padding 22u top/bottom × 40u left/right.
+      - Wordmark link "STACKS": Anton 34u, letter-spacing .01em, colour --head, line-height 1, href "./".
+      - Cart button "CART" + count badge: DM Sans 600, 17u, letter-spacing .08em, gap 10u. The badge is a 28u-tall pill (min-width 28u, radius 99px) in --head with white 14u/600 text, starting at 0. On every add it scales to 1.25 for 300 ms (transition .45s --ease).
+      - The navbar has only these two items (no centre links).
+    - Four beat layers (\`.beat\`, absolute, inset 0, z-index 10, \`pointer-events: none\` unless \`.on\`). Each animated child has class \`.fx\`: hidden state is opacity 0 + translateY(14u); \`.on\` state is opacity 1 + no transform; transitions are opacity .3s ease-out and transform .5s --ease, with stagger classes d1/d2/d3 adding 0.05/0.10/0.15 s delay when turning on. See section 6.
+  - After the story: \`div.veil\` (cart overlay) and \`aside.drawer\` (cart).
+
+### Shared text styles
+
+- \`.eyebrow\`: DM Sans 600, 15u, letter-spacing .14em, uppercase, --muted.
+- \`.copy\`: DM Sans 400, 17.5u, line-height 1.32, --ink.
+- \`.big\`: Anton 400, uppercase, --head, line-height .93, letter-spacing .005em.
+
+### Beat 0 — hero (\`data-beat="hero"\`, on at load)
+
+- \`.hero-top\`: absolute, centred horizontally (left 50%, translateX(-50%)), top 50u, width 560u, centred text.
+  - Eyebrow: "STACKS · BUTTERMILK PANCAKES".
+  - Copy (margin-top 12u, d1): "Two thick buttermilk rounds, slow-cooked on cast iron. Pour on the honey, sit back, stay a while."
+- \`h1.big.hero-head\` (aria-label "Hard to say no to."): absolute, left/right 0, bottom 22u, centred, font-size 112u. Two masked lines, "HARD TO" and "SAY NO TO.". Each line is a block with \`overflow: hidden\`, line-height 1.08, padding-top .02em, margin-bottom −.12em; its inner span starts at translateY(105%) and rises to 0 over 1 s with --ease when the html element gets class \`loaded\` (line 2 delayed 0.08 s). When the hero beat turns off, the spans drop back to 105% in 0.45 s with no delay (and rise again on scroll-back).
+- Scroll badge (button, aria-label "Scroll down", d2): absolute left 40u, bottom 36u, 128u square, grid-centred. An SVG (viewBox 0 0 120 120) with text on a circle path of radius 47 centred at 60,60: "ONE MORE BITE · SCROLL · ONE MORE BITE · SCROLL ·" in DM Sans 700, 10.6px, letter-spacing .16em, fill --ink, rotating 360° every 14 s linear, infinite. In the middle a 56u circle in --head holding a white down-arrow (stroke 2.2, round caps: a vertical line from 12,5 to 12,19 and a chevron 6,13 → 12,19 → 18,13 in a 24 viewBox, drawn at 44% size). On hover the circle scales to 1.08 (.5s --ease). Clicking smooth-scrolls to the start of the "turn" beat.
+
+### Beat 2 — "YOUR TURN." (\`data-beat="turn"\`)
+
+- \`h2.big.title\`: "YOUR TURN.". The \`.title\` style is absolute, left/right 0, bottom 26u, centred, font-size 112u.
+
+### Beat 3 — the double (\`data-beat="two"\`)
+
+- \`.beat-top\` (absolute, centred, top 72u, width 520u): eyebrow "STACKS · THE DOUBLE"; copy (d1) "Two buttermilk rounds, butter on top. Pick a syrup and watch it soak right through."
+- \`.price\` (d1): absolute right 40u, top 84u, right-aligned. Number "€12.90" in Anton 46u --head, line-height 1; sub-line "PER STACK · SERVES ONE" in DM Sans 13u --muted, margin-top 6u, letter-spacing .04em.
+- \`.swatches\` (d2, role group, label "Syrup"): absolute left 40u, vertically centred, column, gap 14u. Four 30u round buttons with these fills and labels: #F2C13F Honey (pressed at start), #E9D9C6 Vanilla cream, #F4ACBB Strawberry, #8D5433 Cocoa maple. Hover scales to 1.12 (.45s --ease). The pressed swatch shows a 1.5px --ink ring set 6u outside the circle; the ring fades in from scale .8 (opacity .3s, transform .45s --ease). \`aria-pressed\` tracks the current syrup.
+- ADD button (d3): absolute right 40u, bottom 40u, 72u circle in --head, white DM Sans 700 13u, letter-spacing .1em, "ADD"; hover scale 1.07.
+- Title: "STACKS TWO.".
+
+### Beat 5 — one more (\`data-beat="more"\`)
+
+- \`.beat-top\`: eyebrow "STACKS · THE TRIPLE"; copy "A third round, dropped on warm. Same honey, more of it. No regrets, no leftovers."
+- \`.price\`: "€16.40" / "PER STACK · SERVES ONE, BARELY".
+- Three hotspot buttons (d2), 30u hit areas centred on their point, each showing a 12u --head dot with a 5u ring of rgba(184,80,26,.22); hover or active scales the dot to 1.25 (.4s --ease). Labels: Top pancake, Middle pancake, Bottom pancake.
+- \`#pill\`: absolute, \`translate(-50%, -100%)\`, background --paper, 1px border rgba(63,46,18,.25), radius 99px, padding 6u × 14u, DM Sans 600 13u, letter-spacing .06em, uppercase, nowrap, z-index 12. Hidden state: opacity 0 and 6u lower; shown: opacity 1 (.25s) gliding up (.45s --ease).
+- ADD (d3) and title "ONE MORE.".
+
+### Beat 7 — told you (\`data-beat="told"\`)
+
+- \`.price\` (d1) "€16.40" / "PER STACK · SERVES ONE, BARELY"; ADD (d2).
+- Title with class \`sm\` (font-size 92u): "TOLD YOU. HARD TO SAY NO TO." On small screens it breaks after "TOLD YOU." (a \`<br>\` that is only displayed on small screens).
+
+### Cart
+
+- \`.veil\`: fixed full screen, rgba(184,80,26,.18), opacity 0 → 1 (.45s ease) when \`body.cart-open\`; clicking it closes the cart.
+- \`.drawer\` (aria-label "Cart"): fixed right, full height, width min(420px, 92vw), background --paper, z-index 41, padding 28px 28px 24px, flex column. Closed at translateX(102%); opens to 0 over .65s cubic-bezier(.3,0,.15,1).
+  - "CART" in Anton 34px --head; a close button "✕" (36px, 22px glyph) at top 24px / right 20px.
+  - Items list (flex 1, margin-top 22px, scrolls): when empty, "Nothing on the plate yet." (15px --muted, padding 18px 0). Each row is a grid of 64px thumb / text / price, gap 14px, padding 14px 0, bottom border 1px rgba(63,46,18,.14). Thumb: 64px square, radius 10px, --bg background, the matching still as \`background-size: 330% auto; background-position: 50% 64%\` (a crop of the stack). Name DM Sans 700 14px letter-spacing .04em; variant 13px --muted; price 700 14px.
+  - Total row: "TOTAL" and the sum, 700 16px, padding 16px 0.
+  - Checkout: full width, 52px tall pill in --head, white 700 14px, letter-spacing .1em, "CHECKOUT".
+  - Escape closes it; the nav CART button opens it.
+- Adding from "two" pushes { STACKS TWO, "<syrup name> · 2 rounds", €12.90, thumbnail = the current syrup still }. Adding from "more" or "told" pushes { STACKS ONE MORE, "Honey · 3 rounds", €16.40, thumbnail = "three" }. Every add re-renders the list, updates the total (two decimals, € prefix), bumps the count badge and opens the drawer.
+
+## 6. The scroll story (the core logic)
+
+### Segments
+
+The story is a list of segments measured in screens of scroll; the scroll progress \`target\` runs from 0 to TOTAL as the page scrolls from the top of \`#story\` to its end (\`target = clamp(-storyTop / (storyHeight − innerHeight), 0, 1) × TOTAL\`).
+
+| # | Key | Length (screens) | Range | What the stage shows |
+|---|---|---|---|---|
+| 0 | hero | 0.35 | 0 – 0.35 | hero still (or clip 1 frame 0) |
+| 1 | c1 | 2.6 | 0.35 – 2.95 | clip 1 frames 0→105, scrubbed |
+| 2 | turn | 1.0 | 2.95 – 3.95 | honey still (= clip 1 end) |
+| 3 | two | 1.8 | 3.95 – 5.75 | honey still + dye compositing |
+| 4 | c2 | 1.5 | 5.75 – 7.25 | clip 2 frames 0→72, scrubbed |
+| 5 | more | 1.8 | 7.25 – 9.05 | clip 2 frame 72 held (fallback: "three" still) |
+| 6 | c3 | 1.4 | 9.05 – 10.45 | clip 3 frames 0→70, scrubbed |
+| 7 | told | 0.9 | 10.45 – 11.35 | clip 3 frame 70 held (fallback: "seated" still) |
+
+Inside a clip segment the frame is \`round(p × lastFrame)\` with \`p = (shown − segStart) / segLength\`.
+
+### Smoothing
+
+A displayed value \`shown\` follows \`target\` every animation frame with an exponential lerp: \`shown += (target − shown) × (1 − e^(−dt / 150 ms))\` (dt capped at 64 ms); it snaps when the gap is below 0.0005. Frames are chosen from \`shown\`, so scrubbing glides softly; beat visibility is chosen from \`target\` so the text reacts at once. With reduced motion the factor is 1 (no lag).
+
+### Which UI beat is on (state toggles, fully reversible)
+
+Exactly one beat layer has \`.on\` at a time (or none between beats), computed from \`target\`:
+
+- hero while target < c1 start + 10% of c1 (the text leaves as soon as she starts lifting off);
+- turn from c1 end − 6% of c1 until turn end − 25% of turn;
+- two from turn end until c2 start + 8% of c2;
+- more from c2 end − 4% of c2 until c3 start + 8% of c3;
+- told from c3 end − 8% of c3 onward;
+- otherwise none (clean stage during the clips).
+
+Turning a beat off hides the hotspot pill. Scrolling back up replays everything in reverse because it is all state, not one-shot timelines.
+
+### Frame cache (smooth two-way scrubbing)
+
+AI clips seek badly, so each clip is decoded once at load and every frame is kept as a JPEG blob:
+
+- Cache width CW = clamp(round(max(innerWidth, innerHeight × 16/9) × min(2, devicePixelRatio)), 854, 1280) (cap 960 below 700 px wide); CH = CW × 9/16.
+- For each clip in order (clip 1, then 2, then 3): create a muted, playsinline, \`crossOrigin="anonymous"\` video, play it at 1×, and in \`requestVideoFrameCallback\` draw the current frame into a CW×CH canvas and \`toBlob('image/jpeg', 0.88)\` into slot \`round(mediaTime × 25)\`. Each blob becomes an \`Image\` (object URL) that is pre-decoded with \`img.decode()\` before it is used, so drawing never waits on a decode. Stop when mediaTime × 25 ≥ lastFrame + 0.5 or the video ends; then re-seek any empty slot (\`currentTime = (n + 0.5) / 25\`, await \`seeked\`, grab) and release the video. Without requestVideoFrameCallback, seek every frame. A 20 s safety timer forces the fill pass.
+- Sub-frame blending (the key to a butter-smooth scrub): the frame position is fractional, f = p × lastFrame. Draw frame floor(f) (or the nearest decoded frame within ±11), then draw frame floor(f)+1 on top with globalAlpha = f − floor(f). Because \`shown\` glides continuously, the picture dissolves smoothly between the clip's 25 fps frames instead of stepping. If nothing is decoded yet, draw the clip's start still (p < .5) or end still.
+- Stills load in parallel at start ("hero" first; when it loads, add class \`loaded\` to the html element on the next frame, with an 1800 ms failsafe).
+
+### Placing the 1920×1080 frame on screen
+
+The canvas is filled with #FAF2D8, then every frame is drawn into a rectangle R:
+
+- Landscape (width/height ≥ 1.15 and width > 820): scale s = 0.92 × innerHeight / 1080; R is centred horizontally and its top is \`(H − h)/2 − 0.035 × H\` (lifted 3.5% to leave room for the bottom headline).
+- Otherwise (portrait/phones/tablets): s = min(W × k / 1920, H × 1.05 / 1080) with k = 2.45 below 600 px wide and 1.95 above; R is centred in both directions.
+- Edge feathering so the frame melts into the page: when the frame's left/right edges are on screen, draw a horizontal gradient from #FAF2D8 to transparent over 20% of R's width at each side; when its top/bottom edges are on screen, a vertical gradient over 8% of R's height.
+
+### The dye (beat 3)
+
+While the stage is between the start of "turn" and the start of c2 and a non-honey syrup is chosen or a dye is animating, draw the syrup stills instead of the video frame:
+
+- Clicking a swatch starts a 760 ms transition from the current syrup (or, mid-transition, whichever side is past halfway) to the new one with a random seed.
+- Base: draw the "from" still. Mask: on an offscreen canvas one third of R's size, draw a filled white blob centred at (50%, 60%) of the frame (the stack's centre) through a blur filter of max(2, 1.2% of the mask width) px. The blob is a closed 72-point polar shape: radius r = 0.185 × maskWidth × e, where e = t × (1.15 − 0.15 t) (almost linear), and per angle a the radius is multiplied by 1 + 0.16 sin(5a + seed + 5t) + 0.09 sin(9a − 1.7 seed − 3.4t) + 0.05 sin(14a + 0.6 seed); x is stretched ×1.25 and y ×0.9. Draw the "to" still into a second offscreen canvas the size of R, keep it only where the mask is (\`destination-in\`), and draw that over the base. Measured against the reference this gives a small central blob at ~0.27 s, most of the stack at ~0.46 s and full coverage at ~0.67 s.
+- When the stage scrolls 0.02 screens into c2, the syrup resets to honey (the honey clip continues the story), and the swatches reset.
+
+### Hover dimming (beat 5)
+
+Pancake bands on clip 2's settled frame (frame-space y): top 360–578, middle 578–688, bottom 688–800, across x 680–1245. Hotspot dots sit at (1112, 470), (770, 640) and (1150, 752), mapped to screen through R and repositioned every render. Hovering a band on the canvas (or hovering/tapping a hotspot) makes it active: the pill shows above the band at its centre x and top y + 6 with "FRESH OFF THE GRIDDLE", "BUTTERMILK ROUND" or "HONEY SOAKED", and a dimming value eases towards 1 by 18% per frame. Dimming paints rgba(250,242,216, 0.55 × dim) over the stack region (frame x 540–1385, y 330–860) except the active band (an even-odd clip), so the other two pancakes wash out. Leaving the canvas or the hotspot eases it back to 0.
+
+### Render loop
+
+One requestAnimationFrame loop updates \`shown\`, sets the beat, applies the honey reset, and redraws only when something changed (scroll, a decoded frame arriving, a dye or dim animation still running).
+
+## 7. Load and entrance
+
+- The hero beat is on from the start, so its eyebrow, copy and badge are visible (they only animate when the beat toggles).
+- The headline lines rise from their masks over 1 s (--ease, second line +0.08 s) once the hero plate has loaded.
+- Clips cache in the background (clip 1 first). The page is usable at once; until frames arrive the stage shows the matching stills.
+
+## 8. Small screens (≤ 820 px wide or portrait)
+
+- --u = 100vw/430. Nav padding 16px 20px; wordmark 30px; cart text 14px; count badge 24px (12px text).
+- Eyebrow 12px; copy 15px; \`.hero-top\` and \`.beat-top\` sit at top 72px with width calc(100vw − 40px).
+- Hero headline and beat titles: font-size min(19vw, 104px), bottom max(28px, 4vh). The small title ("TOLD YOU." / "HARD TO SAY NO TO.") uses min(11vw, 64px) on two lines.
+- Scroll badge 92px, at the right (right 18px) just above the headline: top = 100vh − max(28px, 4vh) − 2 × min(19vw, 104px) − 110px; inner circle 40px.
+- Price block: bottom-right above the title (bottom = max(28px, 4vh) + min(19vw, 104px) + 22px, right 20px); number 30px, sub-line 11px.
+- Swatches become a row at the right above the price (bottom = the same base + 92px), 28px circles, gap 12px.
+- ADD: 60px, bottom-left at the price's height (left 20px), 11px label.
+- Pill: 11px, padding 5px 11px.
+- The stage uses the portrait placement from section 6, so the stack fills about 70–85% of the width, centred.
+
+## 9. Reduced motion
+
+\`prefers-reduced-motion: reduce\` turns off every CSS transition and animation (the badge stops spinning, the headline is shown without its rise), the scroll smoothing becomes instant, and no clips are cached: each beat shows its still (hero, honey, honey, three, seated), and the dye swap is a cut.
+
+## 10. Acceptance checklist
+
+- The stage stays pinned for the whole story and nothing scrolls sideways at 1440×900, 768×1024 or 390×844.
+- Scrolling down from the hero: the text leaves, she lifts off still cross-legged, her legs straighten, she floats out of the top while the camera turns to the front view; "YOUR TURN." appears; then "STACKS TWO." with price, swatches and ADD.
+- Each swatch soaks its flavour across the stack from the middle in about 0.7 s with a soft, wobbly edge; ADD opens the drawer with the chosen syrup's thumbnail, and the cart count bumps.
+- Scrolling on: the syrup is honey again, a third pancake drops and settles, "ONE MORE." appears with €16.40; hovering a pancake dims the other two and shows its label.
+- Scrolling on: she drops back in and sits on the three-stack; "TOLD YOU. HARD TO SAY NO TO." appears with the price and ADD.
+- Scrolling back up replays every step in reverse with no jumps or stuck text.
+- No console errors; all fonts and media load from the URLs above.`
   },
   {
     folder: 'infinity-zoom',
     title: 'Aeris Sky Homes — Infinite Dive',
     description: 'A single WebGL2 canvas that zooms forever through a ring of 33 photographs, each holding the next at half size in its exact middle, with no seams or cuts.',
     type: 'Page',
-    prompt: `Build a single full-viewport page for an invented luxury residence brand, AERIS Sky Homes. The whole screen is one photograph that never stops moving inward. It starts above a rooftop infinity pool, goes through the penthouse room by room, out of its balcony across a valley to a hilltop villa, through the villa, down its garden to a glass pavilion on the water, through the pavilion's sea window, across open sea back to the city, up the tower, and arrives at the same rooftop pool again. There is no end and no cut: every picture holds the next one in its middle. A quiet interface sits over the picture. No real brands, no people. Plain HTML, CSS and vanilla JavaScript — no framework, no build step.
+    prompt: `# AERIS Sky Homes: an endless dive through one ring of photographs
 
-The pictures: 33 square photographs in order of the dive (Open Water, The Bay, The Waterfront, AERIS Tower, The Crown, Infinity Pool, Pool Pavilion, Sky Lounge, Travertine Portal, Dining Room, Bronze Doors, The Gallery, Library Door, The Library, Suite Door, Primary Suite, The Balcony, The Valley, The Hills, Hilltop Estate, Villa Aeris, Front Door, Entrance Hall, Courtyard Door, The Courtyard, The Loggia, Garden Salon, Garden Doors, Terraced Garden, The Jetty, Water Pavilion, Pavilion Lounge, Sea Window), hosted at exact images.higgs.ai proxy URLs (one per picture; request different pixel sizes by changing only the w and q query params: 512px q72, 1024px q80, 2048px q78, 4096px q74, always output=webp&default=1). Picture k contains picture k+1 at exactly half size in its exact middle, and the last picture contains the first, so the ring has no seams in either direction.
+Build a single full-viewport page for an invented luxury residence brand, **AERIS Sky Homes**. The whole screen is one photograph that never stops moving inward. It starts above a rooftop infinity pool, goes through the penthouse room by room, out of its balcony across a valley to a hilltop villa, through the villa, down its garden to a glass pavilion on the water, through the pavilion's sea window, across open sea back to the city, up the tower, and arrives at the same rooftop pool again. There is no end and no cut: every picture holds the next one in its middle. A quiet interface sits over the picture. No real brands, no people.
 
-Rendering: one fixed full-viewport canvas drawn with WebGL2 in a single fragment-shader pass. Position is one real number T = k + f (k integer, f in 0..1): picture k is centred and enlarged by 2^f, picture k+1 is drawn over its middle at half that size, picture k+2 over that at a quarter — three textures bound at once, composited with edge-feathered alpha blends (soft edge closing to nothing over the last 28% of f so there's no visible seam at the handover when k increments). Device pixel ratio capped at 2 and stepped down if the canvas would exceed ~9.5 million pixels. Load every picture at 512px before the page opens (loader progress bar tracks this); then keep 1024px for pictures up to 9 ahead/5 behind, and a "sharp" version (4096px on wide non-phone screens, 2048px down to 560px wide, else 1024px) for the current picture, 3 ahead in the direction of travel and 1 behind, capped at 3 concurrent sharp downloads and released when far away. Skip starting new sharp downloads while diving faster than 1.4 pictures/second.
+## 1. The pictures
 
-Movement: opens at T=4.1, drifts inward at 0.085 pictures/second when idle. Wheel/trackpad adds clamp(deltaY,-240,240)×0.0022 pictures/second to velocity; dragging (mouse or touch) adds 0.008 per pixel dragged vertically; ArrowDown/PageDown push +0.9, ArrowUp/PageUp push -0.9, Space pauses/resumes drift; speed clamps to ±3.2 pictures/second and eases back toward the drift rate exponentially (faster decay when above drift speed than below), keeping the direction of the last real push. Respect prefers-reduced-motion by removing the idle drift entirely (movement only from direct input).
+There are **33 square photographs**, all photoreal, all in warm golden-hour light. They are listed in the order of the dive. Picture *k* contains picture *k+1* at exactly half size in its exact middle (the middle half of every picture **is** the next picture, pixel for pixel), and the last picture contains the first. Use these exact files; do not generate or substitute others.
 
-Interface over the picture (Marcellus 400 for the "AERIS" wordmark only, Poppins 400/500/600/700 for everything else, all white text, two soft top/bottom gradient veils for legibility): a top nav with "Find Your Sky"/"Get in Touch" left and "Global Residences"/"View Projects" right (hidden ≤760px); a centred wordmark "AERIS" / "SKY HOMES"; a bottom-left chapter label + two-line headline that only changes at chapter boundaries (4 chapters across the 33 pictures: "01 · The Tower" pictures 1–17 "Fall Into the Sky", "02 · The Hills" 18–21 "Follow the Light", "03 · The Villa" 22–28 "Every Door Stands Open", "04 · The Shore" 29–33 "Arrive at the Water") with a clipped slide-up/slide-down transition; two bottom-right white cards — a "NEXT" card naming the picture the dive is approaching (thumbnail, title, one-line description, a round arrow button that gives a +1.5 forward push) and a height card showing the camera's current altitude in metres easing smoothly between each picture's stored height value; a right-edge vertical height ruler (ticks every 10m, labelled every 60m from 0–240m, with a glowing dot riding the current height); a bottom-centre "SCROLL TO DIVE IN" hint with a dropping-dot mouse icon that fades out on first interaction (hidden ≤980px). A full-screen "#0d1420" loader shows "AERIS" and a filling hairline progress bar, fading out once all 33 pictures have their 512px version, after which the nav/wordmark/headline/cards/ruler stagger-rise into place. Below 760px: side nav links and the ruler are hidden, the headline drops to 12vw, and the two cards span the width at the bottom.`
+Each picture is one hosted master. Ask the image proxy for the size you need by changing only \`w\` (512, 1024, 2048 or 4096) and \`q\` in the URL. The 4096 px URL of every picture:
+
+| # | Picture | What it shows | URL (4096 px) |
+|---|---|---|---|
+| 1 | Open Water | open sea at golden hour, a city tiny on a dead-level horizon | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103446_39e5a1bc-2fa3-48d5-aca2-a97e1a815f3c.c4e94cc146d2bd7587499732b90e3a48c6e6bf4eda81f4b94c1fbc11d1091133.png&w=4096&q=74 |
+| 2 | The Bay | the bay: the skyline as a band across the middle, the tall tower in its centre | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103440_b28d0ac0-0910-4f65-b668-d4bead225635.ae3366e27f4bd0f5691e803b2db940b2de607c9ef66debcc00a132d3439c68eb.png&w=4096&q=74 |
+| 3 | The Waterfront | the waterfront, the slender AERIS tower standing above everything else | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103431_99a9afa1-01cb-4840-aad7-826a42cbdca4.8d2575e36404ef67ab4c740df8fab43a4ab592e17fa60c5f0c61754a92151584.png&w=4096&q=74 |
+| 4 | AERIS Tower | the upper half of the tower, its rooftop terrace at the top | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103423_26f27d31-ec6d-43d8-9693-74718fc3dc21.c0e8028a5e1a7932c7d5716afd6e325b214bf37e613ee9d7f902fdcbb1804e27.png&w=4096&q=74 |
+| 5 | The Crown | drone view of the whole rooftop terrace: pool, glass pavilion, the tower's top floors below | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103415_609887b7-dde0-4583-a14b-ba58b7be63c7.449711641320bf42bdb79b0f42f47568b22911a3dcf154028de8af86e34eb3ae.png&w=4096&q=74 |
+| 6 | Infinity Pool | the rooftop infinity pool running to a glass penthouse pavilion, decks, loungers, the city far below | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103409_1673393f-ca7b-43a8-9cc5-d94b67b36524.f72ce73207e157336b216f5620f437129ee5502d0bc4f8f82c28ac20f49ba471.png&w=4096&q=74 |
+| 7 | Pool Pavilion | the pavilion's open glass doorway, the sky lounge inside | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_102504_9eb4d1f7-b5ce-4c86-b953-9b9d9f4c1b26.0bdd8a1a3b8a34791211c38c9187ba9813ba6709dd31009cb92053db315871e8.png&w=4096&q=74 |
+| 8 | Sky Lounge | the penthouse sky lounge: two cream sofas, stone table, city through the side windows | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103401_c60a4fd1-b56c-4e70-b4ec-8f8d10eb5e78.6ba8af55c6b59d1142294bddb1b26efc7ab3b08b08db4339f8a65038553bf88e.png&w=4096&q=74 |
+| 9 | Travertine Portal | a travertine portal in the lounge's end wall, the dining room through it | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103353_3d928954-7c51-4e5b-b69c-53a088732844.9291bd559803c3f14e9454d749180306ef620f1a8ecdb260d2c3c201a1647d3f.png&w=4096&q=74 |
+| 10 | Dining Room | the dining room: long stone table, glass pendants, sunset city through the glass wall | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103346_2f9425fe-8f9f-4fcc-92c8-ff52e32a0fc5.b2d601c7813d50e33abe2983722ed2d3db7855a5495cd29c62c7b30975826580.png&w=4096&q=74 |
+| 11 | Bronze Doors | bronze-framed glass double doors, the gallery corridor through them | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103341_d3c9bbae-afb7-4858-9d45-0d2966f5a494.77e889da7fa02ef020ce490799f7c168d77b41a7539742dfbf83355dbeee3329.png&w=4096&q=74 |
+| 12 | The Gallery | the gallery corridor: wood panelling, textured stone, sculptures in lit niches | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103334_00750ec4-99ed-4b5e-a538-550060a67502.041b258acf4a373dfbe53c5ac44a654dcd80383d29c7939abf345519b40901ad.png&w=4096&q=74 |
+| 13 | Library Door | a stone-framed doorway at the end of the gallery, the library through it | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103328_5a5f7ff9-f244-4e6d-9875-728ec5388c05.0cb20612a8c336cb197200088b1c3589f7fb6b522fa6355201a35a5516983d1f.png&w=4096&q=74 |
+| 14 | The Library | the library: walnut shelves floor to ceiling, rolling ladder, two sofas | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103321_c14b5a5c-82b6-48a0-89d6-7f84708e7e04.aa8d0acc27b9dae373c13c542bed30a5aaaa5b69332244d10208d0fc60c47c49.png&w=4096&q=74 |
+| 15 | Suite Door | a walnut doorway between bookshelves, the bedroom suite through it | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103315_e3640c3e-4a2e-4e6f-8254-16efdc1ff463.8716d8af271b7f31ae7de1345b2a7df5c90defc08410746e44b3bab85ce1bab1.png&w=4096&q=74 |
+| 16 | Primary Suite | the primary suite: walnut panelling, low bed, lounge chair, open balcony doorway | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103307_a41621af-980c-4180-9232-e2fd9e3119e0.ed3c1bda28948abd99586c0602520bb8ad8cb91ae00aa2bba1f0ee631ba086dd.png&w=4096&q=74 |
+| 17 | The Balcony | the balcony doorway with sheer linen curtains, the valley beyond | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103302_3256e3b1-c800-4a6c-95ad-eacaedc5b44b.6156a6d7066f14ce859f11559ab80dda1ee8d3b7ddbda19f96d7a60076e9e765.png&w=4096&q=74 |
+| 18 | The Valley | a wide valley at golden hour: hills, vineyards, a river bend, a town's rooftops | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103255_4a21f703-5572-4505-aaba-5ab6333c00d9.27ef53e9b4199e349b17d9325b049ee646599e1fd6fa536185a6e09107a7c32a.png&w=4096&q=74 |
+| 19 | The Hills | rolling hills, the villa on its hilltop, a cypress-lined drive, vineyards | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103249_5386266d-8f7e-4c97-94fc-b062cefcfa59.8faffc69f496e4debdd710671edc619532e9d0ffcf0af30af5cb6d4527b1ad4f.png&w=4096&q=74 |
+| 20 | Hilltop Estate | the whole villa on its hill: wings, terracotta roofs, olive and cypress trees, garden steps | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103243_ad090375-a654-4851-83b4-b26b90eb27a9.c20bc1fa80f64f1ad336ecccdf5310128a82e4bb437c0e94f17d511bcc4e274f.png&w=4096&q=74 |
+| 21 | Villa Aeris | the villa's entrance front: open oak doors, arched windows, old olive trees | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103236_99475e3a-d4ab-47ca-9945-f4b21aafe62e.065f0039bffc1ab74730bf462418842af5a34e2fbae61f527a125293107a4569.png&w=4096&q=74 |
+| 22 | Front Door | the front door wide open, lanterns, potted olive and lemon trees, the hall inside | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103223_6002d5b4-d51c-450c-87c1-44d5090bc5d4.9bc66429a612d621eb0c41221100b8027d8db0231bfbf6056d632f6ca8e9207c.png&w=4096&q=74 |
+| 23 | Entrance Hall | the entrance hall: limestone floor, stone stair with iron balustrade, hanging lanterns | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103216_3b404b5b-581b-417d-a05a-26545aa2f8bb.563cae22dc1bdb146848414e5136f84b815a9878b2091c7c6bc916b8740cb5e0.png&w=4096&q=74 |
+| 24 | Courtyard Door | a tall stone doorway with heavy wooden leaves, the courtyard through it | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103209_4170fd84-8e5c-47c9-b789-1f2d154d103a.f2e0f08b4230f4dbc7b8fc250295c9d88495baaddfd53a725369554cf5bc02b4.png&w=4096&q=74 |
+| 25 | The Courtyard | the courtyard: reflecting pool with stepping stones, olive trees, stone arches | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103203_50a076f1-d8f7-40e4-ab36-0eb82f5fdbc9.116cbbde90a17ede5704100456896343237b0cda7696310feb04d9e04f9975c5.png&w=4096&q=74 |
+| 26 | The Loggia | a limestone loggia opening with jasmine and iron lanterns, the garden salon inside | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103155_bc51a92b-9f5f-4af0-9fc6-84abfc30e1ca.24a7e1cea248c88bd56419b7619ce1db324349720799128b47a9a1898e0b1fa9.png&w=4096&q=74 |
+| 27 | Garden Salon | the garden salon: vaulted plaster ceiling, cream sofas, travertine table, open steel doors | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103149_9c415bc5-709e-42e1-9ad3-5266a1a14cc6.cec9755c9e7b73f9212092dbbc0716c591380b7ea6d1a1d7aed4cff9d0ad6225.png&w=4096&q=74 |
+| 28 | Garden Doors | steel-framed glass doors folded open onto the garden | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103140_fce451c0-31d1-43c6-899f-b186b84224e3.b6b486a4dd3f5e09b0985d77506799e516b8871ada3a991c752678b0677158b7.png&w=4096&q=74 |
+| 29 | Terraced Garden | the terraced garden: stone steps down to the water, bougainvillea, lavender, cypress | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103134_58cdac9d-4ee1-404d-9d77-da1eec44a0b5.cfa4454e6b5afeddc7d0ca0f7b2fd783ac703d8846c7531c5803181ab0788e46.png&w=4096&q=74 |
+| 30 | The Jetty | a lantern-lit timber jetty over calm water to a glass pavilion | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103127_bb602cee-b9e9-4d89-9923-d93125f25a0b.75fd6e7123b61ba4f43dd4548837cf87a5461c4262b8e910d0c0fc5a32b55060.png&w=4096&q=74 |
+| 31 | Water Pavilion | the pavilion's open sliding doors, its lounge inside | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103116_5b7a60c4-e3a1-4f13-82fc-37c5a6da17fd.afd28714cdcf654ce94fcc08e1f121975f0492bdcc64ee5e22f49a1d8c8ed594.png&w=4096&q=74 |
+| 32 | Pavilion Lounge | the over-water pavilion lounge: timber ceiling, linen sofas, a square sea window | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103107_57e9046f-b610-4bb7-9c04-b3913e47664c.b7fd69581b6795aa6e08d328111a4aa018e06a529704855abd447603fa5b6a41.png&w=4096&q=74 |
+| 33 | Sea Window | the timber-lined sea window close up; through it, open sea and the city on the horizon (picture 1 again) | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103100_88dafdaa-1c9d-4ecd-a103-c126598e53c1.64513799efced4d90c8377d5a497ba892f84b488a6851ee64127e6a07b6501ae.png&w=4096&q=74 |
+
+Sizes and quality used by the page: 512 px at quality 72, 1024 px at 80, 2048 px at 78, 4096 px at 74; always \`output=webp\` and \`default=1\`. Total: 33 pictures, 132 URLs. The small card thumbnail uses the 512 px URL of the picture it names.
+
+## 2. How the zoom is drawn
+
+- One canvas fills the viewport (fixed, behind everything), drawn with WebGL 2 in a single pass: every screen pixel is taken from the one picture that shows there, and only inside a soft edge are two blended, so the cost does not grow with the number of pictures stacked. Background colour behind it while loading: \`#0d1420\`.
+- Position is one real number **T**, counted in pictures. Write T = k + f, where k is a whole number and f is between 0 and 1. Picture k is drawn centred on the screen, enlarged by 2^f; picture k+1 is drawn over its middle at half that size; picture k+2 over that at a quarter. Three pictures always take part. Picture indices wrap around the ring, so T can grow or shrink forever.
+- The pictures are square and cover the screen: at f = 0 the side of picture k equals the larger of the viewport's width and height. Everything zooms about the exact centre of the screen.
+- The two pictures laid on top fade out at their edges over 3% of their side (smooth ease), so their borders never show. For the first one on top, that soft edge closes to nothing as f goes from 0.72 to 1 (smooth ease): at f = 1 it covers its square completely, which is exactly what the screen shows when k ticks over. Nothing changes on screen at the handover.
+- Because every picture's middle is the next picture, there are no seams, no cross-fades and no cuts anywhere, in either direction.
+- Sharpness: every picture is loaded at 512 px before the page opens (the loader's progress bar follows this). Around the current position the page then keeps better versions: 1024 px for pictures up to nine ahead and five behind (loaded one at a time, nearest first, dropped beyond thirteen away), and a sharp version for the picture on screen, the next three in the direction of travel and one behind. The sharp version is 4096 px when the canvas is wider than 1100 device pixels on a non-phone, 2048 px above 560, otherwise 1024. At most three sharp downloads run at once; sharp versions more than three pictures away are released (six for 2048). A better version fades in over the one shown in 0.45 s. Textures use mipmaps with trilinear filtering; the mip level is computed from the size the picture has on screen, with a bias of -0.5.
+- Nothing may ever hold up a frame (the page must stay at a steady 120 frames per second on a 120 Hz screen). Large pictures (2048 and 4096 px) are therefore handed to the graphics card a strip at a time: 128 rows per frame for 4096 px, 256 rows for 2048 px (two strips per frame on 60 Hz screens). Their half-size mip level is then built in four bands on the following frames and the remaining levels in one more frame; a picture is only shown once it is complete. 4096 px textures are never thrown away but handed on to the next picture, and five of them are created while the loader is still up. While the dive moves faster than 1.4 pictures per second no sharp downloads are started; the 1024 px versions carry the view until it slows down. Sharp pictures that are still on their way but already more than four pictures behind are let go.
+- A picture drawn larger than its file is firmed up: each texel is pushed away from the average of its four neighbours, never past the lightest or darkest of them (strength rises from 0 when one texel covers 0.7 screen pixels to a maximum of 1.4).
+- Device pixel ratio is capped at 2, and lowered in quarter steps while the canvas would exceed 9.5 million pixels.
+- Still water breathes: in the pictures named below, the water inside that picture's own ring is displaced by a fraction of a pixel in fine horizontal ripples that drift slowly, with a faint glint; it dies away toward both edges of the ring so the joins stay exact, and it is switched off for visitors who prefer reduced motion. Pictures and the water region of each (top edge as a fraction of the picture's height; half-width at that edge and how much it widens toward the bottom, as fractions of the width): Open Water (top 0.59, half-width 1.0, widening 0.0); The Bay (top 0.675, half-width 1.0, widening 0.0); The Waterfront (top 0.835, half-width 1.0, widening 0.0); Infinity Pool (top 0.735, half-width 0.24, widening 1.05).
+
+## 3. Movement and input
+
+- The dive opens at T = 4.1 and never stands still: left alone it drifts inward at 0.085 pictures per second.
+- Wheel or trackpad: each wheel event adds a push to the speed of clamp(deltaY, -240, 240) x 0.0022 pictures per second (line and page wheel modes are converted to pixels first). Scrolling down dives in, scrolling up backs out.
+- Drag on the picture (mouse or touch): every pixel dragged upward adds 0.008 to the speed, downward subtracts it. The cursor is a grab hand, a grabbing hand while dragging.
+- Keys: Arrow Down / Page Down push +0.9, Arrow Up / Page Up push -0.9, Space pauses and resumes the drift.
+- Speed is limited to 3.2 pictures per second either way. After a push the speed eases back to the drift exponentially (rate 1.6 per second while it is faster than the drift, 0.8 while slower). The drift keeps the direction of the last real push, so after scrolling back the dive keeps drifting backward.
+- Clicking the first card gives a push of +1.5, which carries the dive about one picture further.
+- Visitors who prefer reduced motion get no drift: the picture only moves when they scroll, drag or use the keys.
+
+## 4. Interface (over the picture)
+
+Fonts: **Marcellus** (400) for the wordmark only, **Poppins** (400, 500, 600, 700) for everything else. All text white unless noted. Two soft shades lie over the picture for legibility: from the top, \`rgba(8,14,26,.42)\` fading to nothing at 24% of the height; from the bottom, \`rgba(6,10,20,.6)\` fading to nothing at 44%.
+- **Navigation**, top, padding 30 px above and 6.5vw at the sides: two links left ("Find Your Sky", "Get in Touch"), two right ("Global Residences", "View Projects"), Poppins 13 px / 500, gap between links clamp(18px, 3vw, 52px). On hover a 1 px white underline grows from the left in 0.5 s and leaves to the right.
+- **Wordmark**, top centre: "AERIS" in Marcellus, clamp(30px, 3.1vw, 46px), letter-spacing 0.2em; under it "SKY HOMES" in Poppins 10 px / 600, letter-spacing 0.42em.
+- **Chapter label and headline**, bottom left (left inset 4.2vw, bottom inset clamp(26px, 5.4vh, 56px)): a 28 px hairline and the chapter label in Poppins 12 px / 600, uppercase, letter-spacing 0.28em; 14 px below it the headline in Poppins 700, clamp(44px, 6.1vw, 104px), line-height 0.98, letter-spacing -0.035em, two lines, with a soft shadow \`0 2px 30px rgba(0,0,0,.22)\`.
+- **Headline changes only when the chapter changes** (four times in the whole ring, see section 5), never per picture. On a change each line slides up out of its own clipped row (0.8 s, cubic-bezier(.77,0,.18,1), second line 60 ms later) while the label fades out; 0.82 s later the new lines slide up into place from below and the label fades back in.
+- **Two white cards**, bottom right (right inset 4.2vw, same bottom inset, 16 px apart), radius 20 px, text \`#121418\`, shadow \`0 20px 50px -18px rgba(0,0,0,.45)\`, lifting 4 px on hover. Card one (min width 270 px) names the picture the dive reaches next: a 96 x 74 px thumbnail with 13 px radius, the word "NEXT" (10 px / 600, letter-spacing 0.22em, \`#9aa1ad\`), a title (15 px / 600) and one line (11 px, \`#6b7280\`), and a 24 px black round arrow button top right that nudges 3 px on hover; title and line swap with a quick fade when the next picture changes. Card two shows the camera's height: a number in 34 px / 600 with tabular figures followed by a small "m", and under it "above sea level" (12 px, \`#8b93a1\`); the number glides smoothly as the dive moves.
+- **Height ruler**, right edge (2.1vw in, from 18vh to 30vh above the bottom): a 1 px white vertical line at 55% opacity with a tick every 10 m from 0 to 240 m (long ticks and labels "0 m", "60 m", "120 m", "180 m", "240 m" at every 60), and an 11 px white dot with a soft warm glow that rides the line at the current height.
+- **Scroll hint**, bottom centre: a small outlined mouse with a dot that drops and fades every 1.6 s, and "SCROLL TO DIVE IN" (11 px / 600, letter-spacing 0.3em). It fades away at the first scroll, drag or key press.
+- **Loader**: full-screen \`#0d1420\` with "AERIS" in Marcellus 40 px and a 160 px hairline that fills as the pictures arrive; it fades out over 1 s, then the navigation, headline, cards and ruler rise 16 px into place and fade in, staggered by 0.15 to 0.6 s (cubic-bezier(.16,1,.3,1)).
+
+## 5. Chapters, card texts and heights
+
+The headline and chapter label depend only on the chapter; the first card and the height readout follow the pictures.
+
+| Chapter label | Headline (two lines) | Pictures |
+|---|---|---|
+| 01 · The Tower | Fall Into / the Sky | 1 to 17 |
+| 02 · The Hills | Follow / the Light | 18 to 21 |
+| 03 · The Villa | Every Door / Stands Open | 22 to 28 |
+| 04 · The Shore | Arrive at / the Water | 29 to 33 |
+
+| # | Card title | Card line | Height (m) |
+|---|---|---|---|
+| 1 | Open Water | The city on the horizon | 3 |
+| 2 | The Bay | Skyline at golden hour | 14 |
+| 3 | The Waterfront | Riverside promenade | 46 |
+| 4 | AERIS Tower | 52 floors of sky homes | 150 |
+| 5 | The Crown | Rooftop terrace, level 52 | 234 |
+| 6 | Infinity Pool | Heated, 25 m, level 52 | 212 |
+| 7 | Pool Pavilion | Sliding glass front | 212 |
+| 8 | Sky Lounge | Double-aspect living | 212 |
+| 9 | Travertine Portal | Lounge to dining | 212 |
+| 10 | Dining Room | A table for twelve | 212 |
+| 11 | Bronze Doors | Dining to gallery | 212 |
+| 12 | The Gallery | Art corridor | 212 |
+| 13 | Library Door | Bronze-edged stone | 212 |
+| 14 | The Library | Walnut shelving | 212 |
+| 15 | Suite Door | Library to suite | 212 |
+| 16 | Primary Suite | West-facing bedroom | 212 |
+| 17 | The Balcony | Open to the valley | 212 |
+| 18 | The Valley | Hills beyond the river | 204 |
+| 19 | The Hills | Vineyards and cypress | 168 |
+| 20 | Hilltop Estate | Cypress-lined drive | 96 |
+| 21 | Villa Aeris | Stone, oak and olive | 44 |
+| 22 | Front Door | Oak, three metres tall | 42 |
+| 23 | Entrance Hall | Limestone and iron | 42 |
+| 24 | Courtyard Door | Hall to courtyard | 42 |
+| 25 | The Courtyard | Reflecting pool | 42 |
+| 26 | The Loggia | Jasmine and lantern light | 42 |
+| 27 | Garden Salon | Vaulted plaster ceiling | 42 |
+| 28 | Garden Doors | Steel and glass | 42 |
+| 29 | Terraced Garden | Steps down to the water | 30 |
+| 30 | The Jetty | Lantern-lit timber | 4 |
+| 31 | Water Pavilion | Glass on the water | 3 |
+| 32 | Pavilion Lounge | Timber and linen | 3 |
+| 33 | Sea Window | Open to the horizon | 3 |
+
+Between two pictures the height eases smoothly from one value to the next. The first card always shows the picture after the one that currently fills most of the screen.
+
+## 6. Small screens
+
+Below 980 px the scroll hint is hidden. Below 760 px the side links and the ruler are hidden, the wordmark stays centred, the headline becomes 12vw and sits 150 px above the bottom, and the two cards span the width at the bottom (20 px insets, 10 px apart; thumbnail 64 x 52 px, no arrow button, long card text ends in an ellipsis). The picture always covers the screen, portrait or landscape.`
   },
   {
     folder: 'smoothie-slider',
     title: 'Blendy — Smoothie Flavour Slider',
     description: 'Full-viewport pastel flavour slider: four smoothie flavours, a measured 970ms panel-wipe transition, parallax fruit and a cap-centred flavour word.',
     type: 'Page',
-    prompt: `Build a single-screen landing hero for a fictional smoothie brand called Blendy: a full-viewport product slider with four flavours — Berry, Kiwi, Banana, Strawberry — each flooding the whole screen with one flat pastel backdrop colour (Berry #C2B0DC, Kiwi #B4D58A, Banana #F3DA8A, Strawberry #F2AFC0). A huge white flavour word sits behind one centred smoothie bottle, real fruit pieces float around it at different depths with two large blurred pieces in the bottom-left and top-right corners, a tiny white nav sits on top, a tracked "SHOP NOW" label sits bottom-centre, and thin arrows sit in the bottom corners. One HTML file, inline CSS and vanilla JS, no frameworks, no build step.
+    prompt: `# Blendy — smoothie flavour slider hero: exact recreation prompt
 
-Assets: four transparent 2048×2048 "cut-out sheet" PNGs (one per flavour), each an invisible 2×2 grid — top-left cell is the bottle with its two leaves, the other three cells are fruit pieces. Load each through the images.higgs.ai proxy as webp: \`https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=\` + URL-encoded original. Originals: Berry https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png · Kiwi hf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png · Banana hf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png · Strawberry hf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png (same cloudfront path). Crop each item [x,y,w,h] with scale s = targetWidth/boxWidth; background-size = (2048·s)×(2048·s); background-position = (−x·s, −y·s); no-repeat. Item boxes per sheet — bottle/item1/item2/item3: Berry 233,60,598,917 / 1209,272,569,573 (raspberry) / 265,1230,579,572 (blueberry) / 1192,1192,626,641 (blackberry). Kiwi 217,90,610,874 / 1204,257,619,601 (round half) / 250,1197,619,522 (wedge) / 1200,1186,633,650 (round slice). Banana 194,76,579,873 / 1205,228,596,597 (angled coin) / 230,1181,624,648 (peeled chunk) / 1193,1182,646,659 (face-on coin). Strawberry 226,88,594,887 / 1190,216,561,653 (whole) / 257,1168,604,662 (half) / 1240,1169,632,686 (tilted whole).
+Build a single-screen landing hero for a fictional smoothie brand called Blendy. It is a full-viewport product slider with four flavours: Berry, Kiwi, Banana and Strawberry. Each flavour floods the whole screen with one flat pastel colour. A huge white flavour word sits behind one centred smoothie bottle, and real fruit pieces float around the bottle at different depths, with two large blurred pieces in the bottom-left and top-right corners. A tiny white nav sits on top, a tracked "SHOP NOW" label at the bottom centre and thin arrows in the bottom corners. Changing flavour plays a measured panel wipe: the current slide is covered from its right edge towards the left while its content drifts left, and the next flavour's word, bottle and fruit slide in from the right with parallax. Everything must match the measurements below exactly. Use one HTML file with inline CSS and vanilla JavaScript, no frameworks and no build step.
 
-Fonts (Google Fonts woff2, latin, font-display swap, never re-hosted): Poppins 500 (nav/Cart/Register) https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2; Poppins 600 (SHOP NOW) https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2; Poppins 700 (flavour word) from https://fonts.googleapis.com/css2?family=Poppins:wght@700; Baloo 2 800 (Blendy logo) https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdiayppo_lc.woff2. Body font stack Poppins→system-ui→sans-serif, all text pure white #FFFFFF, antialiased. Every small UI text carries text-shadow 0 1px 6px rgba(90,70,40,0.18).
+## 1. Assets
 
-Head: title "Blendy — Real fruit smoothies", standard responsive viewport meta, html/body 100% height with overflow hidden (page never scrolls), body background #C2B0DC, body touch-action pan-y.
+All product imagery comes from four transparent PNG "cut-out sheets", one per flavour. Each sheet is 2048 × 2048 px with transparency, laid out as an invisible 2 × 2 grid: the top-left cell holds the bottle (with its two green leaves attached), and the other three cells hold three different fruit pieces. Load each sheet through the images.higgs.ai proxy as WebP. The exact URL form is \`https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=\` followed by the URL-encoded original link.
 
-Scaling: one 1440×900 design frame per slide. Root custom property --u = min(viewportWidth/1440, viewportHeight/900) set by script; frame is 1440u×900u centred (left 50%−720u, top 50%−450u+fy, fy 0 on desktop). Backdrop colour fills the viewport outside the frame. Fixed nav/bottom controls use their own unit --n = clamp(0.5px, min(100vw/1440, 100vh/900), 1.3px) and are pinned to viewport edges, independent of --u.
+| Flavour | Original sheet URL (transparent PNG, 2048 × 2048) |
+|---|---|
+| Berry | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png |
+| Kiwi | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png |
+| Banana | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png |
+| Strawberry | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png |
 
-DOM: a fixed full-viewport stage (overflow hidden, user-select none) holding four stacked absolute-inset-0 slide sections (one per flavour, each its backdrop colour, overflow hidden). Each slide holds one frame with five full-size layers, bottom to top: word, shadow, bottle, fruit, corner. Each layer moves as a unit during transitions.
+So, for example, the Berry sheet is loaded from https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png, and the other three follow the same pattern with their own file names.
 
-Word layer: centred across the 1440-wide frame, Poppins 700, line-height 1, nowrap, white. Default size 445px, letter-spacing 0.005em; cap height ≈0.698×445≈311px. If ink width at 445px (canvas measureText at 100px Poppins 700, actualBoundingBoxLeft+Right, scaled) exceeds 1330px, switch letter-spacing to −0.035em and shrink size to the largest that makes ink width 1400px (capped at 445). Baseline = 403.5 + 0.698×F/2; element top = baseline − 0.85×F. At 1440×900: Berry/Kiwi 445px (top 181), Banana ≈372px (top 217), Strawberry ≈257px (top 275).
+Never slice the sheets into separate files. Every bottle and fruit piece is a CSS background crop of its sheet. These are the exact item boxes inside each sheet, as [x, y, width, height] in sheet pixels:
 
-Shadow layer: four radial-gradient (closest-side) ellipses rgba(60,40,80,0.22)→transparent, border-radius 50%, blur 4u, same on every slide, [cx,cy,w,h] design px: under-left-fruit 345,650,170,24; under-bottle 720,708,320,30; under-right-fruit 1318,638,160,22; under-bottom-right-fruit 1045,760,150,22.
+| Sheet | Item 0: bottle with leaves | Item 1 | Item 2 | Item 3 |
+|---|---|---|---|---|
+| Berry | 233, 60, 598, 917 | raspberry: 1209, 272, 569, 573 | blueberry: 265, 1230, 579, 572 | blackberry: 1192, 1192, 626, 641 |
+| Kiwi | 217, 90, 610, 874 | kiwi round half: 1204, 257, 619, 601 | kiwi wedge: 250, 1197, 619, 522 | kiwi round slice: 1200, 1186, 633, 650 |
+| Banana | 194, 76, 579, 873 | banana coin, angled: 1205, 228, 596, 597 | peeled banana chunk: 230, 1181, 624, 648 | banana coin, face-on: 1193, 1182, 646, 659 |
+| Strawberry | 226, 88, 594, 887 | whole strawberry: 1190, 216, 561, 653 | strawberry half: 257, 1168, 604, 662 | whole strawberry, tilted: 1240, 1169, 632, 686 |
 
-Bottle layer: item 0 of its sheet at [x,y,w] design px (height follows sheet ratio), never bobs: Berry 518,138,372; Kiwi 504,135,403; Banana 512,135,383; Strawberry 512,135,386.
+How to crop: to show item [bx, by, bw, bh] at a target width W (design px), use the scale s = W / bw. The element is W wide and bh × s tall. Its background-size is (2048 × s) by (2048 × s), and its background-position is (−bx × s, −by × s), with background-repeat no-repeat.
 
-Fruit/corner layers: seven pieces per slide — five sharp (fruit layer) + two large blurred (corner layer, filter blur 9u). Each piece is an outer element (position/size/optional scaleX(−1) mirror) holding an inner element with the background crop and idle bob; base rotation applied inside the bob so mirror and rotation never fight. [item,x,y,w,rotation°,mirror,layer] — Berry: 2,383,178,104,0,no,fruit(blueberry); 3,960,232,118,0,no,fruit(blackberry); 1,295,478,129,−8,no,fruit(raspberry); 1,1247,455,123,15,no,fruit(raspberry); 2,968,590,110,30,no,fruit(blueberry); 1,−15,590,255,0,no,corner(raspberry); 3,1282,40,200,0,no,corner(blackberry). Kiwi: 2,376,170,144,−150,yes,fruit(wedge); 3,960,228,152,0,no,fruit(round slice); 1,303,460,168,0,no,fruit(round half); 2,1187,462,148,−25,no,fruit(wedge); 2,946,606,150,10,yes,fruit(wedge); 1,−10,575,260,0,no,corner(round half); 3,1285,30,200,0,no,corner(round slice). Banana: 1,387,147,123,0,no,fruit(angled coin); 2,970,223,136,−10,yes,fruit(chunk); 3,298,483,132,15,no,fruit(face-on coin); 2,1245,462,150,20,no,fruit(chunk); 3,950,582,130,−12,no,fruit(face-on coin); 3,0,585,235,0,no,corner(face-on coin); 1,1280,30,190,0,no,corner(angled coin). Strawberry: 1,372,142,128,0,no,fruit(whole); 2,955,225,117,20,no,fruit(half); 3,290,455,140,−10,no,fruit(tilted whole); 3,1250,432,135,15,no,fruit(tilted whole); 2,962,558,146,−15,no,fruit(half); 1,−10,555,245,0,no,corner(whole); 1,1285,35,200,20,no,corner(tilted whole).
+## 2. Fonts
 
-Idle motion: every fruit piece (not the bottle) bobs forever — alternate infinite ease-in-out keyframe from translateY(−7u) rotate(base−3°) to translateY(+7u) rotate(base+3°), each piece with a random duration 3.2–5.0s and a random negative delay 0 to −4s so none move in step.
+Use Google Fonts, self-hosted as latin WOFF2 files with font-display swap.
 
-Nav (fixed, --n units, inset 0, z-index 10, pointer-events none except links/buttons, no background/border, white text, inherited font): header row from 50n–50n left/right, 26n top, 50n tall, flex centred. Logo "Blendy" Baloo 2 800 at 51n, letter-spacing −0.02em, line-height 1, link #, ≈156×51px at x50,y26 at 1440 wide. Flavour tabs centred (left 50% translateX −50%), flex gap 88n, Poppins 500 21n, 6n vertical padding, text Berry/Kiwi/Banana/Strawberry; at 1440 wide left edges at 440/583/713/884px. Underline: 2px white bar, 2px radius, 2n below tab row, width = active tab's width, translateX = its offsetLeft, transition 0.6s cubic-bezier(.65,0,.35,1) on transform and width; active tab gets aria-current true; underline starts moving the instant a change begins. Account links pushed right with margin-left auto, flex gap 22n, Poppins 500 21n: "Cart", "|" separator at 0.9 opacity, "Register".
+| Family | Weight | Used for | Google Fonts source |
+|---|---|---|---|
+| Poppins | 500 | nav tabs, Cart, Register | https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2 |
+| Poppins | 600 | SHOP NOW | https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2 |
+| Poppins | 700 | the giant flavour word | from https://fonts.googleapis.com/css2?family=Poppins:wght@700 (latin subset) |
+| Baloo 2 | 800 | the "Blendy" logo | https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdiayppo_lc.woff2 |
 
-Bottom controls (fixed): SHOP NOW link centred (left 50% translateX −50%), 36n from bottom, Poppins 600 21n, letter-spacing 0.2em, 10n×16n padding, ≈181×51px at y813 at 1440×900. Arrows: prev 36n from left, next 36n from right, both 30n from bottom, 52n square buttons, 28n square SVG icons (28×28 viewBox, white stroke 2, round caps/joins): prev path "M24 14H4 M12 6l−8 8 8 8" aria-label "Previous flavour"; next path "M4 14h20 M16 6l8 8−8 8" aria-label "Next flavour".
+The body font stack is Poppins, then system-ui, then sans-serif. All text is pure white #FFFFFF and antialiased.
 
-Flavour change (only one slide visible at rest, z-index 2; others hidden). Changing from A to B in direction dir (+1 next, −1 prev): B becomes visible under A at z-index 1, A stays on top at z-index 2. A runs 970ms; at fraction t (0–1) coverage c=cover(t) comes from a measured lookup table with smoothstep (3k²−2k³) interpolation between points — t: 0,.031,.134,.206,.278,.34,.412,.485,.546,.583,.62,.69,.79,.85,.93,1 → c: 0,.006,.012,.023,.047,.07,.105,.158,.246,.55,.825,.9,.94,.956,.975,1 (slow start, rush through the middle, long soft settle). Covering A: forward, clip-path inset(0 c×100% 0 0) sweeping A's right edge toward the left; backward, inset(0 0 0 c×100%). A's five layers translate x by −dir×c×0.14×frameWidth. B's layers start pushed toward the incoming side and settle to 0: offset = dir×(1−k)×factor×frameWidth, k = easeOutQuad((t−0.5)/0.42) clamped 0–1 (t keeps counting past 1 until k reaches 1, so B starts moving halfway through the sweep and lands ~0.9s after the click); factors word 0.40, shadow 0.30, bottle 0.15, fruit 0.55, corner 0.75 (fruit travels farthest). On finish, B becomes current, all clips/transforms clear, others hide; clicks during a transition are ignored. Next from Strawberry wraps to Berry still playing forward; previous from Berry goes to Strawberry. Clicking a tab goes forward if the target is right of current, backward if left.
+## 3. Head and colour tokens
 
-Opening sequence: once document.fonts.ready resolves, relayout the word/slide layers, then animate — Berry word/shadow/bottle/fruit/corner layers translateX from +0.40/+0.30/+0.15/+0.55/+0.75 × frame width to 0, delay 0, duration 900ms, cubic-bezier(.22,.8,.3,1); Logo opacity 0→1 + translate 0 14px→0, delay 250ms, duration 1000ms, same easing; Tabs same rise delay 330ms; Cart/Register same rise delay 410ms; Previous arrow delay 490ms; SHOP NOW delay 570ms; Next arrow delay 650ms. Use the separate CSS \`translate\` property for the UI rise (not transform) so tabs/SHOP NOW centring transforms stay untouched. Add a 3s failsafe that finishes any pending reveal and removes the hidden state.
+The page title is "Blendy — Real fruit smoothies". Use a standard viewport meta (width=device-width, initial-scale=1). html and body are 100% tall with overflow hidden (the page never scrolls), and body background is #C2B0DC. body has touch-action pan-y so horizontal swipes reach the script.
 
-Controls: autoplay every 2600ms advances forward if the page is visible and no interaction in the last 6s; tabs jump to that flavour; arrows go prev/next; ArrowLeft/ArrowRight keys mirror the arrows; pointerdown on the stage records x/y, pointerup anywhere checks horizontal distance >45px and greater than vertical — swipe left goes forward, swipe right goes back; every user action pauses autoplay for 6s.
+| Flavour | Backdrop colour | Word |
+|---|---|---|
+| Berry | #C2B0DC (soft lilac) | Berry |
+| Kiwi | #B4D58A (soft mint green) | Kiwi |
+| Banana | #F3DA8A (butter yellow) | Banana |
+| Strawberry | #F2AFC0 (pastel strawberry pink) | Strawberry |
 
-Mobile (≤820px wide or portrait): scene scale u = min(width/640, (height−200)/620), frame nudged 8px down, showing the central bottle/inner-fruit/word while the two blurred corner pieces fall outside view. Word fits 92% of visible frame width (visible width = min(1440, viewportWidth/u)×0.92) with the same long-word tracking rule, centred on the same cap line, behind the bottle. --n becomes 1px; header 20px from sides, 16px from top, 40px tall; logo 34px; Cart/Register 15px with 10px gap; tabs move to a second row, top 52px, centred, 22px gap, 15px text; SHOP NOW 15px, 22px from bottom; arrows 48px buttons with 24px icons, 12px from bottom, 8px from sides. Short landscape phones (e.g. 844×390) keep the desktop layout with --n bottoming out at 0.5px. Nothing scrolls sideways at any size.
+Every small UI text element carries the text-shadow 0 1px 6px rgba(90,70,40,0.18), so the white stays legible on the yellow and pink backdrops.
 
-Reduced motion (prefers-reduced-motion: reduce): fruit pieces stop bobbing, hold base rotation; flavour changes swap instantly with no wipe/parallax; the underline jumps; no opening sequence (everything visible at once); autoplay still advances.`
+## 4. Scaling system
+
+Everything inside a slide is drawn on one 1440 × 900 design frame. One unit, --u, is set on the root element by script: u = min(viewportWidth / 1440, viewportHeight / 900). The frame is 1440u wide and 900u tall and centred in the viewport (left = 50% − 720u, top = 50% − 450u + fy, where fy is 0 on desktop). The backdrop colour fills the whole viewport outside the frame, so fitting rather than covering never shows an edge.
+
+The nav and bottom controls do not use --u. They use their own unit, --n = clamp(0.5px, min(100vw / 1440, 100vh / 900), 1.3px), and are pinned to the viewport edges.
+
+## 5. DOM and desktop measurements
+
+A fixed full-viewport stage (overflow hidden, user-select none) holds four stacked slide sections, one per flavour. Each section is absolutely positioned at inset 0 with overflow hidden and its flavour backdrop colour. Each slide holds one frame, and the frame holds five full-size layers in this stacking order (bottom to top): word, shadow, bottle, fruit, corner. Each layer moves as a unit during transitions.
+
+### 5.1 The flavour word (word layer)
+
+The word is centred horizontally across the 1440-wide frame, set in Poppins 700 with line-height 1, white-space nowrap and pure white. Its size is computed by script:
+
+- Default size is 445 design px with letter-spacing 0.005em. At that size the cap height is 0.698 × 445 ≈ 311 px.
+- If the word's ink width at 445 px would exceed 1330 design px, letter-spacing changes to −0.035em and the size becomes the largest that makes the ink width 1400 design px (capped at 445). Ink width is measured with a canvas measureText of the word in 700-weight Poppins at 100 px, using actualBoundingBoxLeft + actualBoundingBoxRight.
+- Vertical placement keeps every word centred on the same cap line: baseline = 403.5 + 0.698 × F / 2, and the element's top = baseline − 0.85 × F (0.85em is Poppins' baseline offset at line-height 1).
+- At 1440 × 900 this gives Berry and Kiwi at 445 px (box top 181), Banana at about 372 px (box top 217) and Strawberry at about 257 px (box top 275).
+
+### 5.2 Floor shadows (shadow layer)
+
+There are four soft ellipses, the same on every slide. Each is a radial-gradient (closest-side) from rgba(60,40,80,0.22) to transparent, with border-radius 50% and a blur of 4u. The values are centre x, centre y, width, height in design px:
+
+| Shadow | cx | cy | w | h |
+|---|---|---|---|---|
+| under left fruit | 345 | 650 | 170 | 24 |
+| under bottle | 720 | 708 | 320 | 30 |
+| under right fruit | 1318 | 638 | 160 | 22 |
+| under bottom-right fruit | 1045 | 760 | 150 | 22 |
+
+### 5.3 Bottle (bottle layer)
+
+Each bottle is item 0 of its sheet, placed at left x, top y and width w in design px, with height following the sheet ratio. The bottle never bobs.
+
+| Flavour | x | y | w |
+|---|---|---|---|
+| Berry | 518 | 138 | 372 |
+| Kiwi | 504 | 135 | 403 |
+| Banana | 512 | 135 | 383 |
+| Strawberry | 512 | 135 | 386 |
+
+### 5.4 Fruit pieces (fruit and corner layers)
+
+Each slide has seven pieces: five sharp mid-size ones in the fruit layer and two large blurred ones in the corner layer (filter blur 9u). The columns are the sheet item, left x, top y, width in design px, base rotation in degrees, and whether the outer element is mirrored with scaleX(−1).
+
+Berry:
+
+| Piece | Item | x | y | w | Rotation | Mirror | Layer |
+|---|---|---|---|---|---|---|---|
+| blueberry, top-left | 2 | 383 | 178 | 104 | 0 | no | fruit |
+| blackberry, upper right of the bottle | 3 | 960 | 232 | 118 | 0 | no | fruit |
+| raspberry, mid-left | 1 | 295 | 478 | 129 | −8 | no | fruit |
+| raspberry, far right | 1 | 1247 | 455 | 123 | 15 | no | fruit |
+| blueberry, lower right | 2 | 968 | 590 | 110 | 30 | no | fruit |
+| raspberry, blurred, bottom-left corner | 1 | −15 | 590 | 255 | 0 | no | corner |
+| blackberry, blurred, top-right corner | 3 | 1282 | 40 | 200 | 0 | no | corner |
+
+Kiwi:
+
+| Piece | Item | x | y | w | Rotation | Mirror | Layer |
+|---|---|---|---|---|---|---|---|
+| wedge, top-left | 2 | 376 | 170 | 144 | −150 | yes | fruit |
+| round slice, upper right | 3 | 960 | 228 | 152 | 0 | no | fruit |
+| round half, mid-left | 1 | 303 | 460 | 168 | 0 | no | fruit |
+| wedge, far right | 2 | 1187 | 462 | 148 | −25 | no | fruit |
+| wedge, lower right | 2 | 946 | 606 | 150 | 10 | yes | fruit |
+| round half, blurred, bottom-left corner | 1 | −10 | 575 | 260 | 0 | no | corner |
+| round slice, blurred, top-right corner | 3 | 1285 | 30 | 200 | 0 | no | corner |
+
+Banana:
+
+| Piece | Item | x | y | w | Rotation | Mirror | Layer |
+|---|---|---|---|---|---|---|---|
+| angled coin, top-left | 1 | 387 | 147 | 123 | 0 | no | fruit |
+| chunk, upper right | 2 | 970 | 223 | 136 | −10 | yes | fruit |
+| face-on coin, mid-left | 3 | 298 | 483 | 132 | 15 | no | fruit |
+| chunk, far right | 2 | 1245 | 462 | 150 | 20 | no | fruit |
+| face-on coin, lower right | 3 | 950 | 582 | 130 | −12 | no | fruit |
+| face-on coin, blurred, bottom-left corner | 3 | 0 | 585 | 235 | 0 | no | corner |
+| angled coin, blurred, top-right corner | 1 | 1280 | 30 | 190 | 0 | no | corner |
+
+Strawberry:
+
+| Piece | Item | x | y | w | Rotation | Mirror | Layer |
+|---|---|---|---|---|---|---|---|
+| whole, top-left | 1 | 372 | 142 | 128 | 0 | no | fruit |
+| half, upper right | 2 | 955 | 225 | 117 | 20 | no | fruit |
+| tilted whole, mid-left | 3 | 290 | 455 | 140 | −10 | no | fruit |
+| tilted whole, far right | 3 | 1250 | 432 | 135 | 15 | no | fruit |
+| half, lower right | 2 | 962 | 558 | 146 | −15 | no | fruit |
+| whole, blurred, bottom-left corner | 1 | −10 | 555 | 245 | 0 | no | corner |
+| whole, blurred, top-right corner | 1 | 1285 | 35 | 200 | 20 | no | corner |
+
+Each piece is an outer element (position, size, optional mirror) that holds an inner element, which carries the background crop and the idle bob animation. The base rotation is applied inside the bob, so the mirror and the rotation never fight.
+
+### 5.5 Nav (fixed UI, --n units)
+
+The UI layer is fixed at inset 0 with z-index 10 and pointer-events none. Only links and buttons take pointer events, and they have no background, no border, white text and an inherited font.
+
+- **Header row:** from 50n to the left and right edges, 26n from the top, 50n tall, flex with items centred vertically.
+- **Logo:** "Blendy" in Baloo 2 800 at 51n, letter-spacing −0.02em, line-height 1, linking to #. At 1440 wide it measures about 156 × 51 px at x 50, y 26.
+- **Flavour tabs:** absolutely centred in the header (left 50%, translateX −50%), flex with gap 88n, in Poppins 500 at 21n. The buttons read Berry, Kiwi, Banana, Strawberry, each with 6n vertical padding. At 1440 wide their left edges sit at 440, 583, 713 and 884 px.
+- **Underline:** one 2 px white bar with 2 px radius, absolutely positioned 2n below the tab row. It always takes the active tab's width and its offsetLeft as translateX, and moves over 0.6 s with cubic-bezier(0.65, 0, 0.35, 1) on both transform and width. The active tab gets aria-current true.
+- **Account links:** pushed to the right with margin-left auto, flex with gap 22n, in Poppins 500 at 21n: "Cart", a "|" separator at 0.9 opacity, then "Register".
+
+### 5.6 Bottom controls (fixed UI)
+
+- **SHOP NOW:** a link centred horizontally (left 50%, translateX −50%), 36n from the bottom, in Poppins 600 at 21n with letter-spacing 0.2em, and 10n × 16n padding. At 1440 × 900 its box is about 181 × 51 px at y 813.
+- **Arrows:** a previous button 36n from the left and a next button 36n from the right, both 30n from the bottom. Each is 52n square with its icon centred. The icons are 28n square SVGs in a 28 × 28 viewBox, white stroke 2 with round caps and joins. The previous arrow is the path M24 14H4 M12 6l−8 8 8 8, and the next arrow is M4 14h20 M16 6l8 8−8 8. Their aria-labels are "Previous flavour" and "Next flavour".
+
+## 6. Idle motion
+
+Every fruit piece (not the bottle) bobs forever: an alternate infinite ease-in-out keyframe from translateY(−7u) with rotate(base − 3°) to translateY(+7u) with rotate(base + 3°). Each piece gets a random duration between 3.2 s and 5.0 s and a random negative delay between 0 and −4 s, so no two pieces move in step.
+
+## 7. Flavour change (measured from the reference)
+
+Only one slide is visible at rest; it has z-index 2 and the others are hidden. When changing from slide A to slide B in direction dir (+1 for next, −1 for previous):
+
+1. Slide B becomes visible under A at z-index 1, and A stays on top at z-index 2.
+2. A runs for 970 ms. At time fraction t (0 to 1), its coverage c = cover(t) comes from this measured table, with smoothstep (3k² − 2k³) between neighbouring points. The values are t → c:
+
+| t | 0 | 0.031 | 0.134 | 0.206 | 0.278 | 0.34 | 0.412 | 0.485 | 0.546 | 0.583 | 0.62 | 0.69 | 0.79 | 0.85 | 0.93 | 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| c | 0 | 0.006 | 0.012 | 0.023 | 0.047 | 0.07 | 0.105 | 0.158 | 0.246 | 0.55 | 0.825 | 0.9 | 0.94 | 0.956 | 0.975 | 1 |
+
+   This gives a slow start (about half the time to cover the first quarter), a rush through the middle and a long soft settle.
+3. **Covering A:** going forward, A is clipped with clip-path inset(0 c×100% 0 0), so its right edge sweeps from the right of the screen to the left. Going back, it is clipped with inset(0 0 0 c×100%) instead.
+4. **A drifts away:** all five of A's layers translate on x by −dir × c × 0.14 × the frame width.
+5. **B arrives with parallax:** B's layers start pushed towards the incoming side and settle to 0. The offset is dir × (1 − k) × factor × the frame width, where k = easeOutQuad of (t − 0.5) / 0.42, clamped to 0–1, and t keeps counting past 1 until k reaches 1. So B's content starts moving halfway through the sweep and lands about 0.9 s after the click. The factors make the fruit travel farther than the word: word 0.40, shadow 0.30, bottle 0.15, fruit 0.55, corner 0.75.
+6. **Finish:** B becomes the current slide, every clip and transform is cleared, and the other slides are hidden. Clicks during a transition are ignored.
+7. **Ordering:** next from Strawberry wraps to Berry and still plays the forward (right-to-left) direction; previous from Berry goes to Strawberry. Clicking a tab goes forward when the target is to the right of the current tab and backward when it is to the left. The underline starts moving the moment a change begins.
+
+## 8. Opening sequence
+
+Once document.fonts.ready resolves, the word and the slide layers are laid out again. Then:
+
+| Element | Animation | Delay | Duration | Easing |
+|---|---|---|---|---|
+| Berry word layer | translateX from +0.40 × frame width to 0 | 0 | 900 ms | cubic-bezier(0.22, 0.8, 0.3, 1) |
+| Berry shadow layer | from +0.30 × frame width to 0 | 0 | 900 ms | same |
+| Berry bottle layer | from +0.15 × frame width to 0 | 0 | 900 ms | same |
+| Berry fruit layer | from +0.55 × frame width to 0 | 0 | 900 ms | same |
+| Berry corner layer | from +0.75 × frame width to 0 | 0 | 900 ms | same |
+| Logo | opacity 0 → 1 and translate 0 14px → 0 | 250 ms | 1000 ms | same |
+| Tabs | the same rise | 330 ms | 1000 ms | same |
+| Cart / Register | the same rise | 410 ms | 1000 ms | same |
+| Previous arrow | the same rise | 490 ms | 1000 ms | same |
+| SHOP NOW | the same rise | 570 ms | 1000 ms | same |
+| Next arrow | the same rise | 650 ms | 1000 ms | same |
+
+Use the separate \`translate\` property for the UI rise, not transform, so the centring transforms on the tabs and SHOP NOW are untouched. Add a 3 s failsafe that finishes any reveal still pending and removes the hidden state.
+
+## 9. Controls
+
+- **Autoplay:** every 2600 ms, if the page is visible and no one has interacted in the last 6 s, go to the next flavour (forward).
+- **Tabs:** go to that flavour.
+- **Arrows:** previous and next.
+- **Keyboard:** ArrowLeft and ArrowRight do the same as the arrows.
+- **Swipe and drag:** on pointerdown over the stage, record x and y. On pointerup anywhere, if the horizontal distance is over 45 px and larger than the vertical distance, a swipe left goes forward and a swipe right goes back.
+- Every user action pauses autoplay for 6 s.
+
+## 10. Tablet and mobile
+
+The mobile layout applies when the viewport is 820 px wide or less, or taller than it is wide.
+
+- **Scene scale:** u = min(width / 640, (height − 200) / 620), and the frame is nudged 8 px down. This shows the central part of the design frame: the bottle, the inner fruit and the word. The two blurred corner pieces fall outside the view.
+- **Word on mobile:** the word fits 92% of the visible frame width (visible width = min(1440, viewportWidth / u) × 0.92), with the same long-word letter-spacing rule. It stays centred on the same cap line, behind the bottle.
+- **UI on mobile:** --n becomes 1px.
+  - The header sits 20 px from each side and 16 px from the top, 40 px tall.
+  - The logo is 34 px.
+  - Cart and Register are 15 px with a 10 px gap.
+  - The tabs move to a second row, top 52 px, centred, with a 22 px gap at 15 px.
+  - SHOP NOW is 15 px, 22 px from the bottom.
+  - The arrows are 48 px buttons with 24 px icons, 12 px from the bottom and 8 px from the sides.
+- Short landscape phones (for example 844 × 390) keep the desktop layout. The fit-to-height scale keeps the whole composition visible, and --n bottoms out at 0.5px.
+- Nothing scrolls sideways at any size, and every control stays visible and tappable.
+
+## 11. Reduced motion
+
+With prefers-reduced-motion: reduce, the fruit pieces stop bobbing and hold their base rotation. Flavour changes swap instantly with no wipe or parallax, the underline jumps, there is no opening sequence (everything is visible at once), and autoplay still advances the flavours.
+
+## 12. Acceptance checklist
+
+- At 1440 × 900 the Berry slide shows the lilac backdrop; the "Berry" word at 445 px with its cap line centred at y 403.5; the bottle at 518, 138 and 372 wide; and the seven berry pieces exactly as tabled, with the two corner pieces blurred.
+- Words never overflow the screen; "Banana" and "Strawberry" get smaller with tighter tracking.
+- The flavour change takes 970 ms with the slow, fast, soft rhythm of the coverage table. The old slide drifts left and stays as a shrinking strip at the left edge. The new content slides in from the right with the fruit travelling farther than the word.
+- The underline glides to the active tab.
+- Autoplay cycles Berry → Kiwi → Banana → Strawberry → Berry every 2.6 s and pauses for 6 s after any click, key or swipe.
+- Swiping works on touch screens, and the arrows and tabs work everywhere.
+- The phone layout at 390 × 844 and 360 × 640 shows the nav on two rows, the bottle and word centred, and SHOP NOW with both arrows at the bottom, with no sideways scroll.
+- All images load from images.higgs.ai, and the fonts load from local WOFF2 files (or embedded base64 in the standalone version).`
   },
   {
     folder: 'butterly',
     title: 'Butterly — Cookie Tin',
     description: 'A spinning 3D embossed cobalt butter-cookie tin glides through a four-section scroll story, turning like a turntable the whole way.',
     type: 'Page',
-    prompt: `Build a single-file landing page (one index.html with inline CSS and JS, plus an assets folder) for a fictional butter-cookie brand called Butterly. It is a four-section scroll story on a saturated cobalt-blue stage. One real 3D object — an embossed cobalt butter-cookie tin with its lid floating open and a pile of golden cookies inside — is rendered with three.js in a fixed full-screen transparent canvas. It turns continuously like a turntable and glides between four poses as the page scrolls, so the same tin is the hero of every section.
+    prompt: `# Butterly — spinning 3D cookie-tin scroll page: exact recreation prompt
 
-Assets (local files): assets/butterly-tin.glb (GLB tin model — embossed cobalt tin, lid open, cookies piled inside), assets/cookies.webp (2x2 sprite sheet of 4 cookies, 1024x1024: top-left=swirl piped cookie, top-right=sugared pretzel, bottom-left=round flat ridged cookie with centre dot, bottom-right=second pretzel with crumbs — background-size 200% 200%, background-position 0 0 / 100% 0 / 0 100% / 100% 100% respectively, no-repeat), assets/fonts/SourGummy-900.woff2, assets/fonts/KaushanScript-400.woff2, assets/fonts/DMSans-var.woff2.
+Build a single-file landing page (one index.html with inline CSS and JS, plus an assets folder) for a fictional butter-cookie brand called Butterly. It is a four-section scroll story on a saturated cobalt-blue stage. One real 3D object, an embossed cobalt butter-cookie tin with its lid floating open and a pile of golden cookies inside, is rendered with three.js in a fixed full-screen transparent canvas. It turns continuously like a turntable and glides between four poses as the page scrolls, so the same tin is the hero of every section. Everything below must be matched exactly.
 
-Fonts (self-hosted): Sour Gummy 900 (.disp class, letter-spacing -0.01em, font-display block) for headlines/pills/buttons/price/ribbon text; Kaushan Script 400 (font-display block) for the wordmark logo and the label painted on the 3D tin; DM Sans variable 400-700 (font-display swap) for body/UI. Preload Sour Gummy and the GLB.
+## 1. Assets
 
-Colour tokens: --stage #1F5FE0 (main cobalt), --glow #4C86F5 (centre glow, applied as rgba(86,145,250,.95)→rgba(76,134,245,.55)→transparent), --deep #0B2E8A (html background), side vignette #123FA6 (left/right edges 0-24% and 76-100% width), --cream #F4EFE4 (ribbon/wave bands), --ink #071A4D (dark pills/buttons/stepper discs), --mark #1A4FD6 (ribbon marquee text), label blue #1A3FA8 (wordmark on tin), text #FFFFFF (headlines/copy, paragraphs 94% opacity).
+| Asset | URL / file | Use |
+|---|---|---|
+| 3D tin model | assets/butterly-tin.glb (2.6 MB, meshopt-compressed glTF binary, one mesh, one PBR material with base colour, ORM and normal maps as 2048 px WebP, about 238k triangles). The standalone file embeds the same GLB as base64. Origin: Tripo H3.1 image-to-3D result https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261128_094623_3e4d44e9-080f-4a86-985b-fe6f2a70d62b.glb (raw 65 MB, before texture fixes and compression) | The pinned, spinning product |
+| Cookie sprite sheet (transparent PNG, 2×2 grid) | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261128_114611_150bd0f9-bc3b-4bf7-bdca-21128457943a.png&w=1024&q=85 | Four floating hero cookies (CSS background-position crops) and the second thumbnail |
 
-Scaling: --u = min(100vw/1440, 100vh/900) desktop; below 820px wide or aspect ratio below 4/5, --u = min(100vw/390, 100vh/844). Every size is in u. Each section is 100vh, min-height 620px desktop / 560px small screens. Hero and last section overflow hidden; middle two sections overflow visible (so ribbon/wave can cross edges). No section sets z-index — children share root stacking: backgrounds (auto), ring (5), ribbon/wave (4), 3D canvas (fixed, 6), text/UI (7), nav (8), drag handle (9).
+Sprite cells: top-left is a round piped Danish swirl cookie, top-right a sugared pretzel-shaped butter cookie, bottom-left a round flat cookie with radial ridges and a centre dot, bottom-right a second pretzel cookie with a few crumbs. Each crop uses background-size 200% 200% and background-position 0 0, 100% 0, 0 100% and 100% 100% respectively, with no repeat.
 
-Section backgrounds, vertically seamless, three stacked layers each: (1) radial glow going rgba(86,145,250,.95) at 0%, rgba(76,134,245,.55) at 30%, transparent at 70% — Hero 48%x60% centred 50% 46%; Section2 44%x62% centred 70% 58%; Section3 44%x60% centred 28% 48%; Section4 44%x62% centred 70% 55%; (2) horizontal side vignette #123FA6 at 0%, transparent 24%-76%, #123FA6 at 100%; (3) flat #1F5FE0 base so top/bottom edges always match and sections join seamlessly.
+How the GLB was prepared (only needed if you regenerate it): a GPT Image 2.5 turnaround sheet of the tin; its front view fed to Tripo H3.1 image-to-3D (detailed geometry, detailed texture, PBR). Then the textures were edited per pixel. The cream lid band became non-metal (ORM blue channel about 10/255, roughness about 120/255) with a slightly warm cream tint. The gold trim got warmer and shinier (R ×1.08, B ×0.55, metal 250, roughness 70). The cobalt paint was capped at 0.55 metalness with roughness between 60 and 110. Saturated, non-metal cookie pixels were warmed (R ×1.04, G ×0.93, B ×0.62). Finally: weld, simplify to 12% (error 0.0004), recompute area-weighted smooth normals by position (keep the original normal where the dot product is below 0.5), textures resized to 2048 WebP at quality 0.9, meshopt.
 
-Hero DOM (starts with class stagefade: opacity 0, blur 24px): a fixed full-viewport canvas#gl (z 6, pointer-events none, transparent). Nav (absolute, top 40u, height 50u, side padding 56u, flex space-between, z8): logo "Butterly" in Kaushan Script 50u white with an SVG swash underneath (viewBox 200x14, path M2 11 C60 3 120 2 198 6 C140 5 70 7 6 13 Z, white, preserveAspectRatio none, 96% width, 14u tall); centred two pills 50u tall (Products white-bg/ink-text, Collection ink-bg/white-text, Sour Gummy 19u); right side a white SHOP pill (DM Sans 700 16u) plus a 50u ink cart circle with white bag icon and a badge "3" (24u circle, #0A0F2C fill, 2px stage-colour border, white DM Sans 700 12u, offset -8u top/right).
+## 2. Fonts (self-hosted latin woff2 from Google Fonts)
 
-Vertical headline (h1, Sour Gummy 76u, line-height .9, white, nowrap, two lines "Not just" / "butter cookies."): positioned left 40u, bottom 28vh, transform-origin left bottom, rotate(-90deg) then translateY(100%) so it reads bottom-to-top.
+| Role | Family | Weight | File |
+|---|---|---|---|
+| Display: headlines, pills, buttons, price, ribbon text | Sour Gummy | 900 | assets/fonts/SourGummy-900.woff2, font-display block |
+| Wordmark (logo, and the label painted on the 3D tin) | Kaushan Script | 400 | assets/fonts/KaushanScript-400.woff2, font-display block |
+| Body, UI labels | DM Sans (variable) | 400–700 | assets/fonts/DMSans-var.woff2, font-display swap |
 
-Four floating cookies (z7, drop-shadow 0 16u 18u rgba(4,20,80,.35), each a div with the sprite background at the matching 2x2 cell): c1 swirl at left 22.5% top 15.5% 165u rotate(-8deg); c2 pretzel at left 69.2% top 23% 170u rotate(14deg); c3 ridged at left 73.6% top 43.5% 150u rotate(-6deg) scaleY(.92); c4 pretzel-with-crumbs at left 22% top 61.5% 165u rotate(-24deg).
+The display class (.disp) uses Sour Gummy 900 with letter-spacing −0.01em. Preload the Sour Gummy font and the GLB.
 
-Orbit ring: SVG ellipse (viewBox 900x130, rx447 ry62), stroke rgba(255,255,255,.55) 1.6px non-scaling-stroke, no fill, in a 900ux130u box centred at left 50% top 70.5%, z5. Drag handle: 34u ink circle centred left 50% top 76%, z9, cursor grab, holding two small white triangle-pointer paths (M7.5 5.5 3 10l4.5 4.5zM12.5 5.5 17 10l-4.5 4.5z in 20x20 viewBox, 56% size).
+## 3. Colour tokens
 
-Thumbnails (left 48u, top 78%, gap 12u, two 80u squares, radius 16u, bg #E9E2D2, 3u border, active = white border): thumbnail 1 is a PNG rendered once from the live 3D model at load time via an off-screen 160px renderer with background #EDE6D6, camera at (0,1.1,4.2) looking at origin, tin rotated (0.1,-1.5,0) and scaled to 1.55 units tall; thumbnail 2 shows the swirl-cookie sprite cell at background-size 420% position 3% 4% over #F0C98A.
+| Token | Hex | Used for |
+|---|---|---|
+| --stage | #1F5FE0 | Main cobalt stage and body background |
+| --glow | #4C86F5 | Soft centre glow (applied as rgba(86,145,250,.95) → rgba(76,134,245,.55) → transparent) |
+| --deep | #0B2E8A | html background, deep edge tone |
+| side vignette | #123FA6 | Left and right edge darkening, 0–24% and 76–100% of width |
+| --cream | #F4EFE4 | Ribbon and wave bands |
+| --ink | #071A4D | Dark pills and buttons, stepper discs |
+| --mark | #1A4FD6 | Ribbon marquee text |
+| label blue | #1A3FA8 | Wordmark painted on the 3D tin label |
+| text | #FFFFFF | All headlines and copy (paragraphs at 94% opacity) |
 
-Review text (left 48u, top 88%, width 390u, DM Sans 16u, line-height 1.35): "The perfect balance of buttery crisp and melt-in-your-mouth. These are next level!" Price "$18.99" Sour Gummy 92u line-height 1, centred left 49.5% top 85.5%. Quantity stepper centred left 49.8% top 94.2%: three 46u ink circles gap 6u reading "−" "2" "+" white DM Sans 700 20u, clamped 1-9.
+## 4. Scaling system
 
-Arrows (right 100u, top 75.5%, laid out side-by-side in a row with 12u gap so they never collide with the size chips below — NOT stacked vertically): two 66u circles, left one outlined (2u border rgba(255,255,255,.85), white stroke arrow), right one filled white with ink stroke arrow (stroke 2.2, round caps, 40% size); each arrow nudges the tin's turntable by a quarter turn.
+- Desktop unit: --u = min(100vw/1440, 100vh/900), so one design pixel on a 1440×900 frame.
+- Small-screen unit (below 820 px wide or aspect ratio below 4/5): --u = min(100vw/390, 100vh/844).
+- Every size below is written in u (multiply by --u). Positions given in % or vh are relative to the section.
+- Each section is 100vh tall: min-height 620 px on desktop, 560 px on small screens. Overflow is hidden for the hero and section 4, and visible for sections 2 and 3, so the ribbon and wave can cross section edges.
+- Sections must not set a z-index, so their children share the root stacking order:
+  - section backgrounds (auto)
+  - ring (5)
+  - ribbon and wave (4) above the section backgrounds
+  - the 3D canvas (fixed, 6)
+  - text and UI (7)
+  - nav (8)
+  - drag handle (9)
 
-Size chips (right 52u, top 84%, gap 8u, single-select): three pills 44u tall, 18u padding, DM Sans 700 16u, 1.5u border rgba(255,255,255,.85), .35s background/color/border-color transitions — "150g" white bg/ink text, "300g" active ink bg/white text, "500g" outline only.
+## 5. Section backgrounds (vertically seamless)
 
-CTA "Taste It": Sour Gummy 26u, ink pill 64u tall 34u padding, right 80u top 93% translateY(-50%), white text, scale 1.04 on hover.
+Each section stacks three layers:
 
-Section 2: a ribbon (absolute, top -30u, full width, height 260u, z4) — SVG viewBox 1440x260 preserveAspectRatio none, band path M-260 70 C 120 30, 380 210, 760 190 S 1300 40, 1700 70 stroked #F4EFE4 width 150 no fill, with a textPath (dy 29) holding "share anywhere with Butterly — " repeated 5 times, Sour Gummy 900 82px, fill #1A4FD6, animated endlessly: after fonts load, phrase length = textLength/5, every frame startOffset -= 70px/s * dt wrapped by that length. Copy block (left 56u, top 54% translateY(-50%), width 520u, z7): h2 "Discover the / crunch in / every bite." Sour Gummy 78u line-height .95; paragraph DM Sans 19u line-height 1.42 max-width 430u white 94% opacity: "Golden, buttery and slow baked in small batches. Butterly cookies bring a little more joy to your day. Share them, gift them, or keep them all to yourself."; button "Discover" ink pill 58u tall 32u padding Sour Gummy 22u, scale 1.04 hover over .5s cubic-bezier(.22,1,.36,1).
+1. A radial glow, sized and positioned per section (table below), going rgba(86,145,250,.95) at 0%, rgba(76,134,245,.55) at 30%, and transparent at 70%.
+2. A horizontal side vignette: #123FA6 at 0%, transparent from 24% to 76%, #123FA6 at 100%.
+3. A flat #1F5FE0 base.
 
-Section 3: copy block left 56.5% top 47% width 600u — h2 "A crumb that / feels different"; paragraph "Real butter, a pinch of sea salt and nothing artificial. Every ring, swirl and pretzel is piped by hand, then baked until the edges turn golden."; button "Find a Store". A wave (absolute, bottom -150u, full width, height 300u, z4, straddling the section3/4 boundary) — SVG viewBox 1440x300 preserveAspectRatio none, path M-80 150 C 140 60, 330 40, 560 110 S 980 250, 1180 170 S 1420 40, 1540 80 stroked #F4EFE4 width 130 round caps no fill.
+Because the top and bottom edges are always the flat base, sections join with no seam.
 
-Section 4: copy block left 56u top 55% width 520u — h2 "Designed to / be seen. Not / just eaten."; paragraph "An embossed cobalt tin with gold trim that keeps every cookie crisp, then stays on the shelf long after the last crumb is gone."; button "Explore tin" linking back to the hero.
+| Section | Glow size (w h) | Glow centre |
+|---|---|---|
+| Hero | 48% 60% | 50% 46% |
+| Section 2 | 44% 62% | 70% 58% |
+| Section 3 | 44% 60% | 28% 48% |
+| Section 4 | 44% 62% | 70% 55% |
 
-Section text reveals: h2/paragraph/button start opacity 0, translateY 26u, blur 8px; on IntersectionObserver (45% visible, once) transition to normal over 1s cubic-bezier(.22,1,.36,1) with delays 0/.12s/.24s.
+## 6. DOM and desktop layout (1440×900)
 
-Smooth scroll: Lenis 1.1.13 (jsDelivr UMD), duration 1.15, easing min(1, 1.001-2^(-10t)), smoothWheel true, call lenis.raf(now) inside your own rAF loop (this version ignores autoRaf). All in-page anchor links scroll via lenis.scrollTo over 1.6s.
+### Fixed canvas
+A canvas id gl fills the viewport (position fixed, inset 0, z-index 6, pointer-events none, transparent).
 
-The 3D tin (three.js 0.160.0 via jsDelivr import map — "three": three.module.js, "three/addons/": examples/jsm/ — with GLTFLoader, MeshoptDecoder, DecalGeometry, RoomEnvironment): WebGLRenderer antialias+alpha+powerPreference high-performance, pixel ratio min(devicePixelRatio,2), SRGB output colour space, ACES Filmic tone mapping, exposure 1.15. Environment from PMREMGenerator.fromScene(new RoomEnvironment(), 0.04). Key DirectionalLight #ffffff intensity 1.2 from (2,3,4); rim DirectionalLight #9EC0FF intensity 0.9 from (-3,1.5,-2). PerspectiveCamera fov 28 at (0,0,10). Load the GLB with GLTFLoader+MeshoptDecoder, centre on bounding-box centre, record height as modelH, set envMapIntensity 1.25 on materials. Hierarchy: a "place" group (screen position/scale/roll/pitch) containing a "spin" group (turntable rotation.y) containing the model; on load spin.rotation.y = -1.5 so the label faces the viewer.
+### Hero (section id hero, starts with class stagefade: opacity 0, blur 24 px)
 
-Clean wordmark label on the tin (decal over any garbled baked-in label): wait for the Kaushan Script font, then ray-cast/place in the mesh's local space — label centre (0.8797,0.6389,0.1653), outward normal (0.975,0.12,0.16) normalised, band-up (-0.19,0.98,0) normalised; build an orthonormal basis (z=normal, x=up×z, y=z×x); create a DecalGeometry on the mesh at the world-space centre oriented by that basis, sized (1.0,0.42,0.24)×the mesh's world scale; keep only triangles whose summed vertex normals dot the projector z by more than 0.9; replace every decal normal with normalize(z + x*lateral*1.6) (lateral = vertex offset from centre along x) to flatten the old relief lettering. Texture: 1024x400 canvas, vertical gradient #F3EDE0→#E9E1D0, "Butterly" in Kaushan Script 170px #1A3FA8 centred at (512,186) rotated -0.06rad, plus a filled bezier swash underneath from (250,300) via (420,262)/(640,256) to (800,262) back via (640,266)/(430,276) to (262,316); feather alpha linearly over 50px left/right edges and 34px top/bottom. Material: MeshStandardMaterial transparent, roughness .42, metalness 0, envMapIntensity 1.1, polygonOffsetFactor -4, depthWrite off, added as a child of the spin group. If raycasting onto the actual GLB topology proves fragile, it's fine to fall back to a simple flat plane mesh with the same canvas texture positioned/oriented by eye at roughly the same local-space spot — visual correctness (a clean readable "Butterly" wordmark on the lid/side, looking intentional) matters more than a technically perfect decal projection.
+**Nav** (absolute; top 40u, height 50u, side padding 56u; flex space-between; z 8):
+- Left: the logo "Butterly" in Kaushan Script 50u, white, padding-bottom 6u. Under it, an SVG swash spanning 96% of the logo width from 4% left, 14u tall, 6u below the text. The swash path is M2 11 C60 3 120 2 198 6 C140 5 70 7 6 13 Z, white, in a 200×14 viewBox with preserveAspectRatio none.
+- Centre (absolutely centred): two pill links 50u tall, 24u side padding, 10u gap, Sour Gummy 19u. "Products" is white with ink text; "Collection" is ink with white text.
+- Right (10u gap): a "SHOP" pill (white, ink text, DM Sans 700 16u, letter-spacing .04em, 50u tall, 24u padding) and a 50u ink circle holding a white outline shopping-bag icon (46% size, stroke 2). The bag has a badge "3": a 24u circle at top −8u and right −8u, #0A0F2C fill, 2 px #1F5FE0 border, white DM Sans 700 12u.
 
-Screen-space poses (x,y = tin centre as viewport fraction, h = tin height as viewport-height fraction, roll/pitch in degrees) — Hero: desktop x.50 y.47 h.50 roll7 pitch16, small x.60 y.33 h.27; Section2: desktop x.73 y.60 h.74 roll12 pitch10, small x.55 y.74 h.34; Section3: desktop x.27 y.50 h.56 roll-5 pitch-4, small x.45 y.72 h.31; Section4: desktop x.70 y.55 h.66 roll20 pitch-14, small x.55 y.75 h.34 (small screens share desktop roll/pitch). Positive pitch tips the top toward camera (cookies visible); negative pitch shows the underside.
+**Vertical headline** (h1, Sour Gummy 76u, line-height .9, white, nowrap):
+- Two lines, "Not just" and "butter cookies.", positioned left 40u, bottom 28vh.
+- Transform origin left bottom; transform rotate(−90deg) then translateY(100%). It reads bottom to top, "Not just" being the leftmost column, and its bottom starts 28vh above the hero's bottom.
 
-Scroll mapping every frame: read scroll y (from Lenis or scrollY) and each section's offsetTop; find segment i where y is between top[i] and top[i+1] (capped at last segment); u = (y-top[i])/(top[i+1]-top[i]) clamped 0..1; k = easeInOutCubic(clamp((u-.04)/.68, 0, 1)) so the tin finishes moving in the first ~70% of each scroll step; lerp every pose value between anchor i and i+1 by k; past the last section's top, subtract (y-top[last])/innerHeight from y so the tin scrolls away with the page; damp the displayed pose toward the target with factor 1-exp(-dt*7.5); convert to world space via visible height vh = 2*tan(fov/2)*10, vw = vh*aspect, place.position = ((x-.5)*vw, -(y-.5)*vh, 0), place.scale = h*vh/modelH, place.rotation = (pitch,0,roll) in radians. Everything is scrubbed so scrolling up reverses it all.
+**Floating cookies** (z 7, each with drop-shadow 0 16u 18u rgba(4,20,80,.35)):
 
-Turntable: target angular speed 2π/4 rad/s (one turn per 4s), eased toward with factor 1-exp(-dt*2.2); arrow buttons add a ±π/2 nudge applied with factor 1-exp(-dt*6); dragging the handle uses pointer capture, rotation.y += dx*0.012, and sets speed to dx*0.012*60 so it coasts then settles back to auto-spin; dt capped at 0.05s.
+| Cookie | Sprite cell | Left | Top | Size | Transform |
+|---|---|---|---|---|---|
+| c1 | swirl | 22.5% | 15.5% | 165u square | rotate(−8deg) |
+| c2 | pretzel | 69.2% | 23% | 170u | rotate(14deg) |
+| c3 | ridged | 73.6% | 43.5% | 150u | rotate(−6deg) scaleY(.92) |
+| c4 | pretzel with crumbs | 22% | 61.5% | 165u | rotate(−24deg) |
 
-Opening animation (once on load after the GLB is ready, failsafe start after 6s if not ready): 0→0.48s hero opacity 0→1 + blur 24px→0 ease-out (Web Animations API, then the stagefade class is removed); 0.30→1.05s the 3D tin rises from 0.95 viewport-heights below its hero pose up to the pose, easeOutCubic, already spinning; 0.35→0.80s nav/headline/thumbnails/review/arrows/chips/CTA/ring/handle fade in (.45s ease-out); 0.70→1.25s the four cookies fade in (.4s) and scale from .6→1 (.55s cubic-bezier(.34,1.56,.64,1), soft overshoot pop); 1.15→1.65s price slides up 40u and fades in (.5s cubic-bezier(.22,1,.36,1)); 1.25→1.75s stepper does the same, 0.1s later.
+**Orbit ring:**
+- An SVG ellipse (viewBox 900×130, rx 447, ry 62), no fill, stroke rgba(255,255,255,.55) at 1.6 px with non-scaling stroke.
+- Box 900u × 130u, centred at left 50%, top 70.5%, z 5.
 
-UI state rules: stepper -/+ clamps quantity 1-9; size chips single-select (active = ink); thumbnails single-select (active = white border); CTA and section buttons scale 1.04 on hover.
+**Drag handle:** a 34u ink circle centred at left 50%, top 76%, z 9, cursor grab. It holds two small white triangles pointing left and right (path M7.5 5.5 3 10l4.5 4.5zM12.5 5.5 17 10l-4.5 4.5z in a 20×20 viewBox, 56% size).
 
-Small-screen layout (below 820px wide or portrait aspect below 4/5, units in u of the 390x844 frame): nav top 18u height 36u side padding 16u, logo 24u, pills 30u tall 10u padding 11.5u text 5u gap, SHOP 30u tall 10u padding 10.5u text, cart 30u with 17u badge 9u text offset -5u; headline left 14u bottom 38vh 50u; cookies c1 left38% top12.5% 80u, c2 left79% top15% 76u, c3 left80% top41% 66u, c4 left31% top44% 76u; ring at left62% top50.5% 250ux56u, handle at left62% top54% 28u; price at left60% top60.5% 50u, stepper at left60% top67% with 34u discs 15u text; thumbnails at left16u top74% 50u squares 11u radius 8u gap, review at left16u top82.5% 175u wide 12u text; arrows at right16u top74% 44u, chips at right16u top82% 30u tall 10u padding 11.5u text, CTA at right16u top91.5% 46u tall 24u padding 18u text; ribbon top-8u height80u text 96px viewBox units, wave bottom-50u height100u; section copy full width between 22u insets with no vertical centring, top 110u/120u/140u for sections 2/3/4, h2 44u, paragraph 14.5u, button 46u tall 17u text.
+**Thumbnails** (left 48u, top 78%, gap 12u):
+- Two 80u squares with radius 16u, background #E9E2D2, 3u border. The active one has a white border.
+- Thumbnail 1 is a PNG rendered once from the 3D model at load: a 160 px off-screen renderer, background #EDE6D6, camera at (0, 1.1, 4.2) looking at the origin, the tin rotated (0.1, −1.5, 0) and scaled to 1.55 units high.
+- Thumbnail 2 shows the swirl-cookie sprite at background-size 420% and position 3% 4% over #F0C98A.
 
-Reduced motion (prefers-reduced-motion: reduce): no Lenis; no intro — all UI/text visible immediately with no transforms/filters/transitions; the tin does not spin and does not rise but still moves to each section's pose as you scroll; the ribbon marquee is still.
+**Review:** left 48u, top 88%, width 390u, DM Sans 16u, line-height 1.35. Text: “The perfect balance of buttery crisp and melt-in-your-mouth. These are next level!”
 
-Acceptance: the tin renders crisp at desktop, 768x1024 and 390x844 with a clean readable "Butterly" label and no streaky reflections; load order is stage blur-in → tin rising while spinning → UI → cookie pop → price last; scrolling glides the tin hero→large right→left→tilted right and fully reverses on scroll up; the tin never covers section text; the ribbon text flows continuously; the wave sits across the section3/4 boundary; dragging the handle spins the tin and the arrows give quarter turns; no visible seams between sections and nothing overlaps or leaves the viewport at any of the three sizes (in particular, keep the hero's arrow buttons and size chips from colliding — lay the arrows out horizontally, not stacked, so they clear the chip row beneath them); 60fps on a normal laptop with the tab in front.`
+**Price:** "$18.99" in Sour Gummy 92u, line-height 1, centred at left 49.5%, top 85.5%.
+
+**Quantity stepper:** centred at left 49.8%, top 94.2%. Three 46u ink circles with a 6u gap: "−", "2" and "+" in white DM Sans 700 20u.
+
+**Arrows:** right 100u, top 75.5%, gap 12u. Two 66u circles:
+- Left: 2u border rgba(255,255,255,.85), white left arrow.
+- Right: filled white with an ink right arrow (stroke 2.2, round caps, 40% size).
+
+**Size chips:** right 52u, top 84%, gap 8u. Three pills 44u tall, 18u padding, DM Sans 700 16u, 1.5u border rgba(255,255,255,.85), white text, with background, colour and border-colour transitions of .35s:
+- "150g": white background, ink text.
+- "300g": active, ink background, white text.
+- "500g": outline only.
+
+**CTA:** "Taste It" in Sour Gummy 26u. Ink pill 64u tall, 34u padding, right 80u, top 93% (translateY −50%), white text, no underline.
+
+### Section 2 (id s2)
+
+**Ribbon** (absolute, top −30u, full width, height 260u, z 4):
+- SVG viewBox 1440×260 with preserveAspectRatio none.
+- The band is the path M−260 70 C 120 30, 380 210, 760 190 S 1300 40, 1700 70, stroked #F4EFE4 at width 150 with no fill.
+- On that path, a text element with dy 29 holds a textPath with the phrase "share anywhere with Butterly — " repeated five times, in Sour Gummy 900 82 px, fill #1A4FD6.
+
+**Copy block** (absolute, left 56u, top 54%, translateY −50%, width 520u, z 7):
+- h2 "Discover the / crunch in / every bite." in Sour Gummy 78u, line-height .95, margin-bottom 26u.
+- Paragraph in DM Sans 19u, line-height 1.42, max-width 430u, margin-bottom 34u, white at 94%: "Golden, buttery and slow baked in small batches. Butterly cookies bring a little more joy to your day. Share them, gift them, or keep them all to yourself."
+- Button "Discover": ink pill 58u tall, 32u padding, Sour Gummy 22u, white, scale 1.04 on hover over .5s cubic-bezier(.22,1,.36,1).
+
+### Section 3 (id s3)
+
+**Copy block:** left 56.5%, top 47%, width 600u.
+- h2 "A crumb that / feels different".
+- Paragraph: "Real butter, a pinch of sea salt and nothing artificial. Every ring, swirl and pretzel is piped by hand, then baked until the edges turn golden."
+- Button "Find a Store".
+
+**Wave** (absolute, bottom −150u, full width, height 300u, z 4, so it straddles the section 3 / section 4 boundary):
+- SVG viewBox 1440×300 with preserveAspectRatio none.
+- Path M−80 150 C 140 60, 330 40, 560 110 S 980 250, 1180 170 S 1420 40, 1540 80, stroked #F4EFE4 at width 130 with round caps and no fill.
+
+### Section 4 (id s4)
+
+**Copy block:** left 56u, top 55%, width 520u.
+- h2 "Designed to / be seen. Not / just eaten.".
+- Paragraph: "An embossed cobalt tin with gold trim that keeps every cookie crisp, then stays on the shelf long after the last crumb is gone."
+- Button "Explore tin" (links back to the hero).
+
+All in-page links scroll smoothly with Lenis scrollTo over 1.6 s.
+
+## 7. The 3D tin (three.js 0.160.0, from jsDelivr through an import map)
+
+**Renderer:**
+- WebGLRenderer with antialias, alpha and powerPreference high-performance; pixel ratio min(devicePixelRatio, 2).
+- SRGB output colour space, ACES Filmic tone mapping, exposure 1.15.
+
+**Lighting:**
+- Environment from PMREMGenerator.fromScene(new RoomEnvironment(), 0.04).
+- Key DirectionalLight #ffffff at intensity 1.2 from (2, 3, 4).
+- Rim DirectionalLight #9EC0FF at 0.9 from (−3, 1.5, −2).
+
+**Camera:** PerspectiveCamera with fov 28 at (0, 0, 10), aspect equal to the viewport.
+
+**Loading:** GLTFLoader with MeshoptDecoder.
+- Centre the model on its bounding-box centre and record its height as modelH.
+- Material: envMapIntensity 1.25, metalness factor 1, roughness factor 1 (the ORM map carries the real values).
+
+**Hierarchy:**
+- A "place" group handles screen position, scale, roll (rotation z) and pitch (rotation x).
+- Inside it, a "spin" group is the turntable (rotation y).
+- Inside that, the model.
+- On load, spin.rotation.y = −1.5 so the label faces the viewer as it arrives.
+
+**Clean wordmark label (decal over the model's garbled one):**
+- Wait for the Kaushan Script font.
+- Placement, all in the mesh's local space and found by ray-casting the model:
+
+| Value | Vector |
+|---|---|
+| Label centre | (0.8797, 0.6389, 0.1653) |
+| Outward normal | (0.975, 0.12, 0.16), normalised |
+| Band up | (−0.19, 0.98, 0), normalised |
+
+- Build an orthonormal basis: z is the normal; x = up × z; y = z × x.
+- Create a DecalGeometry on the mesh at the world-space centre, oriented by that basis, sized (1.0, 0.42, 0.24) × the mesh's world scale.
+- Keep only triangles whose summed vertex normals dot the projector z by more than 0.9.
+- Replace every decal normal with normalize(z + x × lateral × 1.6), where lateral is the vertex's offset from the centre along x. This flattens the old relief lettering under the label.
+- Texture: a 1024×400 canvas.
+  - Fill with a vertical gradient from #F3EDE0 to #E9E1D0.
+  - Write "Butterly" in Kaushan Script 170 px, #1A3FA8, centred at (512, 186), rotated −0.06 rad.
+  - Draw a swash under it: a filled bezier from (250,300) via (420,262) and (640,256) to (800,262), back via (640,266) and (430,276) to (262,316).
+  - Feather the alpha linearly over 50 px at the left and right edges and 34 px at the top and bottom.
+- Material: MeshStandardMaterial, transparent, roughness .42, metalness 0, envMapIntensity 1.1, polygonOffset factor −4, depthWrite off. Add it as a child of the spin group.
+
+**Screen-space poses.** x and y are the tin's centre as a fraction of the viewport, h is the tin's height as a fraction of viewport height, and roll and pitch are in degrees. They were measured from the reference reel.
+
+| Anchor | Desktop x | y | h | roll | pitch | Small-screen x | y | h |
+|---|---|---|---|---|---|---|---|---|
+| Hero | .50 | .47 | .50 | 7 | 16 | .60 | .33 | .27 |
+| Section 2 | .73 | .60 | .74 | 12 | 10 | .55 | .74 | .34 |
+| Section 3 | .27 | .50 | .56 | −5 | −4 | .45 | .72 | .31 |
+| Section 4 | .70 | .55 | .66 | 20 | −14 | .55 | .75 | .34 |
+
+Small screens use the same roll and pitch. Positive pitch tips the top toward the camera (you see the cookies). Negative pitch shows the underside, as in the reference's last section.
+
+**Scroll mapping, every frame:**
+1. Read y from Lenis (or scrollY), and the offsetTop of each section.
+2. Find segment i, where y lies between top[i] and top[i+1] (capped at the last segment).
+3. Compute u = (y − top[i]) / (top[i+1] − top[i]), clamped to 0..1.
+4. Compute k = easeInOutCubic(clamp((u − .04) / .68)). The tin finishes its move in the first ~70% of each scroll step, before the next section's text settles.
+5. Interpolate every pose value between anchor i and i+1 by k.
+6. Past section 4's top, subtract (y − top[3]) / innerHeight from y so the tin scrolls away with the page.
+7. Damp the displayed pose toward the target with factor 1 − exp(−dt × 7.5).
+8. Convert to world space:
+   - visible height vh = 2 × tan(fov/2) × 10, and vw = vh × aspect
+   - place.position = ((x − .5) × vw, −(y − .5) × vh, 0)
+   - place.scale = h × vh / modelH
+   - place.rotation = (pitch, 0, roll), converted to radians
+
+Everything is scrubbed, so scrolling up plays it all in reverse.
+
+**Turntable:**
+- Target angular speed is 2π / 4 rad/s (one turn every 4 s). The reference reel turns once about every 2.5 s, but the reel is sped up.
+- The speed eases toward the target with factor 1 − exp(−dt × 2.2).
+- Arrow buttons add a ±π/2 nudge, applied with factor 1 − exp(−dt × 6).
+- Dragging the handle: pointer capture; rotation.y += dx × 0.012, and the speed is set to dx × 0.012 × 60 so it coasts and then settles back to the auto-spin.
+- dt is capped at 0.05 s.
+
+## 8. Opening animation (once on load, after the GLB is ready; failsafe start after 6 s)
+
+| Time (s) | Element | Motion |
+|---|---|---|
+| 0 → 0.48 | Hero section | opacity 0 → 1 and blur 24 px → 0, ease-out (Web Animations API, then the class is removed) |
+| 0.30 → 1.05 | 3D tin | rises from 0.95 viewport heights below its hero pose to the pose, easeOutCubic, already spinning |
+| 0.35 → 0.80 | Nav, vertical headline, thumbnails, review, arrows, size chips, CTA, ring, handle | opacity 0 → 1, .45 s ease-out |
+| 0.70 → 1.25 | Four cookies | opacity 0 → 1 (.4 s) and scale .6 → 1 (.55 s cubic-bezier(.34,1.56,.64,1), a soft overshoot pop) |
+| 1.15 → 1.65 | Price | slides up 40u and fades in, .5 s cubic-bezier(.22,1,.36,1) |
+| 1.25 → 1.75 | Stepper | the same as the price, 0.1 s later |
+
+## 9. Other motion and interactions
+
+- **Ribbon marquee:** after fonts load, the length of one phrase = the text's computed length ÷ 5. Every frame, startOffset −= 70 px/s × dt, wrapped by that length, so the text flows along the curve endlessly.
+- **Section text reveals:** the h2, paragraph and button of each section start at opacity 0, translateY 26u and blur 8 px. When 45% of the copy block is visible (IntersectionObserver, once), they transition to normal over 1 s cubic-bezier(.22,1,.36,1), with delays of 0, .12 and .24 s.
+- **Smooth scroll:** Lenis 1.1.13 (jsDelivr UMD), duration 1.15, easing min(1, 1.001 − 2^(−10t)), smoothWheel on. Call lenis.raf(now) inside the page's own requestAnimationFrame loop (this Lenis version ignores autoRaf).
+- **UI states:** stepper −/+ clamps the quantity between 1 and 9; size chips are single-select (the active one turns ink); thumbnails are single-select (the active one gets a white border); CTA and buttons scale 1.04 on hover.
+
+## 10. Small-screen layout (below 820 px wide, or portrait aspect below 4/5; units in u of the 390×844 frame)
+
+**Nav:** top 18u, height 36u, side padding 16u. Logo 24u. Pills 30u tall, 10u padding, 11.5u text, 5u gap. SHOP 30u tall, 10u padding, 10.5u text. Cart 30u; badge 17u, 9u text, offset −5u.
+
+**Headline:** left 14u, bottom 38vh, 50u.
+
+**Cookies:**
+
+| Cookie | Left | Top | Size |
+|---|---|---|---|
+| c1 | 38% | 12.5% | 80u |
+| c2 | 79% | 15% | 76u |
+| c3 | 80% | 41% | 66u |
+| c4 | 31% | 44% | 76u |
+
+**Ring and handle:** ring at left 62%, top 50.5%, 250u × 56u; handle at left 62%, top 54%, 28u.
+
+**Price and stepper:** price at left 60%, top 60.5%, 50u; stepper at left 60%, top 67%, discs 34u with 15u text.
+
+**Bottom-left:** thumbnails at left 16u, top 74%, 50u squares with 11u radius and 8u gap; review at left 16u, top 82.5%, 175u wide, 12u text.
+
+**Bottom-right:** arrows at right 16u, top 74%, 44u; chips at right 16u, top 82%, 30u tall, 10u padding, 11.5u text; CTA at right 16u, top 91.5%, 46u tall, 24u padding, 18u text.
+
+**Ribbon and wave:** ribbon top −8u, height 80u, text 96 px in viewBox units; wave bottom −50u, height 100u.
+
+**Section copy:** full width between 22u insets, no vertical centring. Top 110u (section 2), 120u (section 3), 140u (section 4). h2 44u, paragraph 14.5u, button 46u tall with 17u text. The tin sits in the lower half using the small-screen poses.
+
+## 11. Reduced motion (prefers-reduced-motion: reduce)
+
+- No Lenis.
+- No intro: all UI and text visible immediately, with no transforms, filters or transitions.
+- The tin does not spin and does not rise.
+- The marquee is still.
+- The tin still moves to each section's pose as you scroll.
+
+## 12. Acceptance checklist
+
+- The tin renders crisp at desktop, 768×1024 and 390×844, with the clean "Butterly" label and no streaky reflections.
+- Load order: stage blur-in, tin rising while spinning, UI, cookie pop, price last.
+- Scrolling glides the tin hero → large right → left → tilted right, and fully reverses on scroll up. The tin never covers section text (text sits above the canvas).
+- The ribbon text flows continuously along its curve. The wave sits across the section 3 / section 4 boundary.
+- Dragging the handle spins the tin; the arrows give quarter turns.
+- No visible seams between sections; nothing overlaps or leaves the viewport on the three sizes.
+- 60 fps on a normal laptop with the tab in front.`
   },
   {
     folder: 'embers-foundry',
     title: 'Embers Foundry — Gate & Courtyard',
     description: 'Two-state cinematic landing: a hero gate with a giant word behind rock mounds, then a wheel-tick camera arc (scrubbed from a frame cache) into a three-quarter view with title and cards.',
     type: 'Page',
-    prompt: `Build a single-file, two-state landing page called "Embers Foundry". It is a dark, cinematic, full-viewport page with no document scroll. The first state is a hero: a straight-on view of an iron gate in a stone courtyard, with a giant word "Embers" behind two charcoal rock mounds. The second state ("section 2") shows the same courtyard from a three-quarter angle, with a title, a paragraph and three image cards. One wheel tick, swipe or key press switches between the states. Between them, a pre-rendered camera-move video is scrubbed from a frame cache while the text animates with masks. Every timing below was measured frame by frame from the reference reel. Copy the numbers exactly.
+    prompt: `# Embers Foundry: recreation prompt
+
+Give me the superdetailed exact prompt to recreate this page exactly as it is, including the correct asset URL, all elements, animations, and fonts.
+
+Build a single-file, two-state landing page called "Embers Foundry". It is a dark, cinematic, full-viewport page with no document scroll. The first state is a hero: a straight-on view of an iron gate in a stone courtyard, with a giant word "Embers" behind two charcoal rock mounds. The second state ("section 2") shows the same courtyard from a three-quarter angle, with a title, a paragraph and three image cards. One wheel tick, swipe or key press switches between the states. Between them, a pre-rendered camera-move video is scrubbed from a frame cache while the text animates with masks. Every timing below was measured frame by frame from the reference reel. Copy the numbers exactly.
 
 ## 1. Assets (use these exact URLs; do not re-host)
 
