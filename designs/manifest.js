@@ -1,10 +1,14 @@
 // Add one entry per folder in designs/. Each folder must contain an index.html.
+// Optional `tint`: the design's main page colour, shown as a chip on the departures board.
+// Optional `via`: a short sub-line for the board when the title has no " — Subtitle".
+// Optional `cycle: false`: leave the design out of the home page's automatic rotation.
 window.DESIGNS = [
   {
     folder: 'crosta',
     title: 'Crosta — Pie Shop',
     description: 'Scroll-driven pie shop: clock-hand wipe between flavours, colour flood, flavour dial and a real slice pull-out.',
     type: 'Page',
+    tint: '#e0182d',
     prompt: `Build a single-page "pie shop" website called Crosta with a scroll-driven flavour switcher.
 
 Requirements:
@@ -24,6 +28,9 @@ Requirements:
     title: 'Light / Dark Mode Switch',
     description: 'Sun and moon switch with a circular reveal that expands from the button.',
     type: 'Sample Code',
+    tint: '#1e1e21',
+    via: 'Sun and moon switch',
+    cycle: false,
     prompt: `Build a single light/dark theme toggle button as a standalone HTML/CSS/JS sample.
 
 Requirements:
@@ -39,6 +46,9 @@ Requirements:
     title: 'SaaS Landing Page',
     description: 'Hero, features, and call-to-action sections for a product launch.',
     type: 'Page',
+    tint: '#5b6cff',
+    via: 'Product launch',
+    cycle: false,
     prompt: `Build a single-page SaaS marketing landing page for a fictional product called "Orbit" (a team project/task-tracking tool).
 
 Requirements:
@@ -54,6 +64,9 @@ Requirements:
     title: 'Analytics Dashboard',
     description: 'Single-page app with hash-based routing between views.',
     type: 'SPA',
+    tint: '#ffffff',
+    via: 'Hash-routed app',
+    cycle: false,
     prompt: `Build a tiny single-page-app analytics dashboard called "Pulse" using only vanilla JS hash routing (no framework, no build step).
 
 Requirements:
@@ -70,6 +83,9 @@ Requirements:
     title: 'Pricing Page',
     description: 'Three-tier pricing with a monthly/yearly toggle.',
     type: 'Page',
+    tint: '#0f1117',
+    via: 'Monthly / yearly',
+    cycle: false,
     prompt: `Build a single dark-themed pricing page with a monthly/yearly billing toggle.
 
 Requirements:
@@ -84,6 +100,9 @@ Requirements:
     title: 'Login Form Snippet',
     description: 'Sample code: accessible sign-in card with validation.',
     type: 'Sample Code',
+    tint: '#ffffff',
+    via: 'Accessible sign-in',
+    cycle: false,
     prompt: `Build a single accessible sign-in form sample as a standalone HTML/CSS/JS snippet.
 
 Requirements:
@@ -98,6 +117,7 @@ Requirements:
     title: 'Solène — Wardrobe',
     description: 'A fashion lookbook: outfit cards slowly orbit a full-length model on a leaning oval; pick one and its pieces fly onto her.',
     type: 'Page',
+    tint: '#e9dfd0',
     prompt: `Build a single-page fashion "wardrobe" lookbook scene called Solène, as a Next.js 16 / React 19 app (App Router, TypeScript, Tailwind CSS v4, src/ folder, client components). Structure it as 4 files: a CSS file holding ALL visual rules (the component only ever writes inline CSS custom properties, never classes), a data file shaped like a tiny Shopify catalogue, a shared cart/bag context, and the scene component itself. Follow every detail below exactly — the numbers are tuned, not placeholders.
 
 DATA SHAPE (src/data/looks.ts)
@@ -141,6 +161,7 @@ VERIFY: matches the reference behavior exactly — on load, cards gather small o
     title: 'Solène — Runway',
     description: 'A fashion runway lookbook: five looks stand one behind another in depth, and the front one steps out as the next steps forward.',
     type: 'Page',
+    tint: '#e9dfd0',
     prompt: `Build a single-page fashion "runway" lookbook scene called Solène, as a Next.js 16 / React 19 app (App Router, TypeScript, Tailwind CSS v4, src/ folder, client components, no extra packages — pure CSS transitions driven by React state). Structure as a CSS file holding all visual rules, a data file shaped like a tiny Shopify catalogue, a shared cart/bag context, and the scene component. Follow every detail below exactly — the numbers are tuned, not placeholders.
 
 DATA SHAPE (src/data/looks.ts) — identical shape to a Shopify product feed:
@@ -183,6 +204,7 @@ VERIFY: 5 looks visibly stand in depth, sharp in front and progressively blurred
     title: 'Tavola — Open Kitchen',
     description: 'A restaurant site built round a table: turn it like a lazy Susan, tap a dish to fly it onto your own table, browse the wine list and book a table.',
     type: 'Page',
+    tint: '#2b1410',
     prompt: `Build a single-page restaurant site called Tavola, as a Next.js 16 / React 19 app (App Router, TypeScript, Tailwind CSS v4, src/ folder, client components where needed). Structure as: a global CSS file holding ALL visual rules (classes prefixed "tv-" for the opening scene, "tx-" for everything below it), a config file holding every piece of copy/data, a tiny external order store, and the table scene component. Follow every number below exactly — nothing is a placeholder.
 
 DATA SHAPE (src/config.ts)
@@ -227,6 +249,7 @@ VERIFY: matches the reference behavior exactly — the table can be turned by dr
     title: 'Necta — Wild Honey',
     description: 'A honey product hero where jars float in on balloons over their own valleys, with pollen drifting, bees circling, and a honeycomb to pick the flavour.',
     type: 'Page',
+    tint: '#b98be8',
     prompt: `Build a single-page honey product hero called Necta, as a Next.js 16 / React 19 app (App Router, TypeScript, Tailwind CSS v4, src/ folder, client components). Structure as a global CSS file (classes prefixed "nc-"), a config file holding every honey's data, a tiny WebGL pollen-particle helper module, and the scene component. Follow every number below exactly — nothing is a placeholder.
 
 DATA SHAPE (src/config.ts)
@@ -263,6 +286,7 @@ VERIFY: matches the reference behavior exactly — one jar hangs under its ballo
     title: 'Tall Order — Burger Bar',
     description: 'A burger bar on one screen: tap a layer on the tray and it drops onto the burger with a bounce, a paper receipt adds it up and a ruler measures the stack, and "Crown it" drops the top bun and confirms the order.',
     type: 'Page',
+    tint: '#0f3327',
     prompt: `Build a single-page burger-building hero called Tall Order, as a Next.js 16 / React 19 app (App Router, TypeScript, Tailwind CSS v4, src/ folder, "use client" where needed). Structure as a global CSS file (classes prefixed "to-"), a config file holding brand/layer/side data, and one stack component. Follow every number below exactly — nothing is a placeholder.
 
 DATA SHAPE (src/config.ts)
@@ -294,6 +318,7 @@ VERIFY: tapping any tray tile drops that layer onto the stack with the bounce an
     title: 'Sixer — Donut Box',
     description: 'A donut shop on one screen: tap a donut on the counter and it flies into an open box of six, an order slip adds it up, and "Close the box" drops the lid on, stamps a sticker and confirms the order.',
     type: 'Page',
+    tint: '#2a45e2',
     prompt: `Build a single-page donut-shop hero called Sixer, as a Next.js 16 / React 19 app (App Router, TypeScript, Tailwind CSS v4, src/ folder, "use client" where needed). Structure as a global CSS file (classes prefixed "sx-"), a config file holding brand/donut/box data, and one scene component. Follow every number below exactly — nothing is a placeholder.
 
 DATA SHAPE (src/config.ts)
@@ -322,6 +347,7 @@ VERIFY: tapping a counter donut flies it into the next empty box slot with the b
     title: 'Sable — Lookbook',
     description: 'A fashion lookbook hero: eight cut-out figures on a rail you drag, a huge serif word and a page tint that change with each look, and a click that slides the model aside for sizes, fabrics and add-to-bag.',
     type: 'Page',
+    tint: '#e8dfd0',
     prompt: `Build a single-page fashion lookbook hero called Sable, as a Next.js 16 / React 19 app (App Router, TypeScript, Tailwind CSS v4, src/ folder, "use client"). Structure as a global CSS file (classes prefixed "sable-"), a config file holding the 8 looks, and one carousel component driven entirely by a non-React requestAnimationFrame loop (no per-frame React state). Follow every number below exactly — nothing is a placeholder.
 
 DATA SHAPE (src/config.ts)
@@ -349,6 +375,7 @@ VERIFY: dragging/swiping the rail (mouse or touch), the arrow keys, the prev/nex
     title: 'Nova — Particle Universe',
     description: 'Ninety thousand GPU particles become an orb, a DNA helix, a landscape, a black hole and a galaxy as you scroll — one continuous WebGL cloud with no per-shape geometry swap.',
     type: 'Page',
+    tint: '#030306',
     prompt: `Build the opening section of a scroll-driven particle-universe hero called Nova, as a Next.js 16 / React 19 app (App Router, TypeScript, Tailwind CSS v4, src/ folder, "use client" for the engine) using gsap, lenis and three.js. Structure as a global CSS file (Tailwind + a couple of custom keyframes/vignette), a config file holding all copy, a chrome module (loader/smooth-scroll/nav/finale) and a WebGL engine module. Follow every number below exactly — nothing is a placeholder.
 
 DATA SHAPE (src/config.ts)
@@ -380,6 +407,7 @@ VERIFY: the opening section loads (brief pulsing-wordmark curtain, then the orb 
     title: 'Fernhollow — Night Flower Valley',
     description: 'Full-screen hero over an interactive 3D night valley of glowing flowers: scroll to fly the camera, the cursor pushes and lights the blooms, and hovering the arrow scatters them into particles.',
     type: 'Page',
+    tint: '#000000',
     prompt: `# Fernhollow — Night Flower Valley Hero (exact recreation prompt)
 
 Give me a single-file, full-screen hero for a regenerative design studio called **Fernhollow**. It sits on top of an interactive 3D night valley of glowing flowers. A centred cream headline "Grown, not built." in tall condensed type sits over the valley, with a short caption, a round arrow button, a top nav and a sound toggle.
@@ -570,6 +598,7 @@ go.addEventListener('pointerleave',()=>valley.stopHoverTransition());
     title: 'Maison Vell — Runway Depth',
     description: 'Six models stand in a receding line; drag, scroll or press arrows to walk the line forward while the product rail and look number roll in sync.',
     type: 'Page',
+    tint: '#ffffff',
     prompt: `Build a single-file, full-viewport fashion page called Maison Vell in plain HTML, CSS and one vanilla script (no libraries). Six models stand in one line that recedes from the right of the screen into a blurred distance on the left. Dragging, scrolling or pressing arrow keys walks the whole line forward: the front model grows and slides out behind the product column, everyone else takes the next place, and a new model arrives out of the haze at the back. The product column on the right scrolls in sync and a big look number rolls over at bottom left. It loops forever.
 
 Six rules:
@@ -587,6 +616,7 @@ Design: Michroma uppercase wide-tracked for logo, tabs, nav, headings, labels an
     title: 'Mainframe — Scrub Hero',
     description: 'Agency hero over a full-screen video you scrub with the mouse, with a blurred intro, typewriter greeting and pill actions. Built with React, TypeScript, Vite and Tailwind.',
     type: 'Page',
+    tint: '#000000',
     prompt: `Build a full-screen hero landing page for a creative agency called "Mainframe" using React, TypeScript, Vite and Tailwind CSS.
 
 Fonts: load Helvetica Now Display Medium (heading) and Helvetica Now Display W01 Regular (body) from onlinewebfonts via stylesheet links in index.html. Define --font-heading and --font-body in :root; body uses --font-body; only the logo uses --font-heading.
@@ -607,6 +637,7 @@ Dependencies: React, ReactDOM, Tailwind CSS and Vite only.`
     title: 'Try the Look — Runway',
     description: 'Nike streetwear outfit carousel: six models turn on a 3D ring, a "View look" popup pins each piece, and a styling bag tracks sizes and bundle pricing.',
     type: 'Page',
+    tint: '#ffffff',
     prompt: `# Try the Look. — Runway: exact recreation prompt
 
 Build a single page that recreates the user's own static export of a Shopify "runway" section called "Try the Look." exactly as it is. It is a Nike-branded streetwear outfit carousel. Six full-body models stand on a white stage, arranged in depth on a turning 3D ring with blurred outer figures. The carousel advances every 5 seconds, with a 01–06 progress bar, arrows and a pause button. It has a custom "Drag / View" cursor and a "View look" popup with numbered product pins. A right-hand "In this look" panel lists the pieces with plus buttons and size pickers, and ends with a "Complete the look" bundle price and an "Add full look to bag" button. A local "styling bag" dialog keeps the shortlist. Keep every Nike name, product name, price and shop link exactly as listed below.
@@ -1475,6 +1506,7 @@ Every non-silent look change (when motion is allowed) replays class \`is-sweep\`
     title: 'Stacks — Pinned Scroll-Story Pancake Hero',
     description: 'A single pinned scroll-story: a woman floats off a pancake stack, a syrup swatch dyes it with an organic blob, a third pancake drops, and she lands back on top.',
     type: 'Page',
+    tint: '#faf2d8',
     prompt: `# STACKS — pinned scroll-story pancake hero: exact recreation brief
 
 Build a single-page, single-section landing hero for a fictional pancake café called STACKS. The whole page is one pinned scroll story: the visitor scrolls through eight beats while a sticky full-screen stage stays in place. A young woman sits cross-legged on a giant two-pancake stack; on scroll she lifts off and floats out of the top of the screen while the camera turns to a front view; the visitor then picks a syrup and the stack "dyes" itself with an organic spreading blob; scrolling on drops a third pancake onto the stack; finally the woman drops back in and sits on the taller stack: "TOLD YOU. HARD TO SAY NO TO." Everything that moves inside the scene (the woman, the camera, the falling pancake) comes from three AI video clips that are scrubbed frame by frame by the scroll position. Code only draws those frames to a canvas, runs the dye mask, and animates the UI text.
@@ -1699,6 +1731,7 @@ One requestAnimationFrame loop updates \`shown\`, sets the beat, applies the hon
     title: 'Aeris Sky Homes — Infinite Dive',
     description: 'A single WebGL2 canvas that zooms forever through a ring of 33 photographs, each holding the next at half size in its exact middle, with no seams or cuts.',
     type: 'Page',
+    tint: '#0d1420',
     prompt: `# AERIS Sky Homes: an endless dive through one ring of photographs
 
 Build a single full-viewport page for an invented luxury residence brand, **AERIS Sky Homes**. The whole screen is one photograph that never stops moving inward. It starts above a rooftop infinity pool, goes through the penthouse room by room, out of its balcony across a valley to a hilltop villa, through the villa, down its garden to a glass pavilion on the water, through the pavilion's sea window, across open sea back to the city, up the tower, and arrives at the same rooftop pool again. There is no end and no cut: every picture holds the next one in its middle. A quiet interface sits over the picture. No real brands, no people.
@@ -1840,6 +1873,7 @@ Below 980 px the scroll hint is hidden. Below 760 px the side links and the rule
     title: 'Blendy — Smoothie Flavour Slider',
     description: 'Full-viewport pastel flavour slider: four smoothie flavours, a measured 970ms panel-wipe transition, parallax fruit and a cap-centred flavour word.',
     type: 'Page',
+    tint: '#c2b0dc',
     prompt: `# Blendy — smoothie flavour slider hero: exact recreation prompt
 
 Build a single-screen landing hero for a fictional smoothie brand called Blendy. It is a full-viewport product slider with four flavours: Berry, Kiwi, Banana and Strawberry. Each flavour floods the whole screen with one flat pastel colour. A huge white flavour word sits behind one centred smoothie bottle, and real fruit pieces float around the bottle at different depths, with two large blurred pieces in the bottom-left and top-right corners. A tiny white nav sits on top, a tracked "SHOP NOW" label at the bottom centre and thin arrows in the bottom corners. Changing flavour plays a measured panel wipe: the current slide is covered from its right edge towards the left while its content drifts left, and the next flavour's word, bottle and fruit slide in from the right with parallax. Everything must match the measurements below exactly. Use one HTML file with inline CSS and vanilla JavaScript, no frameworks and no build step.
@@ -2091,6 +2125,7 @@ With prefers-reduced-motion: reduce, the fruit pieces stop bobbing and hold thei
     title: 'Butterly — Cookie Tin',
     description: 'A spinning 3D embossed cobalt butter-cookie tin glides through a four-section scroll story, turning like a turntable the whole way.',
     type: 'Page',
+    tint: '#1f5fe0',
     prompt: `# Butterly — spinning 3D cookie-tin scroll page: exact recreation prompt
 
 Build a single-file landing page (one index.html with inline CSS and JS, plus an assets folder) for a fictional butter-cookie brand called Butterly. It is a four-section scroll story on a saturated cobalt-blue stage. One real 3D object, an embossed cobalt butter-cookie tin with its lid floating open and a pile of golden cookies inside, is rendered with three.js in a fixed full-screen transparent canvas. It turns continuously like a turntable and glides between four poses as the page scrolls, so the same tin is the hero of every section. Everything below must be matched exactly.
@@ -2393,6 +2428,7 @@ Everything is scrubbed, so scrolling up plays it all in reverse.
     title: 'Embers Foundry — Gate & Courtyard',
     description: 'Two-state cinematic landing: a hero gate with a giant word behind rock mounds, then a wheel-tick camera arc (scrubbed from a frame cache) into a three-quarter view with title and cards.',
     type: 'Page',
+    tint: '#121110',
     prompt: `# Embers Foundry: recreation prompt
 
 Give me the superdetailed exact prompt to recreate this page exactly as it is, including the correct asset URL, all elements, animations, and fonts.
@@ -2648,6 +2684,7 @@ With prefers-reduced-motion: reduce:
     title: 'Ostrel — Finance Hand',
     description: 'A finance hero where a green-screen hand holding a sage device turns in 3D to follow the cursor, over a circuit-wire backdrop with tilting finance cards and an oxblood About section.',
     type: 'Page',
+    tint: '#e4e0d1',
     prompt: `# Finance Hand — 3D interactive finance hero (exact recreation prompt)
 
 Build a single-page landing hero for an invented finance-automation product called **ostrel.** (lower-case wordmark with a full stop). The page has two stacked sections: a warm beige hero with a photographic hand holding a small sage-green device that **turns in 3D to face the cursor**, and a dark oxblood "About us" section with a large statement and three stats. Everything is flat, square-cornered and editorial; the only photographic element is the hand. No real brands anywhere.
@@ -2742,6 +2779,7 @@ Deep oxblood background, cream text, centred, padding-top 10rem.
     title: 'Record Wall — Vinyl Shelf',
     description: 'A bright living-room wall with a projected music UI: browse album covers, or pull a vinyl spine from the shelf so the sleeve unfolds, the record slides out and a generated groove plays.',
     type: 'Page',
+    tint: '#e9e9ec',
     prompt: `# Record Wall — interactive living-room wall with a pull-out vinyl shelf
 
 Build a single full-viewport interactive scene as one HTML file with plain CSS and vanilla JavaScript (no libraries). A photograph of a bright white living room fills the screen; its big blank back wall carries a projected smart-home music interface, and a row of 44 vinyl record spines stands on the low ledge beneath it. The visitor browses a row of album covers on the wall, or pulls a record from the shelf: the sleeve rises out of its spine and unfolds on the wall, the vinyl slides out from behind it, a tonearm appears, and pressing play drops the needle and spins the record with a small generated groove. The wall always stays white — there is no colour change when a record is pulled. Recreate every value, string and asset below exactly.
@@ -2849,6 +2887,7 @@ Spines are real buttons labelled "Title by Artist"; the disc and sleeve are labe
     title: 'Stride — Plant Protein Bar',
     description: 'A five-flavour protein bar site with one real-time 3D wrapper that sweeps along a hero arc, flips inside a pinned section, spins through an ingredient storm and lands on its own shop card.',
     type: 'Page',
+    tint: '#ab9ac4',
     prompt: `# Stride — plant protein bar site with one travelling 3D bar
 
 Build a single-file, four-section landing page for a fictional plant protein bar brand called **Stride**. The page sells five bar flavours. Its centrepiece is a real-time 3D bar wrapper (Three.js / WebGL). Every bar on the hero arc is 3D. The bar you pick in the hero then travels down the page as one object:
@@ -3382,6 +3421,7 @@ Effects during the journey:
     title: 'Leon Vasari — VHS Filmography Shelf',
     description: 'An endless shelf of worn VHS spines where one tape physically turns in 3D to show its cover; opening a film grows a paper sheet from the cover and bleeds the poster in like ink.',
     type: 'Page',
+    tint: '#edebe6',
     prompt: `# Prompt: Leon Vasari, VHS filmography shelf hero
 
 Give me the superdetailed exact prompt to recreate this page exactly as it is, including the correct asset URL, all elements, animations, and fonts. This is that prompt.
@@ -3773,6 +3813,7 @@ With \`prefers-reduced-motion: reduce\`:
     title: 'Jack — 3D Creator Portfolio',
     description: 'A dark 3D-creator portfolio: giant gradient hero with a magnetic portrait, scroll-driven image marquee, character-reveal About text, white services list and sticky-stacking project cards.',
     type: 'Page',
+    tint: '#0c0c0c',
     prompt: `Build a 3D Creator portfolio landing page for "Jack" using React, TypeScript, Tailwind CSS, Framer Motion, and Lucide React. The page has a dark theme (#0C0C0C background) with the font Kanit (Google Fonts, weights 300-900). The page title is "Jack -- 3D Creator".
 
 GLOBAL STYLES

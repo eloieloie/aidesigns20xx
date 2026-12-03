@@ -1,0 +1,709 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T11:14:26+00:00",
+  "title": "Design System: AI Designs",
+  "extensions": {
+    "colorMeta": {
+      "hall": {
+        "role": "primary",
+        "displayName": "Hall Black",
+        "canonical": "#060606",
+        "oklch": "oklch(12.2% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "hall-deep": {
+        "role": "primary",
+        "displayName": "Hall Deep",
+        "canonical": "#0c0c0c",
+        "oklch": "oklch(15.4% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "hall-ink": {
+        "role": "primary",
+        "displayName": "Hall Ink",
+        "canonical": "#a9a69c",
+        "oklch": "oklch(72.5% 0.015 93)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#44423d",
+          "#63615a",
+          "#858279",
+          "#a7a59d",
+          "#cbc9c3",
+          "#f0eeea"
+        ]
+      },
+      "enamel-white": {
+        "role": "primary",
+        "displayName": "Enamel White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "Signal Yellow",
+        "canonical": "#ffc61a",
+        "oklch": "oklch(85.4% 0.171 87)",
+        "tonalRamp": [
+          "#1a0500",
+          "#3b1d00",
+          "#603900",
+          "#875700",
+          "#ab7900",
+          "#c99f2d",
+          "#e8c573",
+          "#ffecae"
+        ]
+      },
+      "signal-bright": {
+        "role": "secondary",
+        "displayName": "Bright Signal",
+        "canonical": "#ffd54d",
+        "oklch": "oklch(88.6% 0.155 91)",
+        "tonalRamp": [
+          "#170700",
+          "#372000",
+          "#5a3d00",
+          "#7f5b00",
+          "#a27d00",
+          "#c1a23f",
+          "#e1c77c",
+          "#ffeeb4"
+        ]
+      },
+      "clock-amber": {
+        "role": "tertiary",
+        "displayName": "Clock Amber",
+        "canonical": "#d39b00",
+        "oklch": "oklch(72.4% 0.149 83)",
+        "tonalRamp": [
+          "#110a00",
+          "#322201",
+          "#563d02",
+          "#7d5b05",
+          "#a57a13",
+          "#c99d43",
+          "#e6c484",
+          "#ffeccb"
+        ]
+      },
+      "housing": {
+        "role": "neutral",
+        "displayName": "Housing Black",
+        "canonical": "#141414",
+        "oklch": "oklch(19.1% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "housing-plinth": {
+        "role": "neutral",
+        "displayName": "Housing Plinth",
+        "canonical": "#1a1a19",
+        "oklch": "oklch(21.7% 0.002 107)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "housing-lift": {
+        "role": "neutral",
+        "displayName": "Housing Lift",
+        "canonical": "#262622",
+        "oklch": "oklch(26.7% 0.007 107)",
+        "tonalRamp": [
+          "#0b0b08",
+          "#252521",
+          "#42423e",
+          "#61615d",
+          "#83837e",
+          "#a5a5a0",
+          "#c9c9c4",
+          "#efefe9"
+        ]
+      },
+      "boarding-shade": {
+        "role": "neutral",
+        "displayName": "Boarding Shade",
+        "canonical": "#1f1d16",
+        "oklch": "oklch(23.1% 0.013 94)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262520",
+          "#44423c",
+          "#636159",
+          "#85827a",
+          "#a7a59e",
+          "#cbc9c3",
+          "#f0eeea"
+        ]
+      },
+      "flap": {
+        "role": "neutral",
+        "displayName": "Flap Upper",
+        "canonical": "#242424",
+        "oklch": "oklch(26.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "flap-lo": {
+        "role": "neutral",
+        "displayName": "Flap Lower",
+        "canonical": "#1b1b1b",
+        "oklch": "oklch(22.2% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "hinge": {
+        "role": "neutral",
+        "displayName": "Hinge",
+        "canonical": "#070707",
+        "oklch": "oklch(12.9% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "seam": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#000000",
+        "oklch": "oklch(0.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#1f1f1e",
+        "oklch": "oklch(23.9% 0.002 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "scroll-thumb": {
+        "role": "neutral",
+        "displayName": "Scroll Thumb",
+        "canonical": "#4a4a46",
+        "oklch": "oklch(40.8% 0.007 107)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615e",
+          "#83837e",
+          "#a5a5a2",
+          "#c9c9c6",
+          "#eeeeec"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Flap Paper",
+        "canonical": "#f2f0e8",
+        "oklch": "oklch(95.4% 0.011 95)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#43423d",
+          "#63615b",
+          "#84827c",
+          "#a6a59f",
+          "#cac9c4",
+          "#efeeea"
+        ]
+      },
+      "paper-dim": {
+        "role": "neutral",
+        "displayName": "Dim Paper",
+        "canonical": "#b8b5ab",
+        "oklch": "oklch(77.3% 0.014 93)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262520",
+          "#44423b",
+          "#646159",
+          "#85827a",
+          "#a7a59d",
+          "#cbc9c3",
+          "#f0eee9"
+        ]
+      },
+      "lamp-off": {
+        "role": "neutral",
+        "displayName": "Lamp Off",
+        "canonical": "#3a3a36",
+        "oklch": "oklch(34.7% 0.007 107)",
+        "tonalRamp": [
+          "#0b0b08",
+          "#252522",
+          "#42423e",
+          "#61615d",
+          "#83837e",
+          "#a5a5a1",
+          "#c9c9c4",
+          "#efefea"
+        ]
+      },
+      "clock-rim": {
+        "role": "neutral",
+        "displayName": "Clock Rim",
+        "canonical": "#e9e7df",
+        "oklch": "oklch(92.7% 0.011 95)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#43423e",
+          "#63615c",
+          "#84827b",
+          "#a7a59f",
+          "#cac9c4",
+          "#efeeeb"
+        ]
+      },
+      "clock-line": {
+        "role": "neutral",
+        "displayName": "Clock Line",
+        "canonical": "#c9c6bb",
+        "oklch": "oklch(82.6% 0.015 94)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423c",
+          "#636159",
+          "#858278",
+          "#a7a59d",
+          "#cbc9c2",
+          "#f0eeea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "A design's name on its waiting screen; scales with the screen's container."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Board title and prompt card title, uppercase."
+      },
+      "sign": {
+        "displayName": "Sign",
+        "purpose": "Enamel sign plates: brand mark and section names."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Monitor names and the viewer title, single line."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Design descriptions and the imperative line; max 62ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Monitor descriptions, footer line, prompt hint; max 52ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Plates, toggles, segmented options, the Now Boarding label; uppercase, tracked."
+      },
+      "label-sm": {
+        "displayName": "Label Small",
+        "purpose": "Board column heads and type names; uppercase, 0.14em tracking."
+      },
+      "flap": {
+        "displayName": "Flap",
+        "purpose": "Every split-flap cell; size comes from the container (--cell), uppercase."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "The read-only recreate prompt field."
+      }
+    },
+    "shadows": [
+      {
+        "name": "edge",
+        "value": "inset 0 0 0 1px rgba(255, 255, 255, .08)",
+        "purpose": "1px light edge that separates mounted hardware (indicator, screen, board, monitor bezel and label) from the black hall; layered before the drop shadow."
+      },
+      {
+        "name": "housing",
+        "value": "0 28px 50px -24px rgba(0, 0, 0, .85)",
+        "purpose": "Board and big-screen housings; on the black hall it reads as weight, the edge carries the outline."
+      },
+      {
+        "name": "strip",
+        "value": "0 14px 30px -16px rgba(0, 0, 0, .7)",
+        "purpose": "Now Boarding indicator strip."
+      },
+      {
+        "name": "monitor-rest",
+        "value": "0 14px 28px -16px rgba(0, 0, 0, .6)",
+        "purpose": "Monitor bezel at rest."
+      },
+      {
+        "name": "monitor-lift",
+        "value": "0 22px 34px -18px rgba(0, 0, 0, .7)",
+        "purpose": "Monitor bezel on hover/focus, with a 4px lift."
+      },
+      {
+        "name": "sign",
+        "value": "inset 0 0 0 3px #060606, inset 0 0 0 5px #fff, 0 10px 22px -10px rgba(0, 0, 0, .6)",
+        "purpose": "Black enamel sign plate: white keyline plus a short drop."
+      },
+      {
+        "name": "chip",
+        "value": "0 6px 16px -6px rgba(0, 0, 0, .6)",
+        "purpose": "Open full view chip over the big screen."
+      },
+      {
+        "name": "viewer-frame",
+        "value": "0 0 0 10px #141414, 0 30px 60px -24px rgba(0, 0, 0, .9)",
+        "purpose": "Housing Black bezel around the full-screen preview (6px ring on mobile)."
+      },
+      {
+        "name": "modal",
+        "value": "0 40px 80px -30px rgba(0, 0, 0, .9)",
+        "purpose": "Prompt card over the rgba(0, 0, 0, .78) black scrim."
+      },
+      {
+        "name": "flap-highlight",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, .06)",
+        "purpose": "Faint top edge on each flap cell."
+      },
+      {
+        "name": "lamp",
+        "value": "inset 0 -2px 3px rgba(0, 0, 0, .5)",
+        "purpose": "Recessed row lamp; rgba(150, 100, 0, .5) when lit."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #ffc61a; outline-offset: 3px",
+        "purpose": "Global :focus-visible treatment."
+      }
+    ],
+    "motion": [
+      {
+        "name": "flip-leaf",
+        "value": "28ms ease-in (upper leaf, rotateX 0 to -90deg, brightness 1 to .45) then 28ms ease-out (lower leaf, rotateX 90deg to 0, brightness 1.6 to 1)",
+        "purpose": "One split-flap flip; 56ms total."
+      },
+      {
+        "name": "flip-scramble",
+        "value": "2-6 random A-Z/0-9 characters, 62ms apart, before the target",
+        "purpose": "Mechanical clatter when a cell changes."
+      },
+      {
+        "name": "flip-stagger-cell",
+        "value": "22ms",
+        "purpose": "Start offset between cells in one flap run."
+      },
+      {
+        "name": "flip-stagger-row",
+        "value": "250ms + 45ms per row",
+        "purpose": "Board build cascade on load."
+      },
+      {
+        "name": "departure-dwell",
+        "value": "12000ms",
+        "purpose": "Time each design boards before the cycle advances; shown as the progress line."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Lifts, slides, plate press and viewer width changes."
+      },
+      {
+        "name": "state",
+        "value": ".15s-.18s ease",
+        "purpose": "Colour and background changes on plates, rows, toggles."
+      },
+      {
+        "name": "lift",
+        "value": ".35s cubic-bezier(.16, 1, .3, 1), translateY(-4px)",
+        "purpose": "Monitor hover/focus."
+      },
+      {
+        "name": "chip-rise",
+        "value": "opacity .2s ease, transform .3s cubic-bezier(.16, 1, .3, 1) from translateY(6px)",
+        "purpose": "Open full view chip on the big screen."
+      },
+      {
+        "name": "viewer-width",
+        "value": "width .45s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Device-width switch in the viewer."
+      },
+      {
+        "name": "curtain",
+        "value": "opacity .28s ease out, .12s in",
+        "purpose": "Waiting curtain over the big screen while a design loads."
+      },
+      {
+        "name": "monitor-fade",
+        "value": "opacity .4s ease",
+        "purpose": "Live iframe appearing over its waiting tint."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation/transition none; flaps set directly; cycle starts held; scrolls jump",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1100px",
+        "purpose": "Concourse becomes one column; board lists rows in flow."
+      },
+      {
+        "name": "mobile",
+        "value": "760px",
+        "purpose": "Header reflows, monitors one per row, native-width big screen, viewer controls trimmed."
+      },
+      {
+        "name": "narrow-board",
+        "value": "560px",
+        "purpose": "Destination flaps drop from 20 to 13 cells (set in JS)."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Signal Plate",
+      "kind": "button",
+      "refersTo": "button-signal",
+      "description": "The one primary action in view: Open full view, New tab in the viewer, Copy prompt.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-plate ds-plate-signal\" type=\"button\">Open full view</button></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-stage{background:var(--hall);padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;} .ds-plate{--pl-bg:transparent;--pl-fg:#fff;--pl-line:rgba(255,255,255,.85);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:6px;cursor:pointer;background:var(--pl-bg);color:var(--pl-fg);text-decoration:none;white-space:nowrap;font:800 .82rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 2px var(--pl-line);transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s var(--ease-out);} .ds-plate:active{transform:translateY(1px);} .ds-plate:focus-visible{outline:3px solid var(--signal);outline-offset:3px;} .ds-plate-signal{--pl-bg:var(--signal);--pl-fg:var(--housing);--pl-line:var(--signal);} .ds-plate-signal:hover{--pl-bg:#ffd54d;--pl-line:#ffd54d;}"
+    },
+    {
+      "name": "Line Plate",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary plate on the black hall: white keyline, turns over to white with Housing Black text on hover.",
+      "html": "<div class=\"ds-stage\"><a class=\"ds-plate\" href=\"#\">Created by eloi.in</a><button class=\"ds-plate\" type=\"button\">New tab <svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M8 16 17 7M9 7h8v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"/></svg></button></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-stage{background:var(--hall);padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;} .ds-plate{--pl-bg:transparent;--pl-fg:#fff;--pl-line:rgba(255,255,255,.85);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:6px;cursor:pointer;background:var(--pl-bg);color:var(--pl-fg);text-decoration:none;white-space:nowrap;font:800 .82rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 2px var(--pl-line);transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s var(--ease-out);} .ds-plate:active{transform:translateY(1px);} .ds-plate:focus-visible{outline:3px solid var(--signal);outline-offset:3px;} .ds-plate:hover{--pl-bg:#fff;--pl-fg:var(--housing);--pl-line:#fff;}"
+    },
+    {
+      "name": "Line Plate (dark)",
+      "kind": "button",
+      "refersTo": "button-line-dark",
+      "description": "Secondary and icon plates on black hardware, e.g. the viewer bar.",
+      "html": "<div class=\"ds-stage-dark\"><button class=\"ds-plate ds-plate-dark\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M19 12H5m6-6-6 6 6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"/></svg>Departures</button><button class=\"ds-plate ds-plate-dark ds-plate-icon\" type=\"button\" aria-label=\"Next design\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"m9 5 7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"square\"/></svg></button></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-stage-dark{background:var(--housing);padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;} .ds-plate{--pl-bg:transparent;--pl-fg:#fff;--pl-line:rgba(255,255,255,.85);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:6px;cursor:pointer;background:var(--pl-bg);color:var(--pl-fg);text-decoration:none;white-space:nowrap;font:800 .82rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 0 0 2px var(--pl-line);transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s var(--ease-out);} .ds-plate:active{transform:translateY(1px);} .ds-plate:focus-visible{outline:3px solid var(--signal);outline-offset:3px;} .ds-plate-dark{--pl-line:rgba(242,240,232,.5);--pl-fg:var(--paper);} .ds-plate-dark:hover{--pl-bg:var(--paper);--pl-fg:var(--housing);--pl-line:var(--paper);} .ds-plate-icon{padding:0;width:40px;}"
+    },
+    {
+      "name": "Enamel Sign Plate",
+      "kind": "custom",
+      "refersTo": "sign-plate",
+      "description": "Brand mark and section names: black enamel, inset white keyline, white heavy caps.",
+      "html": "<div class=\"ds-stage\"><span class=\"ds-sign\">AI Designs</span><span class=\"ds-sign ds-sign-sm\">All platforms</span></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-stage{background:var(--hall);padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;} .ds-sign{display:inline-flex;align-items:center;padding:.42em .8em .32em;background:var(--hall);color:#fff;border-radius:7px;font-family:var(--sans);font-weight:900;font-size:1.32rem;line-height:1;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 0 0 3px var(--hall),inset 0 0 0 5px #fff,0 10px 22px -10px rgba(0,0,0,.6);} .ds-sign-sm{font-size:1.02rem;}"
+    },
+    {
+      "name": "Split-Flap Cells",
+      "kind": "custom",
+      "refersTo": "flap-cell",
+      "description": "Signature: one fixed mono cell per character, upper and lower flap split by a hinge line; boarding number cells turn solid yellow.",
+      "html": "<div class=\"ds-stage-dark\"><span class=\"ds-flaps ds-boarding\" aria-hidden=\"true\"><span class=\"c\"><span>0</span></span><span class=\"c\"><span>1</span></span></span><span class=\"ds-flaps\" aria-hidden=\"true\"><span class=\"c\"><span>C</span></span><span class=\"c\"><span>R</span></span><span class=\"c\"><span>O</span></span><span class=\"c\"><span>S</span></span><span class=\"c\"><span>T</span></span><span class=\"c\"><span>A</span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span></span><span class=\"ds-flaps ds-dim\" aria-hidden=\"true\"><span class=\"c\"><span>P</span></span><span class=\"c\"><span>A</span></span><span class=\"c\"><span>G</span></span><span class=\"c\"><span>E</span></span></span></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-stage-dark{background:var(--housing);padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;} .ds-flaps{display:inline-flex;gap:2px;font-size:20px;} .ds-flaps .c{display:inline-grid;place-items:center;width:1.05em;height:1.5em;font-family:var(--mono);font-weight:700;color:var(--paper);line-height:1;text-transform:uppercase;border-radius:2px;background:linear-gradient(var(--flap) 0 calc(50% - .5px),var(--hinge) calc(50% - .5px) calc(50% + .5px),var(--flap-lo) calc(50% + .5px));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);} .ds-flaps .c>span{padding-top:.08em;} .ds-boarding .c{background:var(--signal);color:var(--housing);} .ds-dim .c{color:var(--paper-dim);}"
+    },
+    {
+      "name": "Now Boarding Strip",
+      "kind": "custom",
+      "refersTo": "indicator-label",
+      "description": "Black strip with the yellow Now Boarding label, yellow number figures and destination flaps.",
+      "html": "<div class=\"ds-indicator\"><span class=\"ds-ind-label\">Now boarding</span><span class=\"ds-flaps ds-no\" aria-hidden=\"true\"><span class=\"c\"><span>0</span></span><span class=\"c\"><span>1</span></span></span><span class=\"ds-flaps\" aria-hidden=\"true\"><span class=\"c\"><span>C</span></span><span class=\"c\"><span>R</span></span><span class=\"c\"><span>O</span></span><span class=\"c\"><span>S</span></span><span class=\"c\"><span>T</span></span><span class=\"c\"><span>A</span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span></span></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-flaps{display:inline-flex;gap:2px;font-size:20px;} .ds-flaps .c{display:inline-grid;place-items:center;width:1.05em;height:1.5em;font-family:var(--mono);font-weight:700;color:var(--paper);line-height:1;text-transform:uppercase;border-radius:2px;background:linear-gradient(var(--flap) 0 calc(50% - .5px),var(--hinge) calc(50% - .5px) calc(50% + .5px),var(--flap-lo) calc(50% + .5px));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);} .ds-flaps .c>span{padding-top:.08em;} .ds-indicator{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--housing);border-radius:8px;box-shadow:var(--edge),0 14px 30px -16px rgba(0,0,0,.7);} .ds-indicator .ds-flaps{gap:3px;} .ds-ind-label{flex:none;padding:7px 10px 5px;border-radius:4px;background:var(--signal);color:var(--housing);font:900 .74rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;} .ds-no .c{color:var(--signal);}"
+    },
+    {
+      "name": "Departure Row",
+      "kind": "card",
+      "refersTo": "board-row",
+      "description": "A board row: number, destination with via line and tint chip, type code, lamp. Current row is lit.",
+      "html": "<div class=\"ds-board\"><button class=\"ds-row ds-current\" type=\"button\"><span class=\"ds-grid\"><span class=\"ds-flaps ds-num\" aria-hidden=\"true\"><span class=\"c\"><span>0</span></span><span class=\"c\"><span>1</span></span></span><span class=\"ds-dest\"><span class=\"ds-flaps\" aria-hidden=\"true\"><span class=\"c\"><span>C</span></span><span class=\"c\"><span>R</span></span><span class=\"c\"><span>O</span></span><span class=\"c\"><span>S</span></span><span class=\"c\"><span>T</span></span><span class=\"c\"><span>A</span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span></span><span class=\"ds-via\"><span class=\"ds-tint\" style=\"--t:#e0182d\"></span><span>Pie Shop</span></span></span><span class=\"ds-flaps ds-dim\" aria-hidden=\"true\"><span class=\"c\"><span>P</span></span><span class=\"c\"><span>A</span></span><span class=\"c\"><span>G</span></span><span class=\"c\"><span>E</span></span></span><span class=\"ds-lamp\"></span></span></button><button class=\"ds-row\" type=\"button\"><span class=\"ds-grid\"><span class=\"ds-flaps ds-num\" aria-hidden=\"true\"><span class=\"c\"><span>0</span></span><span class=\"c\"><span>2</span></span></span><span class=\"ds-dest\"><span class=\"ds-flaps\" aria-hidden=\"true\"><span class=\"c\"><span>S</span></span><span class=\"c\"><span>O</span></span><span class=\"c\"><span>L</span></span><span class=\"c\"><span>E</span></span><span class=\"c\"><span>N</span></span><span class=\"c\"><span>E</span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span><span class=\"c\"><span></span></span></span><span class=\"ds-via\"><span class=\"ds-tint\" style=\"--t:#efe6d6\"></span><span>Wardrobe</span></span></span><span class=\"ds-flaps ds-dim\" aria-hidden=\"true\"><span class=\"c\"><span>P</span></span><span class=\"c\"><span>A</span></span><span class=\"c\"><span>G</span></span><span class=\"c\"><span>E</span></span></span><span class=\"ds-lamp\"></span></span></button></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-flaps{display:inline-flex;gap:2px;font-size:20px;} .ds-flaps .c{display:inline-grid;place-items:center;width:1.05em;height:1.5em;font-family:var(--mono);font-weight:700;color:var(--paper);line-height:1;text-transform:uppercase;border-radius:2px;background:linear-gradient(var(--flap) 0 calc(50% - .5px),var(--hinge) calc(50% - .5px) calc(50% + .5px),var(--flap-lo) calc(50% + .5px));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);} .ds-flaps .c>span{padding-top:.08em;} .ds-board{background:var(--housing);border-radius:10px;padding:10px;width:440px;box-shadow:var(--edge),0 28px 50px -24px rgba(0,0,0,.85);} .ds-board .ds-flaps{font-size:15px;} .ds-row{display:block;width:100%;padding:9px 8px 8px;border:0;border-radius:6px;cursor:pointer;background:none;color:inherit;text-align:left;font:inherit;transition:background-color .15s ease;} .ds-row:hover{background:#262622;} .ds-row:hover .ds-num .c{color:var(--signal);} .ds-row:focus-visible{outline:3px solid var(--signal);outline-offset:3px;} .ds-grid{display:grid;grid-template-columns:auto minmax(0,1fr) auto 14px;column-gap:14px;align-items:center;} .ds-dest{display:flex;flex-direction:column;gap:5px;min-width:0;} .ds-via{display:flex;align-items:center;gap:7px;font:400 .8rem/1.2 var(--sans);color:var(--paper-dim);} .ds-tint{width:10px;height:10px;border-radius:2px;background:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);} .ds-dim .c{color:var(--paper-dim);} .ds-lamp{width:12px;height:12px;border-radius:50%;background:var(--lamp-off);box-shadow:inset 0 -2px 3px rgba(0,0,0,.5);} .ds-current{background:#1f1d16;} .ds-current .ds-num .c{background:var(--signal);color:var(--housing);} .ds-current .ds-via{color:var(--paper);} .ds-current .ds-lamp{background:var(--signal);box-shadow:inset 0 -2px 3px rgba(150,100,0,.5);}"
+    },
+    {
+      "name": "Platform Monitor",
+      "kind": "card",
+      "refersTo": "monitor-label",
+      "description": "A live design in a black bezel on a plinth label; lifts 4px on hover or focus.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-monitor\" type=\"button\"><span class=\"ds-bezel\"><span class=\"ds-glass\" style=\"--t:#e0182d\"><span>CROSTA</span></span></span><span class=\"ds-label\"><span class=\"ds-flaps\" aria-hidden=\"true\"><span class=\"c\"><span>0</span></span><span class=\"c\"><span>1</span></span></span><span class=\"ds-mname\">Crosta — Pie Shop</span><span class=\"ds-mtype\">Page</span></span></button></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-stage{background:var(--hall);padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;} .ds-flaps{display:inline-flex;gap:2px;font-size:20px;} .ds-flaps .c{display:inline-grid;place-items:center;width:1.05em;height:1.5em;font-family:var(--mono);font-weight:700;color:var(--paper);line-height:1;text-transform:uppercase;border-radius:2px;background:linear-gradient(var(--flap) 0 calc(50% - .5px),var(--hinge) calc(50% - .5px) calc(50% + .5px),var(--flap-lo) calc(50% + .5px));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);} .ds-flaps .c>span{padding-top:.08em;} .ds-monitor{display:block;width:320px;padding:0;border:0;cursor:pointer;background:none;text-align:left;font:inherit;} .ds-bezel{display:block;padding:9px;background:var(--housing);border-radius:8px 8px 0 0;box-shadow:var(--edge),0 14px 28px -16px rgba(0,0,0,.6);transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out);} .ds-glass{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;border-radius:3px;background:var(--t);color:#f2f0e8;font:900 1.6rem/1 var(--sans);letter-spacing:-.01em;} .ds-label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px 11px;background:#1a1a19;border-radius:0 0 8px 8px;box-shadow:var(--edge);border-top:1px solid #000;transition:transform .35s var(--ease-out);} .ds-label .ds-flaps{font-size:14px;} .ds-mname{font:800 1rem/1.2 var(--sans);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .ds-mtype{font:800 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim);} .ds-monitor:hover .ds-bezel,.ds-monitor:focus-visible .ds-bezel{transform:translateY(-4px);box-shadow:var(--edge),0 22px 34px -18px rgba(0,0,0,.7);} .ds-monitor:hover .ds-label,.ds-monitor:focus-visible .ds-label{transform:translateY(-4px);} .ds-monitor:hover .c,.ds-monitor:focus-visible .c{color:var(--signal);} .ds-monitor:focus-visible{outline:3px solid var(--signal);outline-offset:3px;}"
+    },
+    {
+      "name": "Device Switch",
+      "kind": "chip",
+      "refersTo": "segmented-active",
+      "description": "Segmented preview-width control in the viewer bar; active option is solid yellow.",
+      "html": "<div class=\"ds-stage-dark\"><div class=\"ds-seg\" role=\"group\" aria-label=\"Preview width\"><button type=\"button\" aria-pressed=\"true\">Desktop</button><button type=\"button\" aria-pressed=\"false\">Tablet</button><button type=\"button\" aria-pressed=\"false\">Mobile</button></div></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-stage-dark{background:var(--housing);padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;} .ds-seg{display:inline-flex;padding:3px;gap:2px;border-radius:7px;background:#262624;} .ds-seg button{height:34px;padding:0 12px;border:0;border-radius:5px;cursor:pointer;background:none;color:var(--paper-dim);font:800 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transition:background-color .15s ease,color .15s ease;} .ds-seg button:hover{color:#fff;} .ds-seg button[aria-pressed=\"true\"]{background:var(--signal);color:var(--housing);} .ds-seg button:focus-visible{outline:3px solid var(--signal);outline-offset:3px;}"
+    },
+    {
+      "name": "Hold Toggle and Departure Line",
+      "kind": "custom",
+      "refersTo": "hold-toggle",
+      "description": "Pauses the 12s departure cycle; the yellow progress line turns 50% white when held.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-next\"><button class=\"ds-hold\" type=\"button\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M7 5h3.5v14H7zM13.5 5H17v14h-3.5z\" fill=\"currentColor\"/></svg>Hold</button><span class=\"ds-next-text\">Next <strong>Light / Dark Mode Switch</strong></span><span class=\"ds-track\"><span class=\"ds-fill\"></span></span></div></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-stage{background:var(--hall);padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;} .ds-next{display:grid;grid-template-columns:auto auto;align-items:center;gap:10px 12px;justify-items:start;} .ds-hold{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 10px;cursor:pointer;border:0;border-radius:5px;background:rgba(255,255,255,.12);color:#fff;font:800 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transition:background-color .18s ease;} .ds-hold:hover{background:rgba(255,255,255,.22);} .ds-hold:focus-visible{outline:3px solid var(--signal);outline-offset:3px;} .ds-next-text{font:400 .86rem/1.5 var(--sans);color:var(--hall-ink);white-space:nowrap;} .ds-next-text strong{color:#fff;font-weight:800;letter-spacing:.02em;text-transform:uppercase;} .ds-track{grid-column:1/-1;width:100%;height:4px;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden;} .ds-fill{display:block;height:100%;width:40%;background:var(--signal);}"
+    },
+    {
+      "name": "Prompt Field",
+      "kind": "input",
+      "refersTo": "prompt-field",
+      "description": "The read-only recreate prompt: a dark mono well inside the black prompt card.",
+      "html": "<div class=\"ds-stage-dark\"><textarea class=\"ds-prompt\" readonly aria-label=\"Recreate prompt\">Build a scroll-driven pie shop page…</textarea></div>",
+      "css": ":root{--hall:#060606;--hall-deep:#0c0c0c;--hall-ink:#a9a69c;--housing:#141414;--edge:inset 0 0 0 1px rgba(255,255,255,.08);--flap:#242424;--flap-lo:#1b1b1b;--hinge:#070707;--paper:#f2f0e8;--paper-dim:#b8b5ab;--signal:#ffc61a;--lamp-off:#3a3a36;--sans:\"Overpass\",\"Helvetica Neue\",Arial,sans-serif;--mono:\"Overpass Mono\",ui-monospace,Menlo,monospace;--ease-out:cubic-bezier(.16,1,.3,1);} .ds-stage-dark{background:var(--housing);padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;} .ds-prompt{width:420px;min-height:120px;resize:vertical;padding:14px;border:0;border-radius:6px;background:#1d1d1c;color:var(--paper);font:13px/1.55 var(--mono);box-shadow:inset 0 0 0 1px #33332f;} .ds-prompt:focus-visible{outline:3px solid var(--signal);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departures Hall",
+    "overview": "The gallery is a European station hall at night. The ground is near-black and the furniture is black hardware one step lighter, picked out by a thin light edge: a Solari split-flap departures board, a bezelled big screen where one design boards and runs live, and a wall of platform monitors. Everything that is not a design behaves like station hardware. Signage is black enamel plates with a white keyline and heavy white caps; every listed fact (number, destination, type) sits in mechanical flap cells; status is lit in one signal yellow. The work inside the screens is colourful and varied; the frame around it is deliberately limited to black, off-white and yellow so the designs lead.\n\nDensity is that of a real board: compact, tabular, strictly gridded, readable at a glance. Motion is mechanical and short: flaps clatter through a few random characters before settling, panels slide straight, monitors lift a few pixels. Nothing floats, glows or bounces. Under reduced motion the flaps set instantly and the timed departure cycle starts held.\n\nThe hall is flat black plus physical objects. Hardware separates from the ground by a one-step lift in value and a 1px light edge, with soft black drop shadows beneath for weight, never by gradients or glassy effects. The only gradient in the system is the hinge split across a flap cell.",
+    "keyCharacteristics": [
+      "Near-black hall ground, hardware housings one step lighter with a 1px light edge, off-white flap lettering, one signal yellow.",
+      "One type family in two cuts: Overpass for signage and copy, Overpass Mono for every flap cell.",
+      "Split-flap cells as the universal carrier for indexed data (numbers, destinations, type codes).",
+      "Black enamel sign plates with an inset white keyline for section names and the brand.",
+      "Only the boarding item is lit: yellow lamp, yellow number cells, yellow progress line.",
+      "Each design keeps its own tint, shown only as a small chip and as its waiting-screen ground.",
+      "Mechanical motion: flips of a few dozen milliseconds, straight slides, no glow."
+    ],
+    "rules": [
+      {
+        "name": "The One Lamp Rule",
+        "body": "Signal yellow marks only what is boarding, active, focused or the primary action. If a yellow element does not answer \"what is live or what do I press now\", it is not yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Blacks Rule",
+        "body": "The hall and its hardware are both black, one step apart: Hall Black is the wall, Housing Black is equipment mounted on it, and the step is only legible because mounted hardware carries the 1px light edge (see Elevation & Depth). Never set hardware at the hall's value or drop its edge. Secondary copy takes the ink of its surface: Hall Ink on the hall, Dim Paper on hardware.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tint Chip Rule",
+        "body": "A design's own colour appears only as its 10px tint chip on the board and as the ground of its waiting screen (with ink chosen for contrast). Design tints never colour the hall, the housings or the plates.",
+        "section": "colors"
+      },
+      {
+        "name": "The Strict Grid Rule",
+        "body": "Indexed data on the board is set in flap cells: one character per fixed cell, Overpass Mono 700, uppercase, with a 2–3px gap. Long destinations drop whole words to fit the cell count (20 cells, 13 on narrow boards); they never shrink cells, wrap or ellipsize inside the flaps.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Overpass and Overpass Mono are the only faces. Hierarchy comes from weight (400 to 900), caps and tracking, not from a second family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heavy Hardware Rule",
+        "body": "Shadows are black, soft and offset downward with a negative spread; they say \"a heavy object mounted on the wall\". No coloured shadows, no glows, no hard offset shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Light Edge Rule",
+        "body": "On a black hall a shadow cannot carry an outline, so the 1px light edge does: every piece of mounted hardware gets it, at 8% white and never brighter. It is a hairline, not a border, a glow or a highlight.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set the hall on Hall Black (#060606) and put every piece of hardware in Housing Black (#141414) with the 1px light edge and the Housing drop shadow.",
+      "**Do** carry numbers, destinations and type codes in split-flap cells in Overpass Mono 700 caps, fitting long names by dropping whole words.",
+      "**Do** reserve Signal Yellow (#ffc61a) for the boarding item, the one primary plate in view, the active option, progress and focus.",
+      "**Do** name sections with an enamel sign plate (Hall Black, inset white keyline, white 900 caps).",
+      "**Do** show designs live in their real pages, rendered at 1280×800 and scaled, inside a black bezel.",
+      "**Do** keep motion mechanical and short (28ms flip leaves, 0.15–0.35s state changes, straight 4–6px slides), and turn flips and auto-cycling off under reduced motion.",
+      "**Do** pair ink with its surface: white or Hall Ink on the hall, Flap Paper or Dim Paper on hardware, Housing Black on yellow and on a white plate.",
+      "**Do** separate full-bleed bands on the hall with a 1px Rule line (#1f1f1e), and joins inside hardware with Seam black."
+    ],
+    "donts": [
+      "**Don't** add a second typeface family or set flap cells in the proportional Overpass.",
+      "**Don't** use yellow decoratively, and don't light more than one row as boarding.",
+      "**Don't** let a design's tint colour the hall, housings or plates; it lives only in its chip and its waiting screen.",
+      "**Don't** use glows, coloured shadows, hard offset shadows, floating or bouncing motion.",
+      "**Don't** mount hardware on the hall without its 1px light edge, or brighten that edge past 8% white; on black, a drop shadow alone does not separate it.",
+      "**Don't** add gradients; the hinge split inside a flap cell is the only one.",
+      "**Don't** round anything into a pill; radii stay between 2px and 10px, with circles only for lamps and the clock.",
+      "**Don't** shrink, wrap or ellipsize text inside flap cells."
+    ]
+  }
+}

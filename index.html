@@ -3,72 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Designs — A curated gallery</title>
-  <meta name="description" content="A curated gallery of AI-generated SPA, page and sample code designs.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
+  <title>AI Designs — Departures</title>
+  <meta name="description" content="A gallery of live, interactive web designs made with AI and directed by eloi.in.">
+  <meta name="theme-color" content="#060606">
+  <link rel="preload" href="assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css?v=departures-3">
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+  <a class="skip" href="#board">Skip to the departures board</a>
 
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./" aria-label="AI Designs home"><span class="brand-mark"></span>AI Designs</a>
-      <span class="header-count" id="header-count"></span>
+  <header class="hall-top">
+    <a class="sign" href="./" aria-label="AI Designs, home">
+      <span class="sign-plate">AI Designs</span>
+    </a>
+    <p class="imperative" id="imperative">Live designs. Pick a departure and it runs here.</p>
+    <div class="hall-right">
+      <svg class="clock" id="clock" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" class="clock-rim"/>
+        <circle cx="50" cy="50" r="44" class="clock-face"/>
+        <g class="clock-ticks" id="clock-ticks"></g>
+        <line id="hand-h" x1="50" y1="56" x2="50" y2="26" class="hand hand-h"/>
+        <line id="hand-m" x1="50" y1="58" x2="50" y2="14" class="hand hand-m"/>
+        <line id="hand-s" x1="50" y1="62" x2="50" y2="12" class="hand hand-s"/>
+        <circle cx="50" cy="50" r="2.6" class="clock-pin"/>
+      </svg>
+      <a class="plate plate-line" href="https://eloi.in/" target="_blank" rel="noopener">Created by eloi.in</a>
     </div>
   </header>
 
-  <section class="hero container">
-    <p class="eyebrow">Curated collection</p>
-    <h1>Interfaces, <em>imagined</em><br>by machines.</h1>
-    <p class="lede">Single-page apps, full page layouts and sample code &mdash; each one a living design you can explore, resize and open on its own.</p>
-    <div class="stats" id="stats"></div>
-  </section>
+  <main class="concourse">
+    <section class="platform" id="platform" aria-labelledby="now-title">
+      <div class="indicator">
+        <span class="indicator-label" id="now-title">Now boarding</span>
+        <span class="flaps flaps-no" id="now-no" aria-hidden="true"></span>
+        <span class="flaps flaps-dest" id="now-dest" aria-hidden="true"></span>
+        <span class="sr-only" id="now-name"></span>
+        <span class="sr-only" id="now-live" aria-live="polite"></span>
+      </div>
 
-  <main class="container">
-    <div class="toolbar">
-      <div id="filters" class="filters" role="group" aria-label="Filter by type"></div>
-      <label class="search">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="Search designs" aria-label="Search designs">
-        <kbd>/</kbd>
-      </label>
-    </div>
-    <div id="grid" class="grid"></div>
-    <p id="empty" class="empty" hidden>No designs match your search.</p>
+      <button class="screen" id="screen" type="button" aria-label="Open the design that is boarding in full view">
+        <span class="screen-glass">
+          <iframe id="screen-frame" title="Live preview of the boarding design" tabindex="-1" scrolling="no"></iframe>
+          <span class="screen-curtain wait" id="screen-curtain" aria-hidden="true"><span class="wait-label">Boarding</span><span class="wait-name"></span></span>
+          <span class="screen-chip">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            Open full view
+          </span>
+        </span>
+      </button>
+
+      <div class="platform-foot">
+        <div class="platform-copy">
+          <p class="platform-via" id="now-via"></p>
+          <div class="platform-actions">
+            <button class="plate plate-signal" id="board-btn" type="button">Open full view</button>
+            <a class="plate plate-line plate-dark" id="newtab-btn" target="_blank" rel="noopener">New tab
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="next" id="next">
+          <button class="hold" id="hold" type="button" aria-pressed="false">
+            <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+            <span id="hold-label">Hold</span>
+          </button>
+          <span class="next-text">Next <strong id="next-name"></strong></span>
+          <span class="next-track" aria-hidden="true"><span class="next-fill" id="next-fill"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="board" id="board" aria-labelledby="board-title" tabindex="-1">
+      <div class="board-head">
+        <h1 class="board-title" id="board-title">Departures</h1>
+        <div class="board-cols" aria-hidden="true">
+          <span class="col-no">No.</span>
+          <span class="col-dest">Destination</span>
+          <span class="col-type">Type</span>
+        </div>
+      </div>
+      <ol class="rows" id="rows"></ol>
+    </section>
   </main>
 
-  <footer class="site-footer container">
-    <div class="footer-brand">
-      <span class="footer-brand-name">AI Designs</span>
-      <span class="footer-tagline">A curated gallery of machine-made interfaces.</span>
+  <section class="wall" aria-labelledby="wall-title">
+    <div class="wall-head">
+      <h2 class="wall-title" id="wall-title"><span class="sign-plate sign-plate-sm">All platforms</span></h2>
+      <p class="wall-line">Every design running live, side by side. Open any one full screen.</p>
     </div>
-    <span class="footer-hint">Add a folder to <code>designs/</code> and it appears here.</span>
-    <a class="footer-credit" href="https://eloi.in/" target="_blank" rel="noopener">Created by <strong>eloi.in</strong></a>
+    <ol class="monitors" id="monitors"></ol>
+  </section>
+
+  <footer class="hall-foot">
+    <span class="sign-plate sign-plate-sm">AI Designs</span>
+    <p class="foot-line">Interactive web designs made with AI, directed and curated by eloi.in.</p>
+    <a class="plate plate-line" href="https://eloi.in/" target="_blank" rel="noopener">Created by eloi.in</a>
   </footer>
 
   <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
     <div class="viewer-bar">
-      <button id="viewer-close" class="btn" type="button">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-        Gallery
+      <button id="viewer-close" class="plate plate-line plate-dark" type="button">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+        Departures
       </button>
       <div class="viewer-meta">
-        <span id="viewer-type" class="tag"></span>
-        <strong id="viewer-title"></strong>
+        <span class="flaps flaps-no flaps-sm" id="viewer-no" aria-hidden="true"></span>
+        <strong id="viewer-title" class="viewer-title"></strong>
+        <span id="viewer-type" class="viewer-type"></span>
       </div>
-      <div class="segmented" id="devices" role="group" aria-label="Preview size">
-        <button type="button" data-width="100%" class="on">Desktop</button>
-        <button type="button" data-width="820px">Tablet</button>
-        <button type="button" data-width="390px">Mobile</button>
+      <div class="segmented" id="devices" role="group" aria-label="Preview width">
+        <button type="button" data-width="100%" aria-pressed="true">Desktop</button>
+        <button type="button" data-width="820px" aria-pressed="false">Tablet</button>
+        <button type="button" data-width="390px" aria-pressed="false">Mobile</button>
       </div>
       <div class="viewer-nav">
-        <button id="viewer-prompt" class="btn" type="button">Recreate with LLM</button>
-        <button id="viewer-prev" class="btn icon" type="button" aria-label="Previous design">&larr;</button>
-        <button id="viewer-next" class="btn icon" type="button" aria-label="Next design">&rarr;</button>
-        <a id="viewer-open" class="btn" target="_blank" rel="noopener">Open &nearr;</a>
+        <button id="viewer-prompt" class="plate plate-line plate-dark" type="button">Recreate prompt</button>
+        <button id="viewer-prev" class="plate plate-line plate-dark plate-icon" type="button" aria-label="Previous design">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+        </button>
+        <button id="viewer-next" class="plate plate-line plate-dark plate-icon" type="button" aria-label="Next design">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+        </button>
+        <a id="viewer-open" class="plate plate-signal" target="_blank" rel="noopener">New tab
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 16 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+        </a>
       </div>
     </div>
     <div class="viewer-stage"><iframe id="viewer-frame" title="Design preview"></iframe></div>
@@ -77,19 +137,21 @@
   <div id="prompt-modal" class="prompt-modal" hidden role="dialog" aria-modal="true" aria-labelledby="prompt-title">
     <div class="prompt-card">
       <div class="prompt-head">
-        <strong id="prompt-title">Recreate this design</strong>
-        <button id="prompt-close" class="btn icon" type="button" aria-label="Close">&times;</button>
+        <h2 id="prompt-title">Recreate this design</h2>
+        <button id="prompt-close" class="plate plate-line plate-dark plate-icon" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+        </button>
       </div>
-      <p class="prompt-hint">Paste this into your favourite LLM (ChatGPT, Claude, Gemini, etc.) to recreate this design from scratch.</p>
-      <textarea id="prompt-text" class="prompt-text" readonly></textarea>
+      <p class="prompt-hint">Paste this into an LLM such as Claude, ChatGPT or Gemini to rebuild the design from scratch.</p>
+      <textarea id="prompt-text" class="prompt-text" readonly aria-label="Recreate prompt"></textarea>
       <div class="prompt-actions">
-        <button id="prompt-copy" class="btn" type="button">Copy prompt</button>
-        <span id="prompt-copied" class="prompt-copied" hidden>Copied!</span>
+        <button id="prompt-copy" class="plate plate-signal" type="button">Copy prompt</button>
+        <span id="prompt-copied" class="prompt-copied" role="status"></span>
       </div>
     </div>
   </div>
 
-  <script src="designs/manifest.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="designs/manifest.js?v=departures-3"></script>
+  <script src="assets/app.js?v=departures-3"></script>
 </body>
 </html>
