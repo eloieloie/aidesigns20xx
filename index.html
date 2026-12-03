@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#060606">
   <link rel="preload" href="assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/overpass-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=departures-3">
+  <link rel="stylesheet" href="assets/styles.css?v=departures-5">
 </head>
 <body>
   <a class="skip" href="#board">Skip to the departures board</a>
@@ -44,7 +44,7 @@
 
       <button class="screen" id="screen" type="button" aria-label="Open the design that is boarding in full view">
         <span class="screen-glass">
-          <iframe id="screen-frame" title="Live preview of the boarding design" tabindex="-1" scrolling="no"></iframe>
+          <img id="screen-gif" alt="" decoding="async">
           <span class="screen-curtain wait" id="screen-curtain" aria-hidden="true"><span class="wait-label">Boarding</span><span class="wait-name"></span></span>
           <span class="screen-chip">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
@@ -112,6 +112,7 @@
         <span class="flaps flaps-no flaps-sm" id="viewer-no" aria-hidden="true"></span>
         <strong id="viewer-title" class="viewer-title"></strong>
         <span id="viewer-type" class="viewer-type"></span>
+        <span id="viewer-tags" class="viewer-tags"></span>
       </div>
       <div class="segmented" id="devices" role="group" aria-label="Preview width">
         <button type="button" data-width="100%" aria-pressed="true">Desktop</button>
@@ -151,7 +152,7 @@
     </div>
   </div>
 
-  <script src="designs/manifest.js?v=departures-3"></script>
-  <script src="assets/app.js?v=departures-3"></script>
+  <script src="designs/manifest.js?v=departures-5"></script>
+  <script src="assets/app.js?v=departures-5"></script>
 </body>
 </html>

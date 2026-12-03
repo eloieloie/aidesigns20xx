@@ -1,0 +1,4 @@
+meez-prompts/
+
+# Local copies of the meez.design media (~281 MB), kept as a backup. Not committed: the designs load these files from meez.design.
+designs/*/media/

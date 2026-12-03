@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" class="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161616">
+<title>Orbit — Secure system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- The original Orbit Sans / Orbit Display faces are not public: Instrument Serif stands in for the display face -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=block" rel="stylesheet">
+<style>
+:root {
+  --ink: #ffffff; --surface: #161616;
+  --orb-reveal: cubic-bezier(.16, 1, .3, 1);
+  --orb-soft: cubic-bezier(.25, .8, .28, 1);
+  --sans: "Orbit Sans", Arial, Helvetica, sans-serif;
+  --display: "Orbit Display", "Instrument Serif", "Times New Roman", Times, serif;
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #161616; }
+body { font-family: var(--sans); color: #fff; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+.viewport { position: fixed; inset: 0; background: #161616; }
+.stage { position: absolute; inset: 0; contain: strict; isolation: isolate; overflow: hidden; }
+
+.brand { position: absolute; z-index: 4; top: 2.141745dvh; left: 3.854167vw; width: clamp(34px, min(3.4375vw, 5.2dvh), 66px); display: block; }
+.brand-mark { display: block; width: 100%; height: auto; }
+.brand-mark path { stroke: #fff; stroke-width: 5px; stroke-linecap: square; fill: none; }
+
+.primary-nav { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.primary-nav ul { list-style: none; margin: 0; padding: 0; }
+.primary-nav li { position: absolute; top: 3.426791dvh; transform-origin: left center; font-size: clamp(13px, min(1.302083vw, 2.05dvh), 25px); line-height: 1; }
+.primary-nav a { pointer-events: auto; display: inline-block; transition: opacity .25s; }
+.primary-nav a:hover { opacity: .65; }
+.primary-nav li:nth-child(1) { left: 10.104167vw; transform: scaleX(1.165); }
+.primary-nav li:nth-child(2) { left: 17.526042vw; transform: scaleX(1.052); }
+.primary-nav li:nth-child(3) { left: 27.578125vw; transform: scaleX(1.126); }
+.primary-nav li:nth-child(4) { left: 36.171875vw; transform: scaleX(1.168); }
+
+.pill {
+  position: absolute; z-index: 4; top: 2.336449dvh; right: 7.5vw; height: clamp(34px, 4.439252dvh, 57px);
+  display: inline-flex; align-items: center; padding: 0 1.6em; border-radius: 999px; background: #fff; color: #161616;
+  font-size: clamp(13px, min(1.302083vw, 2.05dvh), 25px); letter-spacing: 0.026923em; transition: transform .3s var(--orb-soft);
+}
+.pill:hover { transform: translateY(-2px); }
+
+.orbit-word { position: absolute; z-index: 1; top: 11.565421dvh; left: 4.348958vw; margin: 0; font-family: var(--display); font-weight: 400; font-size: min(27.8125vw, 55dvh); line-height: .86; letter-spacing: 0.033708em; white-space: nowrap; }
+.orbit-word__mask { display: block; }
+.orbit-word__inner { display: block; }
+.orbit-word__white { color: #fff; }
+.orbit-word__o { display: inline-block; transform: scaleX(1.0866); transform-origin: left center; margin-right: 0.042135em; }
+.orbit-word__pink { background: linear-gradient(180deg, #ffc5dc 0%, #fd86db 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.flower { position: absolute; z-index: 2; top: 14.749065dvh; left: 49.121328vw; height: 106.109034dvh; transform: translateX(-50%); pointer-events: none; }
+.flower__sizer { display: block; height: 100%; width: auto; visibility: hidden; }
+.flower__layer { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.flower__layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.flower__layer--top { -webkit-mask-image: linear-gradient(#0000, #0000); mask-image: linear-gradient(#0000, #0000); }
+
+.support-copy { position: absolute; z-index: 3; bottom: 4.361371dvh; margin: 0; color: #f7f7f7; font-size: clamp(14px, min(1.40625vw, 2.102804dvh), 27px); line-height: 1.15; transform-origin: left bottom; }
+.support-copy__inner { display: block; }
+.support-copy--left { left: 3.177083vw; transform: scaleX(1.073); }
+.support-copy--right { left: 78.28125vw; transform: scaleX(1.058); }
+
+/* Mobile chrome */
+.burger, .scrim, .sheet { display: none; }
+
+/* Entrance */
+@keyframes orb-word { from { transform: translateY(118%); } to { transform: translateY(0); } }
+@keyframes orb-subject { from { opacity: 0; transform: translateX(-50%) translateY(3.4dvh); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+@keyframes orb-corner { from { opacity: 0; transform: translateY(.9em); } to { opacity: 1; transform: none; } }
+@keyframes orb-quiet { from { opacity: 0; transform: translateY(-.4em); } to { opacity: 1; transform: none; } }
+@keyframes orb-dim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes orb-stage { from { opacity: 0; } to { opacity: 1; } }
+.anim .orbit-word__mask { overflow: hidden; padding: .06em .1em .14em; margin: -.06em -.1em -.14em; }
+.anim .brand { animation: orb-quiet 620ms var(--orb-soft) 100ms both; }
+.anim .primary-nav a { animation: orb-dim 550ms var(--orb-soft) both; }
+.anim .primary-nav li:nth-child(1) a { animation-delay: 180ms; }
+.anim .primary-nav li:nth-child(2) a { animation-delay: 225ms; }
+.anim .primary-nav li:nth-child(3) a { animation-delay: 270ms; }
+.anim .primary-nav li:nth-child(4) a { animation-delay: 315ms; }
+.anim .pill { animation: orb-quiet 620ms var(--orb-soft) 340ms both; }
+.anim .orbit-word__inner { animation: orb-word 1150ms var(--orb-reveal) 300ms both; }
+.anim .flower { animation: orb-subject 1150ms var(--orb-reveal) 660ms both; }
+.anim .support-copy__inner { animation: orb-corner 720ms var(--orb-soft) 980ms both; }
+
+@media (max-width: 1200px), (orientation: portrait) {
+  .orbit-word { left: 0; width: 100%; text-align: center; }
+}
+@media (max-width: 900px), (max-aspect-ratio: 4 / 5) {
+  .primary-nav, .pill { display: none; }
+  .burger {
+    display: grid; place-items: center; position: absolute; z-index: 12; top: 2dvh; right: 5vw;
+    width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; padding: 0;
+  }
+  .burger i { position: absolute; width: 18px; height: 2px; background: #161616; transition: transform .35s var(--orb-soft), opacity .2s; }
+  .burger i:nth-child(1) { transform: translateY(-4px); }
+  .burger i:nth-child(2) { transform: translateY(4px); }
+  .menu-open .burger i:nth-child(1) { transform: rotate(45deg); }
+  .menu-open .burger i:nth-child(2) { transform: rotate(-45deg); }
+  .scrim { display: block; position: absolute; inset: 0; z-index: 9; border: 0; background: rgb(0 0 0 / .45); opacity: 0; pointer-events: none; transition: opacity .35s var(--orb-soft); }
+  .sheet {
+    display: flex; flex-direction: column; gap: 6px; position: absolute; z-index: 10; top: 10px; left: 10px; right: 10px;
+    padding: 76px 22px 22px; border-radius: 22px; background: rgb(32 32 32 / .72);
+    backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    opacity: 0; transform: translateY(-14px); visibility: hidden; transition: opacity .35s var(--orb-soft), transform .45s var(--orb-soft), visibility .45s;
+  }
+  .sheet a { font-size: 28px; padding: 6px 0; letter-spacing: -.01em; }
+  .sheet .sheet-pill { margin-top: 12px; align-self: flex-start; background: #fff; color: #161616; border-radius: 999px; font-size: 16px; padding: 12px 22px; }
+  .menu-open .scrim { opacity: 1; pointer-events: auto; }
+  .menu-open .sheet { opacity: 1; transform: none; visibility: visible; }
+  .anim .burger { animation: orb-quiet 620ms var(--orb-soft) 120ms both; }
+  .anim .orbit-word__inner { animation-delay: 220ms; }
+  .anim .flower { animation-delay: 520ms; }
+  .anim .support-copy__inner { animation-delay: 820ms; }
+}
+@media (max-aspect-ratio: 4 / 5) {
+  .flower { top: auto; bottom: 16dvh; height: min(55dvh, 110vw); left: 50vw; }
+  .orbit-word { top: 12dvh; font-size: min(27.5vw, 18dvh); }
+  .support-copy { max-width: 42vw; transform: none; }
+  .support-copy--left { left: 5vw; }
+  .support-copy--right { left: auto; right: 5vw; text-align: right; }
+  .support-copy br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim * { animation: none !important; }
+  .anim .stage { animation: orb-stage 280ms ease both !important; }
+}
+</style>
+</head>
+<body>
+<main class="viewport">
+  <section class="stage" id="stage">
+    <a class="brand" href="#home" aria-label="Orbit home">
+      <svg class="brand-mark" viewBox="0 0 66 62" aria-hidden="true">
+        <path d="M33 1V61"/><path d="M3 31H63"/><path d="M11.8 9.8L54.2 52.2"/><path d="M54.2 9.8L11.8 52.2"/>
+      </svg>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="#contact">Secure system</a>
+
+    <h1 class="orbit-word" id="orbit-title" aria-label="Orbit">
+      <span class="orbit-word__mask">
+        <span class="orbit-word__inner">
+          <span class="orbit-word__white"><span class="orbit-word__o">O</span>R</span><span class="orbit-word__pink">BIT</span>
+        </span>
+      </span>
+    </h1>
+
+    <div class="flower" id="flower">
+      <img class="flower__sizer" crossorigin="anonymous" src="https://meez.design/web/media/ext/46c24ca63eb40187.png" alt="" aria-hidden="true">
+      <div class="flower__layer flower__layer--bg" id="layer-bg">
+        <img crossorigin="anonymous" src="https://meez.design/web/media/ext/46c24ca63eb40187.png" alt="Pixel-art pink and violet lily">
+      </div>
+      <div class="flower__layer flower__layer--top" id="layer-top" aria-hidden="true">
+        <img crossorigin="anonymous" src="https://meez.design/web/media/ext/0690c0efaeb24338.png" alt="">
+      </div>
+    </div>
+
+    <p class="support-copy support-copy--left"><span class="support-copy__inner">Every workflow,<br>intelligently connected.</span></p>
+    <p class="support-copy support-copy--right"><span class="support-copy__inner">Less manual work.<br>More meaningful output.</span></p>
+
+    <button class="scrim" id="scrim" aria-label="Close menu" tabindex="-1"></button>
+    <nav class="sheet" id="sheet" aria-label="Mobile" inert>
+      <a href="#home">Home</a><a href="#resources">Resources</a><a href="#benefits">Benefits</a><a href="#contact">Contact</a>
+      <a class="sheet-pill" href="#contact">Secure system</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  // Remove the entrance class once the last orb-* animation ends
+  var done = false;
+  function endIntro() { if (done) return; done = true; root.classList.remove('anim'); }
+  setTimeout(endIntro, 6000);
+  var pending = 0;
+  document.addEventListener('animationstart', function (e) { if (/^orb-/.test(e.animationName)) pending++; });
+  document.addEventListener('animationend', function (e) {
+    if (!/^orb-/.test(e.animationName)) return;
+    if (--pending <= 0) setTimeout(function () { if (pending <= 0) endIntro(); }, 60);
+  });
+
+  // Mobile menu
+  var stage = document.getElementById('stage'), burger = document.getElementById('burger'), sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim');
+  function setMenu(v) {
+    stage.classList.toggle('menu-open', v);
+    burger.setAttribute('aria-expanded', String(v));
+    burger.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
+    if (v) { sheet.removeAttribute('inert'); sheet.querySelector('a').focus(); } else sheet.setAttribute('inert', '');
+  }
+  burger.addEventListener('click', function () { setMenu(!stage.classList.contains('menu-open')); });
+  scrim.addEventListener('click', function () { setMenu(false); burger.focus(); });
+  sheet.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (!stage.classList.contains('menu-open')) return;
+    if (e.key === 'Escape') { setMenu(false); burger.focus(); }
+    if (e.key === 'Tab') {
+      var f = Array.prototype.slice.call(sheet.querySelectorAll('a')).concat(burger);
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  // Morph-reveal trail
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var TRAIL_MAX_POINTS = 60, TRAIL_HEAD_R = 140, TRAIL_NOISE_AMP = 44, TRAIL_BLOB_PTS = 24, TRAIL_FADE_SPEED = 0.92, TRAIL_SAMPLE_DIST = 8;
+  var flower = document.getElementById('flower');
+
+  function drawMorphBlob(ctx, cx, cy, r, t, seed) {
+    if (r < 2) return;
+    var pts = [];
+    for (var i = 0; i < TRAIL_BLOB_PTS; i++) {
+      var angle = (i / TRAIL_BLOB_PTS) * Math.PI * 2;
+      var n1 = Math.sin(angle * 3 + t * 1.4 + seed) * 0.45;
+      var n2 = Math.sin(angle * 5 - t * 0.9 + seed * 2.3) * 0.3;
+      var n3 = Math.cos(angle * 2 + t * 1.8 + seed * 0.7) * 0.25;
+      var noise = (n1 + n2 + n3) * TRAIL_NOISE_AMP * (r / TRAIL_HEAD_R);
+      var rr = r + noise;
+      pts.push([cx + Math.cos(angle) * rr, cy + Math.sin(angle) * rr]);
+    }
+    ctx.beginPath();
+    var last = pts[pts.length - 1], first = pts[0];
+    ctx.moveTo((last[0] + first[0]) / 2, (last[1] + first[1]) / 2);
+    for (var k = 0; k < pts.length; k++) {
+      var p = pts[k], q = pts[(k + 1) % pts.length];
+      ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+  }
+
+  function MorphTrailLayer(el, invert) {
+    this.el = el; this.invert = invert;
+    this.canvas = document.createElement('canvas');
+    this.canvas.style.display = 'none';
+    this.ctx = this.canvas.getContext('2d');
+    flower.appendChild(this.canvas);
+  }
+  MorphTrailLayer.prototype.resize = function (w, h) { this.canvas.width = w; this.canvas.height = h; };
+  MorphTrailLayer.prototype.render = function (points, head, t) {
+    var c = this.ctx, w = this.canvas.width, h = this.canvas.height;
+    c.globalCompositeOperation = 'source-over';
+    c.clearRect(0, 0, w, h);
+    if (!this.invert) {
+      c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
+      c.globalCompositeOperation = 'destination-out';
+    }
+    for (var i = 0; i < points.length; i++) {
+      var p = points[i];
+      c.globalAlpha = p.alpha;
+      drawMorphBlob(c, p.x, p.y, p.r, t, p.seed);
+    }
+    if (head) { c.globalAlpha = 1; drawMorphBlob(c, head.x, head.y, head.r, t, 0); }
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'source-over';
+    var url = 'url(' + this.canvas.toDataURL() + ')';
+    this.el.style.webkitMaskImage = url;
+    this.el.style.maskImage = url;
+  };
+
+  var bg = new MorphTrailLayer(document.getElementById('layer-bg'), false);
+  var top = new MorphTrailLayer(document.getElementById('layer-top'), true);
+  var scale = 0.5; // canvas resolution relative to CSS px
+  function size() {
+    var r = flower.getBoundingClientRect();
+    var w = Math.max(2, Math.round(r.width * scale)), h = Math.max(2, Math.round(r.height * scale));
+    bg.resize(w, h); top.resize(w, h);
+  }
+  size();
+  addEventListener('resize', size);
+  flower.querySelector('.flower__sizer').addEventListener('load', size);
+
+  var points = [], hovering = false, headRadius = 0, mouse = null, lastSample = null, time = 0, active = false;
+  function toCanvas(e) {
+    var r = flower.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (bg.canvas.width / r.width), y: (e.clientY - r.top) * (bg.canvas.height / r.height) };
+  }
+  stage.addEventListener('mousemove', function (e) { mouse = toCanvas(e); hovering = true; kick(); });
+  stage.addEventListener('mouseenter', function (e) { mouse = toCanvas(e); hovering = true; kick(); });
+  stage.addEventListener('mouseleave', function () { hovering = false; });
+
+  function kick() { if (!active) { active = true; requestAnimationFrame(frame); } }
+  function frame() {
+    var targetR = hovering ? TRAIL_HEAD_R : 0;
+    headRadius += (targetR - headRadius) * (hovering ? 0.14 : 0.04);
+    var r = headRadius * scale;
+    if (hovering && headRadius > 5 && mouse) {
+      if (!lastSample || Math.hypot(mouse.x - lastSample.x, mouse.y - lastSample.y) > TRAIL_SAMPLE_DIST * scale) {
+        points.push({ x: mouse.x, y: mouse.y, r: r, alpha: 1, seed: Math.random() * 100 });
+        if (points.length > TRAIL_MAX_POINTS) points.shift();
+        lastSample = { x: mouse.x, y: mouse.y };
+      }
+    }
+    for (var i = points.length - 1; i >= 0; i--) {
+      points[i].alpha *= TRAIL_FADE_SPEED;
+      points[i].r *= 0.995;
+      if (points[i].alpha < 0.01) points.splice(i, 1);
+    }
+    time += 0.016;
+    var head = mouse && headRadius > 1 ? { x: mouse.x, y: mouse.y, r: r } : null;
+    bg.render(points, head, time);
+    top.render(points, head, time);
+    if (hovering || points.length || headRadius > 1) requestAnimationFrame(frame);
+    else { active = false; lastSample = null; }
+  }
+})();
+</script>
+</body>
+</html>

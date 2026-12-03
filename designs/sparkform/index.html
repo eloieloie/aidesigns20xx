@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Bamboly Demo has no free CDN: Bagel Fat One is the closest free rounded display face -->
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html { scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #000; overflow-x: hidden; }
+.disp { font-family: 'Bamboly Demo', 'Bagel Fat One', sans-serif; font-weight: 400; letter-spacing: .02em; }
+.hero { position: relative; width: 100%; height: 120vh; background: #EC612C; overflow: hidden; }
+.char { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.char img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: auto; max-width: none; display: block; height: 115%; max-height: 115%; min-height: 80%; }
+.sticky { position: sticky; top: 0; height: 100vh; width: 100%; z-index: 5; }
+.title { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 3vh; }
+.stack { position: relative; }
+.stack h1 { font-size: clamp(7.5rem, 30vw, 28rem); line-height: .85; letter-spacing: -.025em; user-select: none; white-space: nowrap; }
+.stack h1:not(.front) { position: absolute; left: 0; top: 0; }
+.cols { position: absolute; inset: 0; bottom: -8vh; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 6vw; pointer-events: none; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+.col.r { align-items: flex-end; text-align: right; }
+.col span { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: clamp(1.6rem, 7vw, 9rem); line-height: 1.1; color: rgba(255,255,255,.8); text-transform: uppercase; user-select: none; transition: transform .05s linear; }
+.marquee { width: 100%; background: #fff; overflow: hidden; padding: 32px 0; }
+.marquee-track { display: flex; width: max-content; white-space: nowrap; animation: marquee-scroll 18s linear infinite; }
+.marquee-track span { flex-shrink: 0; text-transform: uppercase; color: #EC612C; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; padding-right: .25em; user-select: none; }
+@keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@media (max-width: 767px) { .title { padding-top: 2vh; } .cols { padding: 0 3vw; } .col { gap: 4px; } .marquee { padding: 24px 0; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="char"><img crossorigin="anonymous" src="https://meez.design/web/media/ext/11ffbe21c96271e6.png" alt=""></div>
+  <div class="sticky">
+    <div class="title">
+      <div class="stack" id="stack">
+        <h1 class="disp" aria-hidden="true" style="color:#89CFF0" data-o="36">BEYOND</h1>
+        <h1 class="disp" aria-hidden="true" style="color:#EC612C" data-o="24">BEYOND</h1>
+        <h1 class="disp" aria-hidden="true" style="color:#90EE90" data-o="12">BEYOND</h1>
+        <h1 class="disp front" style="color:#FFFFFF;position:relative" data-o="0">BEYOND</h1>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col" id="L"></div>
+      <div class="col r" id="R"></div>
+    </div>
+  </div>
+</section>
+<section class="marquee" aria-label="Spark, render, ignite, unfold, genesis, evolve, purpose, beyond">
+  <div class="marquee-track" id="mq"></div>
+</section>
+<script>
+(function () {
+  var L = ['spark', 'imagine', 'evolve', 'render'], R = ['blaze', 'genesis', 'purpose', 'ignite'];
+  var le = document.getElementById('L'), re = document.getElementById('R');
+  le.innerHTML = L.map(function (w) { return '<span>' + w + '</span>'; }).join('');
+  re.innerHTML = R.map(function (w) { return '<span>' + w + '</span>'; }).join('');
+  var s = 'SPARK · RENDER · IGNITE · UNFOLD · GENESIS · EVOLVE · PURPOSE · BEYOND · ';
+  document.getElementById('mq').innerHTML = [0, 1, 2, 3].map(function () { return '<span class="disp" aria-hidden="true">' + s + '</span>'; }).join('');
+  var hero = document.getElementById('hero'), layers = document.querySelectorAll('#stack h1');
+  var lw = le.children, rw = re.children;
+  function update() {
+    var mob = innerWidth < 768, sf = mob ? .5 : 1;
+    layers.forEach(function (h) { h.style.transform = 'translateY(' + (+h.dataset.o * sf) + 'px)'; });
+    var r = hero.getBoundingClientRect(), span = hero.offsetHeight - innerHeight;
+    var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    var op = .35 + p * .65;
+    for (var i = 0; i < 4; i++) {
+      var d = (60 + i * 40) * sf * (1 - p);
+      lw[i].style.transform = 'translateX(' + (-d) + 'px)'; lw[i].style.opacity = op;
+      rw[i].style.transform = 'translateX(' + d + 'px)'; rw[i].style.opacity = op;
+    }
+  }
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+})();
+</script>
+</body>
+</html>

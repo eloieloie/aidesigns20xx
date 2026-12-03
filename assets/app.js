@@ -7,6 +7,7 @@
 
   const $ = (id) => document.getElementById(id);
   const urlFor = (d) => 'designs/' + d.folder + '/index.html';
+  const gifFor = (d) => d.gif || ('previews/gifs/' + d.folder + '.gif');
   const pad = (n) => String(n).padStart(2, '0');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DWELL = 12000; // ms each departure stays on the big screen
@@ -39,6 +40,18 @@
     const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
     const L = 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
     return L > 0.22 ? '#141414' : '#f2f0e8';
+  }
+  // Tags from the manifest (e.g. 'meez-prompts'), rendered as small chips
+  const tagsOf = (d) => Array.isArray(d.tags) ? d.tags : [];
+  function tagChips(d) {
+    const frag = document.createDocumentFragment();
+    tagsOf(d).forEach((t) => {
+      const s = document.createElement('span');
+      s.className = 'tag';
+      s.textContent = t;
+      frag.appendChild(s);
+    });
+    return frag;
   }
   function paintWait(el, d) {
     el.style.setProperty('--t', d.tint || '#242424');
@@ -148,7 +161,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'row';
-      btn.setAttribute('aria-label', pad(i + 1) + ', ' + d.title + ', ' + d.type);
+      btn.setAttribute('aria-label', [pad(i + 1), d.title, d.type].concat(tagsOf(d)).join(', '));
       btn.innerHTML =
         '<span class="row-grid">' +
           '<span class="flaps row-no" aria-hidden="true"></span>' +
@@ -162,7 +175,9 @@
       const ty = makeFlaps(btn.querySelector('.row-type .flaps'), 4);
       const tint = btn.querySelector('.tint');
       if (d.tint) tint.style.setProperty('--t', d.tint); else tint.remove();
-      btn.querySelector('.row-via span:last-child').textContent = via || d.description;
+      const viaText = btn.querySelector('.row-via span:last-child');
+      viaText.textContent = via || d.description;
+      viaText.before(tagChips(d));
       const delay = animate ? 250 + i * 45 : 0;
       setFlaps(no, pad(i + 1), { animate, delay });
       setFlaps(de, fit(dest, destCells), { animate, delay });
@@ -195,8 +210,7 @@
   const nowNo = makeFlaps($('now-no'), 2);
   let nowDest = makeFlaps($('now-dest'), destCells);
   const screen = $('screen');
-  const glass = screen.querySelector('.screen-glass');
-  const frame = $('screen-frame');
+  const screenImg = $('screen-gif');
   const nextEl = $('next');
   const nextFill = $('next-fill');
   const holdBtn = $('hold');
@@ -213,14 +227,6 @@
   let hovering = false;
   let elapsed = 0;
   let last = performance.now();
-
-  function fitScreen() {
-    const w = glass.clientWidth;
-    const native = w < 520;
-    glass.classList.toggle('native', native);
-    frame.style.transform = native ? '' : 'scale(' + w / 1280 + ')';
-  }
-  new ResizeObserver(fitScreen).observe(glass);
 
   function markCurrent() {
     rowRefs.forEach((r, i) => r.setAttribute('aria-current', i === current ? 'true' : 'false'));
@@ -257,8 +263,8 @@
     screen.classList.add('loading');
     clearTimeout(loadTimer);
     loadTimer = setTimeout(() => {
-      frame.src = urlFor(d);
-      // Lift the curtain even if a heavy design is slow to fire its load event
+      screenImg.src = gifFor(d);
+      // Lift the curtain even if a larger GIF is still streaming
       loadTimer = setTimeout(() => screen.classList.remove('loading'), 2200);
     }, reduceMotion ? 0 : 160);
 
@@ -272,8 +278,11 @@
       }
     }
   }
-  frame.addEventListener('load', () => {
-    if (frame.src && !frame.src.endsWith('about:blank')) screen.classList.remove('loading');
+  screenImg.addEventListener('load', () => {
+    if (screenImg.getAttribute('src')) screen.classList.remove('loading');
+  });
+  screenImg.addEventListener('error', () => {
+    screen.classList.remove('loading');
   });
 
   function setHeld(v) {
@@ -310,33 +319,20 @@
   screen.addEventListener('click', () => openViewer(designs[current], screen));
   $('board-btn').addEventListener('click', (e) => openViewer(designs[current], e.currentTarget));
 
-  /* ---------------- All platforms: live monitor wall ---------------- */
+  /* ---------------- All platforms: preview monitor wall ---------------- */
   const monitors = $('monitors');
-  const scaleObserver = new ResizeObserver((entries) => {
-    entries.forEach((e) => {
-      const f = e.target.querySelector('iframe');
-      if (f) f.style.transform = 'scale(' + e.contentRect.width / 1280 + ')';
-    });
-  });
-  // Load a monitor's design as it nears the viewport; switch it off again far away
+  // Load a monitor's GIF preview as it nears the viewport
   const loadObserver = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
-      const f = e.target.querySelector('iframe');
-      if (!f.dataset.live) { f.dataset.live = '1'; f.src = f.dataset.src; }
-    });
-  }, { rootMargin: '300px 0px' });
-  const unloadObserver = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) return;
-      const f = e.target.querySelector('iframe');
-      if (f.dataset.live) {
-        delete f.dataset.live;
-        f.classList.remove('on');
-        f.src = 'about:blank';
+      const img = e.target.querySelector('img');
+      if (img && !img.dataset.live) {
+        img.dataset.live = '1';
+        img.src = img.dataset.src;
+        loadObserver.unobserve(e.target);
       }
     });
-  }, { rootMargin: '1400px 0px' });
+  }, { rootMargin: '400px 0px' });
 
   designs.forEach((d, i) => {
     const li = document.createElement('li');
@@ -345,30 +341,29 @@
       '<button class="monitor-btn" type="button">' +
         '<span class="monitor-bezel"><span class="monitor-glass">' +
           '<span class="wait" aria-hidden="true"><span class="wait-name"></span></span>' +
-          '<iframe tabindex="-1" scrolling="no" aria-hidden="true" title=""></iframe>' +
+          '<img alt="" decoding="async">' +
         '</span></span>' +
         '<span class="monitor-label"><span class="flaps" aria-hidden="true"></span>' +
         '<span class="monitor-name"></span><span class="monitor-type"></span></span>' +
       '</button>' +
       '<p class="monitor-desc"></p>';
     const btn = li.querySelector('.monitor-btn');
-    const f = li.querySelector('iframe');
-    f.dataset.src = urlFor(d);
-    f.addEventListener('load', () => { if (f.dataset.live) f.classList.add('on'); });
+    const img = li.querySelector('img');
+    img.dataset.src = gifFor(d);
+    img.addEventListener('load', () => { if (img.dataset.live) img.classList.add('on'); });
     setFlaps(makeFlaps(li.querySelector('.flaps'), 2), pad(i + 1), { animate: false });
     li.querySelector('.monitor-name').textContent = d.title;
     const wait = li.querySelector('.wait');
     paintWait(wait, d);
     wait.querySelector('.wait-name').textContent = split(d).dest;
     li.querySelector('.monitor-type').textContent = d.type;
-    li.querySelector('.monitor-desc').textContent = d.description;
+    const desc = li.querySelector('.monitor-desc');
+    desc.textContent = d.description;
+    if (tagsOf(d).length) { desc.prepend(' '); desc.prepend(tagChips(d)); }
     btn.setAttribute('aria-label', 'Open ' + d.title + ' in full view');
     btn.addEventListener('click', () => openViewer(d, btn));
     monitors.appendChild(li);
-    const g = li.querySelector('.monitor-glass');
-    scaleObserver.observe(g);
-    loadObserver.observe(g);
-    unloadObserver.observe(g);
+    loadObserver.observe(li.querySelector('.monitor-glass'));
   });
 
   /* ---------------- Full-screen viewer ---------------- */
@@ -392,6 +387,8 @@
     setFlaps(vNo, pad(idx + 1));
     $('viewer-title').textContent = d.title;
     $('viewer-type').textContent = d.type;
+    $('viewer-tags').textContent = '';
+    $('viewer-tags').appendChild(tagChips(d));
     $('viewer-open').href = urlFor(d);
     if (viewer.hidden) {
       viewer.hidden = false;
@@ -484,7 +481,6 @@
   /* ---------------- Start ---------------- */
   buildRows(true);
   sizeBoard();
-  fitScreen();
   setHeld(held);
   boardDesign(0);
   requestAnimationFrame((t) => { last = t; loop(t); });

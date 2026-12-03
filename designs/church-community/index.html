@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christ Family Church — Mobile Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --dark: rgb(29,25,26); --cream: #F1E5C6; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Manrope', sans-serif; background: #5A4C41; min-height: 100vh; }
+button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+.stage { display: flex; gap: 48px; padding: 40px; overflow-x: auto; min-height: 100vh; align-items: center; justify-content: safe center; }
+.slot { flex: none; }
+.frame { position: relative; width: 379px; height: 816px; border-radius: 50px; border: 2px solid #2a2a2a; background: #000; overflow: hidden; box-shadow: 0 12px 24px rgba(0,0,0,.3); opacity: 0; animation: fin .6s forwards; }
+@keyframes fin { to { opacity: 1; } }
+.art { position: absolute; inset: 0; width: 375px; height: 812px; overflow: hidden; border-radius: 48px; }
+.island { position: absolute; top: 11px; left: 50%; width: 126px; height: 36px; margin-left: -63px; border-radius: 18px; background: #000; z-index: 200; }
+.home { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: rgba(255,255,255,.3); z-index: 200; }
+.abs { position: absolute; }
+.hdr { position: absolute; top: 0; left: 0; right: 0; padding: 48px 19px 0; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+.brand { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 17px; line-height: 20px; }
+.brand img { width: 46px; height: 46px; }
+.burger { width: 30px; height: 20px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+.burger i { display: block; height: 2px; width: 30px; background: #fff; border-radius: 1px; }
+.burger i:last-child { width: 18px; }
+.s1 { background: var(--dark); }
+.rot { left: -44px; top: 115px; transform: translateX(-60px) rotate(-90deg); transform-origin: center; width: 300px; text-align: left; font-size: 14px; letter-spacing: 1.2px; color: rgba(255,255,255,.5); white-space: nowrap; }
+.rot b { font-weight: 500; }
+.quote { left: 19px; top: 440px; width: 336px; font-size: 20px; line-height: 27px; color: rgba(255,255,255,.77); }
+.card { position: absolute; left: 0; right: 0; bottom: 0; height: 245px; background: #fff; border-radius: 28px 28px 0 0; padding: 28px 19px; }
+.card h3 { font-size: 36px; font-weight: 500; letter-spacing: -.5px; color: #1a1a1a; line-height: 40px; max-width: 280px; }
+.card .d { margin-top: 10px; font-size: 17px; color: #888; }
+.card .lm { position: absolute; left: 19px; bottom: 40px; display: flex; align-items: center; gap: 8px; font-size: 17px; color: #1a1a1a; }
+.card .lm img { width: 18px; filter: invert(1); }
+.card .star { position: absolute; right: 19px; bottom: 32px; width: 48px; height: 48px; }
+.s2 { background: var(--dark); }
+.s2 .hero { left: 0; top: 0; width: 375px; height: 472px; object-fit: cover; }
+.shade { background: rgba(0,0,0,.15); }
+.s2 h2 { left: 19px; top: 520px; width: 330px; font-size: 52px; line-height: 52px; letter-spacing: -2.5px; font-weight: 300; color: var(--cream); }
+.s2 .sub { left: 19px; top: 640px; width: 320px; font-size: 21px; line-height: 27px; color: rgba(255,255,255,.6); }
+.join { position: absolute; left: 19px; right: 19px; height: 52px; border-radius: 26px; background: var(--cream); color: var(--dark); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 21px; font-weight: 500; }
+.join img { width: 20px; filter: brightness(0); }
+.s3 { background: #fff; }
+.s3 .hero { left: -20px; top: 0; width: 415px; height: 345px; object-fit: cover; }
+.play { left: 155px; top: 175px; width: 65px; height: 65px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; }
+.play img { width: 22px; }
+.body { left: 0; right: 0; top: 343px; bottom: 0; background: #fff; }
+.band { left: 0; right: 0; top: 0; height: 220px; background: var(--dark); }
+.body h4 { left: 19px; top: 28px; font-size: 38px; font-weight: 400; letter-spacing: -.8px; color: #fff; }
+.events { position: absolute; left: 19px; right: 19px; top: 100px; display: flex; flex-direction: column; gap: 22px; }
+.ev { display: flex; gap: 16px; align-items: center; }
+.ev .dc { width: 68px; height: 90px; flex: none; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--dark); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.ev .dc b { font-size: 34px; font-weight: 500; line-height: 38px; }
+.ev .dc span { font-size: 18px; }
+.ev .tt { font-size: 21px; line-height: 26px; color: #fff; }
+.ev .tm { margin-top: 6px; font-size: 17px; color: #999; }
+.ev.lt .tt { color: #1a1a1a; }
+.menu { position: absolute; inset: 0; z-index: 100; background: var(--dark); display: none; animation: fin .2s forwards; opacity: 0; }
+.menu.on { display: block; }
+.close { position: relative; width: 28px; height: 28px; }
+.close i { position: absolute; top: 13px; left: 0; width: 28px; height: 2px; background: #fff; transform: rotate(45deg); }
+.close i + i { transform: rotate(-45deg); }
+.menu nav { position: absolute; left: 19px; top: 160px; display: flex; flex-direction: column; gap: 22px; }
+.menu nav a { font-size: 36px; font-weight: 300; letter-spacing: -.8px; color: #fff; text-decoration: none; }
+.tw .ch { opacity: 0; }
+.tw .ch.on { opacity: 1; }
+@media (max-width: 899px) {
+  .stage { flex-direction: column; padding: 20px; gap: 32px; overflow-x: visible; }
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <!-- Screen 1 -->
+  <div class="slot"><div class="frame" style="animation-delay:0s"><div class="art s1">
+    <div class="hdr"><div class="brand"><img crossorigin="anonymous" src="https://meez.design/web/media/ext/9c92417d3cd1ae53.png" alt=""><span class="tw" data-d="200">Christ Family Church</span></div><button class="burger" aria-label="Open menu"><i></i><i></i><i></i></button></div>
+    <div class="abs rot"><b class="tw" data-d="500">Anna Miller</b> &nbsp; <span class="tw" data-d="800">Community Member</span></div>
+    <img class="abs" crossorigin="anonymous" src="https://meez.design/web/media/ext/a48cb56bb7c165fb.png" alt="" style="top:120px;left:125px;width:240px;height:300px;object-fit:cover">
+    <img class="abs" crossorigin="anonymous" src="https://meez.design/web/media/ext/8bf0eae040f2e969.png" alt="" style="left:19px;top:395px;width:28px;height:24px">
+    <p class="abs quote tw" data-d="900" data-s="18">We want to be a family where people can connect and benefit from friendships in Christ.</p>
+    <div class="card">
+      <h3 class="tw" data-d="1500">Sunday Worship Service</h3>
+      <div class="d tw" data-d="2000">Dec 7th, 10-11:30am</div>
+      <div class="lm"><span class="tw" data-d="2300">Learn more</span><img crossorigin="anonymous" src="https://meez.design/web/media/ext/45c106e2d5aa9422.png" alt=""></div>
+      <img class="star" crossorigin="anonymous" src="https://meez.design/web/media/ext/512a309ede976899.png" alt="">
+    </div>
+  </div></div></div>
+  <!-- Screen 2 -->
+  <div class="slot"><div class="frame" style="animation-delay:.15s"><div class="art s2">
+    <img class="abs hero" crossorigin="anonymous" src="https://meez.design/web/media/ext/d73c0ce69a6957dd.png" alt="">
+    <div class="abs shade" style="left:0;top:0;width:375px;height:472px"></div>
+    <div class="hdr"><div class="brand"><img crossorigin="anonymous" src="https://meez.design/web/media/ext/9c92417d3cd1ae53.png" alt=""><span class="tw" data-d="200">Christ Family Church</span></div><button class="burger" aria-label="Open menu"><i></i><i></i><i></i></button></div>
+    <img class="abs" crossorigin="anonymous" src="https://meez.design/web/media/ext/e10b38cafd253935.png" alt="" style="left:19px;top:442px;width:149px;height:53px">
+    <h2 class="abs tw" data-d="600" data-s="40">Take a step toward the light</h2>
+    <p class="abs sub tw" data-d="1600" data-s="22">Discover faith, hope, and a home for your soul</p>
+    <a class="join" href="#" style="bottom:32px"><span class="tw" data-d="2400">Join us</span><img crossorigin="anonymous" src="https://meez.design/web/media/ext/45c106e2d5aa9422.png" alt=""></a>
+  </div></div></div>
+  <!-- Screen 3 -->
+  <div class="slot"><div class="frame" style="animation-delay:.3s"><div class="art s3">
+    <img class="abs hero" crossorigin="anonymous" src="https://meez.design/web/media/ext/e825edc63e4b9ced.png" alt="">
+    <div class="abs" style="left:0;top:0;width:375px;height:345px;background:rgba(0,0,0,.3)"></div>
+    <div class="hdr"><div class="brand"><img crossorigin="anonymous" src="https://meez.design/web/media/ext/9c92417d3cd1ae53.png" alt=""><span class="tw" data-d="200">Christ Family Church</span></div><button class="burger" aria-label="Open menu"><i></i><i></i><i></i></button></div>
+    <button class="abs play" aria-label="Play sermon"><img crossorigin="anonymous" src="https://meez.design/web/media/ext/ca4555fb83ce7262.png" alt=""></button>
+    <div class="abs body">
+      <div class="abs band"></div>
+      <h4 class="abs tw" data-d="600">Upcoming</h4>
+      <div class="events" id="events"></div>
+    </div>
+  </div></div></div>
+</div>
+<template id="menuTpl">
+  <div class="menu">
+    <div class="hdr"><div class="brand"><img crossorigin="anonymous" src="https://meez.design/web/media/ext/9c92417d3cd1ae53.png" alt=""><span>Christ Family Church</span></div><button class="close" aria-label="Close menu"><i></i><i></i></button></div>
+    <nav><a href="#">Home</a><a href="#">About</a><a href="#">Events</a><a href="#">Sermons</a><a href="#">Contact</a></nav>
+    <a class="join" href="#" style="bottom:36px">Join us<img crossorigin="anonymous" src="https://meez.design/web/media/ext/45c106e2d5aa9422.png" alt=""></a>
+  </div>
+</template>
+<script>
+(function () {
+  var evs = [['14', 'Dec', 'Luke 1 | A Story From Zechariah', '6:30 - 8:00 pm', '#fff', 1],
+             ['21', 'Dec', 'Romans 15 | Living For Christ Alone', '8:30 - 10:00 am', '#F1E5C6', 1],
+             ['28', 'Dec', 'Romans 9 | The Sovereignty Of God', '5:30 - 7:00 pm', '#F1E5C6', 1],
+             ['4', 'Jan', 'John 3 | Born Again', '', '#F1E5C6', .5]];
+  document.getElementById('events').innerHTML = evs.map(function (e, i) {
+    return '<div class="ev' + (i > 0 ? ' lt' : '') + '" style="opacity:' + e[5] + '"><div class="dc" style="background:' + e[4] + '"><b>' + e[0] + '</b><span>' + e[1] + '</span></div>' +
+      '<div><div class="tt tw" data-d="' + (900 + i * 400) + '">' + e[2] + '</div>' + (e[3] ? '<div class="tm tw" data-d="' + (1100 + i * 400) + '">' + e[3] + '</div>' : '') + '</div></div>';
+  }).join('');
+
+  // typewriter
+  document.querySelectorAll('.tw').forEach(function (el) {
+    var t = el.textContent, d = +(el.dataset.d || 0), s = +(el.dataset.s || 30);
+    el.setAttribute('aria-label', t);
+    el.innerHTML = t.split('').map(function (c) { return '<span class="ch" aria-hidden="true">' + (c === ' ' ? ' ' : c.replace(/&/g, '&amp;').replace(/</g, '&lt;')) + '</span>'; }).join('');
+    var chs = el.querySelectorAll('.ch'), k = 0;
+    setTimeout(function step() { if (k < chs.length) { chs[k++].classList.add('on'); setTimeout(step, s); } }, d + 600);
+  });
+
+  // menus
+  var tpl = document.getElementById('menuTpl');
+  document.querySelectorAll('.art').forEach(function (art) {
+    var m = tpl.content.firstElementChild.cloneNode(true);
+    art.appendChild(m);
+    art.querySelector('.burger').addEventListener('click', function () { m.classList.add('on'); });
+    m.querySelector('.close').addEventListener('click', function () { m.classList.remove('on'); });
+  });
+
+  // mobile scale-to-fit
+  var slots = document.querySelectorAll('.slot'), frames = document.querySelectorAll('.frame');
+  function fit() {
+    var k = innerWidth < 900 ? Math.min(1, (innerWidth - 40) / 379) : 1;
+    frames.forEach(function (f, i) { f.style.transform = k < 1 ? 'scale(' + k + ')' : ''; f.style.transformOrigin = 'top left'; slots[i].style.width = 379 * k + 'px'; slots[i].style.height = 816 * k + 'px'; });
+  }
+  fit(); addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

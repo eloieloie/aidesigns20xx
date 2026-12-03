@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apogee</title>
+<!-- Vanilla rebuild of the React/Tailwind spec. Suisse Intl has no free CDN: Inter (variable, so weight 450 works) stands in. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Suisse Intl', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+svg { display: block; flex: none; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-down { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-scale { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes bar-grow { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+.a { opacity: 0; }
+.a-up { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.a-down { animation: fade-down 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.a-scale { animation: fade-scale 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.bar { animation: bar-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+
+.hero { position: relative; width: 100%; height: 100vh; overflow: hidden; background: #080A19; }
+.hero > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.content { position: relative; z-index: 10; height: 100%; display: flex; flex-direction: column; }
+.wrap { width: 100%; max-width: 1800px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+nav.top { padding-top: 20px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 50; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo svg { width: 28px; height: 28px; }
+.logo span { color: #fff; font-size: 22px; font-weight: 450; line-height: 1; letter-spacing: -0.02em; }
+.pill { height: 52px; padding: 0 24px; display: flex; align-items: center; gap: 30px; background: rgba(10,7,7,0.35); border-radius: 11px; backdrop-filter: blur(17px); -webkit-backdrop-filter: blur(17px); }
+.pill .item { color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 450; line-height: 14px; cursor: pointer; transition: color .15s; }
+.pill .item:hover { color: #fff; }
+.pill button.item { display: flex; align-items: center; gap: 5px; }
+.pill button.item svg { width: 10px; height: 10px; opacity: .8; }
+.auth { height: 52px; padding: 3px; background: rgba(0,0,0,0.35); border-radius: 13px; backdrop-filter: blur(17px); -webkit-backdrop-filter: blur(17px); display: flex; align-items: center; gap: 5px; }
+.auth button { height: 46px; padding: 0 24px; border-radius: 11px; font-size: 14px; font-weight: 450; line-height: 14px; transition: background-color .15s; }
+.auth .login { color: #fff; }
+.auth .login:hover { background: rgba(255,255,255,0.05); }
+.auth .demo { background: #E9E9E9; color: #0A0707; }
+.auth .demo:hover { background: #fff; }
+.desk { display: none; }
+.burger { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 11px; background: rgba(10,7,7,0.35); backdrop-filter: blur(17px); -webkit-backdrop-filter: blur(17px); transition: background-color .15s; }
+.burger:hover { background: rgba(255,255,255,0.1); }
+.burger .icons { position: relative; width: 20px; height: 20px; }
+.burger svg { position: absolute; inset: 0; width: 20px; height: 20px; color: #fff; transition: all 300ms ease-out; }
+.burger .x { opacity: 0; transform: rotate(-90deg) scale(.75); }
+.open .burger .m { opacity: 0; transform: rotate(90deg) scale(.75); }
+.open .burger .x { opacity: 1; transform: none; }
+
+.mmenu { position: fixed; inset: 0; z-index: 40; visibility: hidden; transition: all 500ms cubic-bezier(0.32,0.72,0,1); }
+.open .mmenu { visibility: visible; }
+.mback { position: absolute; inset: 0; background: rgba(8,10,25,0.9); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); opacity: 0; transition: opacity 500ms; }
+.open .mback { opacity: 1; }
+.mpanel { position: absolute; top: 76px; left: 16px; right: 16px; background: rgba(17,16,15,0.6); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border-radius: 20px; border: 1px solid rgba(255,255,255,0.06); padding: 24px; transform-origin: top; opacity: 0; transform: translateY(-16px) scale(.97); transition: all 500ms cubic-bezier(0.32,0.72,0,1); }
+.open .mpanel { opacity: 1; transform: none; }
+.mlinks { display: flex; flex-direction: column; gap: 4px; }
+.mlinks a { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-radius: 12px; color: rgba(255,255,255,0.9); font-size: 18px; font-weight: 450; opacity: 0; transform: translateX(-12px); transition: all 300ms; transition-delay: 0ms; }
+.mlinks a:hover { background: rgba(255,255,255,0.06); }
+.mlinks a svg { width: 16px; height: 16px; opacity: .5; }
+.open .mlinks a { opacity: 1; transform: none; }
+.open .mlinks a:nth-child(1) { transition-delay: 100ms; } .open .mlinks a:nth-child(2) { transition-delay: 150ms; } .open .mlinks a:nth-child(3) { transition-delay: 200ms; } .open .mlinks a:nth-child(4) { transition-delay: 250ms; }
+.mdiv { height: 1px; background: rgba(255,255,255,0.1); margin: 20px 0; }
+.mctas { display: flex; flex-direction: column; gap: 12px; opacity: 0; transform: translateY(8px); transition: all 300ms; transition-delay: 0ms; }
+.open .mctas { opacity: 1; transform: none; transition-delay: 350ms; }
+.mctas button { width: 100%; height: 50px; border-radius: 12px; font-size: 15px; font-weight: 450; transition: background-color .15s; }
+.mctas .demo { background: #E9E9E9; color: #0A0707; }
+.mctas .demo:hover { background: #fff; }
+.mctas .login { border: 1px solid rgba(255,255,255,0.3); color: #fff; }
+.mctas .login:hover { background: rgba(255,255,255,0.05); }
+
+.main { flex: 1; display: flex; align-items: center; padding: 32px 0; min-height: 0; }
+.row { display: flex; flex-direction: column; gap: 40px; }
+.copy { max-width: 593px; }
+h1 { color: #fff; font-size: 36px; font-weight: 400; line-height: 0.95; margin-bottom: 20px; }
+.sub { color: rgba(255,255,255,0.8); font-size: 16px; font-weight: 450; line-height: 1.3; max-width: 370px; margin-bottom: 28px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.ctas button { height: 46px; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 450; line-height: 15.5px; transition: opacity .15s; }
+.ctas .demo { background: #E9E9E9; color: #0A0707; }
+.ctas .demo:hover { opacity: .9; }
+.ctas .team { border: 1px solid #fff; color: #fff; }
+.ctas .team:hover { opacity: .8; }
+
+.card-wrap { width: 100%; max-width: 405px; margin: 0 auto; }
+.card { width: 100%; border-radius: 24px; background: rgba(17,16,15,0.35); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 20px; }
+.label { color: #fff; font-size: 16px; font-weight: 450; line-height: 20px; margin-bottom: 12px; }
+.amount { margin-bottom: 8px; }
+.amount span { color: #fff; font-size: 28px; font-weight: 450; line-height: 1; }
+.amount span.c { color: rgba(255,255,255,0.2); }
+.delta { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.badge { padding: 7px 6px; background: rgba(255,255,255,0.2); border-radius: 6px; color: #fff; font-size: 12px; font-weight: 450; line-height: 14px; }
+.cap { color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 450; line-height: 14px; opacity: .7; }
+.chart { position: relative; }
+.bars { display: flex; align-items: flex-end; gap: 1.5px; height: 80px; }
+.bars i { flex: 1; border-radius: 0.5px; transform-origin: bottom; }
+.grid { position: absolute; inset: 0; pointer-events: none; }
+.grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,0.1); }
+.axis { display: flex; justify-content: space-between; margin-top: 12px; }
+.axis span { font-size: 9px; font-weight: 450; line-height: 10px; color: rgba(255,255,255,0.8); }
+
+@media (min-width: 640px) {
+  .wrap { padding-left: 32px; padding-right: 32px; }
+  nav.top { padding-top: 30px; }
+  .logo svg { width: 32px; height: 32px; }
+  .logo span { font-size: 26px; }
+  .mpanel { top: 86px; left: 24px; right: 24px; padding: 32px; }
+  h1 { font-size: 52px; margin-bottom: 32px; }
+  .sub { font-size: 18px; margin-bottom: 40px; }
+  .ctas { gap: 16px; }
+  .ctas button { height: 51px; padding: 0 27px; font-size: 15.5px; }
+  .card { border-radius: 33px; padding: 32px 32px 24px; }
+  .label { font-size: 20px; margin-bottom: 16px; }
+  .amount { margin-bottom: 12px; }
+  .amount span { font-size: 46px; }
+  .delta { margin-bottom: 32px; }
+  .badge, .cap { font-size: 14px; }
+  .bars { height: 100px; }
+  .axis span { font-size: 10px; }
+}
+@media (min-width: 768px) {
+  .wrap { padding-left: 82px; padding-right: 82px; }
+  h1 { font-size: 64px; }
+  .sub { font-size: 20px; }
+}
+@media (min-width: 1024px) {
+  .desk { display: block; }
+  .burger-wrap, .mmenu { display: none; }
+  h1 { font-size: 72px; }
+  .row { flex-direction: row; align-items: center; justify-content: space-between; gap: 48px; }
+  .card-wrap { margin: 0; }
+}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <video crossorigin="anonymous" src="https://meez.design/web/media/ext/8697de2ba28425a4.mp4" autoplay loop muted playsinline></video>
+  <div class="content">
+    <nav class="top wrap">
+      <div class="a a-down" style="animation-delay:0ms">
+        <div class="logo">
+          <svg viewBox="0 0 256 256" fill="none" aria-hidden="true"><path d="M 256 256 L 178 256 C 150.386 256 128 233.614 128 206 L 128 256 L 0 256 L 0 192 C 0 156.654 28.654 128 64 128 C 99.346 128 128 156.654 128 192 L 128 128 L 256 128 Z M 78 0 C 105.614 0 128 22.386 128 50 L 128 0 L 256 0 L 256 64 C 256 99.346 227.346 128 192 128 C 156.654 128 128 99.346 128 64 L 128 128 L 0 128 L 0 0 Z" fill="white"/></svg>
+          <span>Apogee</span>
+        </div>
+      </div>
+      <div class="a a-down desk" style="animation-delay:100ms">
+        <div class="pill">
+          <button class="item">Platform<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <span class="item">Pricing</span><span class="item">Resources</span><span class="item">Blog</span>
+        </div>
+      </div>
+      <div class="a a-down desk" style="animation-delay:200ms">
+        <div class="auth"><button class="login">Login</button><button class="demo">Book a demo</button></div>
+      </div>
+      <div class="a a-down burger-wrap" style="animation-delay:100ms">
+        <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+          <span class="icons">
+            <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+            <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </nav>
+    <div class="mmenu">
+      <div class="mback" id="mback"></div>
+      <div class="mpanel">
+        <div class="mlinks">
+          <a href="#">Platform<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+          <a href="#">Pricing</a><a href="#">Resources</a><a href="#">Blog</a>
+        </div>
+        <div class="mdiv"></div>
+        <div class="mctas"><button class="demo">Book a demo</button><button class="login">Login</button></div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="row wrap">
+        <div class="copy">
+          <div class="a a-up" style="animation-delay:300ms"><h1>Elevate your essential data to new heights</h1></div>
+          <div class="a a-up" style="animation-delay:500ms"><p class="sub">Advanced reasoning systems and predictive models built for the unknown</p></div>
+          <div class="a a-up" style="animation-delay:700ms"><div class="ctas"><button class="demo">Book a demo</button><button class="team">Talk with the team</button></div></div>
+        </div>
+        <div class="a a-scale card-wrap" style="animation-delay:900ms">
+          <div class="card">
+            <p class="label">Revenue Growth</p>
+            <p class="amount"><span>$14,205,890</span><span class="c">.00</span></p>
+            <div class="delta"><span class="badge">+32.4%</span><span class="cap">vs. previous period ($10.7M)</span></div>
+            <div class="chart">
+              <div class="bars" id="bars"></div>
+              <div class="grid" id="grid"></div>
+              <div class="axis" id="axis"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var BAR_HEIGHTS = [
+    23, 40, 53, 40, 33, 14, 7, 17, 75, 65,
+    88, 75, 65, 47, 33, 88, 4, 7, 9, 14,
+    95, 65, 79, 37, 7, 40, 17, 20, 62, 47,
+    92, 72
+  ];
+  var maxHeight = Math.max.apply(null, BAR_HEIGHTS);
+  document.getElementById('bars').innerHTML = BAR_HEIGHTS.map(function (h, i) {
+    var isProjected = i >= 28;
+    return '<i class="bar" style="height:' + (h / maxHeight) * 100 + '%;background-color:' + (isProjected ? 'rgba(255,255,255,0.1)' : 'white') + ';animation-delay:' + (1100 + i * 30) + 'ms"></i>';
+  }).join('');
+  document.getElementById('grid').innerHTML = [0, 1, 2, 3, 4].map(function (i) { return '<i style="left:' + ((i + 1) / 5) * 100 + '%"></i>'; }).join('');
+  document.getElementById('axis').innerHTML = ['10:00', '12:00', '14:00', '16:00', '16:00'].map(function (t, i) { return '<span style="opacity:' + (i >= 3 ? 0.4 : 1) + '">' + t + '</span>'; }).join('');
+
+  var hero = document.getElementById('hero'), burger = document.getElementById('burger');
+  function setOpen(v) {
+    hero.classList.toggle('open', v);
+    burger.setAttribute('aria-expanded', String(v));
+    document.body.style.overflow = v ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function () { setOpen(!hero.classList.contains('open')); });
+  document.getElementById('mback').addEventListener('click', function () { setOpen(false); });
+})();
+</script>
+</body>
+</html>

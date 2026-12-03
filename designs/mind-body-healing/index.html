@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibrant Wellness — Heal Your Body Naturally</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #000; color: #fff; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+svg.i { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.liquid-glass { background: rgba(255,255,255,.01); background-blend-mode: luminosity; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border: none; box-shadow: inset 0 1px 1px rgba(255,255,255,.1); position: relative; overflow: hidden; }
+.liquid-glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; background: linear-gradient(180deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.15) 80%, rgba(255,255,255,.45) 100%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
+.hero > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+nav { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 24px 20px 0; }
+.logo svg { width: 32px; height: 32px; display: block; }
+.pill { display: none; gap: 32px; border-radius: 999px; padding: 12px 32px; font-size: 14px; font-weight: 500; }
+.pill a { color: rgba(255,255,255,.7); transition: color .2s; }
+.pill a:first-child, .pill a:hover { color: #fff; }
+.circ { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.acct { display: none; }
+.acct svg { width: 20px; height: 20px; color: rgba(255,255,255,.8); }
+.mbtn { position: relative; z-index: 50; }
+.mbtn svg { position: absolute; width: 20px; height: 20px; transition: all .3s; }
+.mbtn .x { transform: rotate(90deg) scale(0); opacity: 0; }
+.open .mbtn .m { transform: rotate(-90deg) scale(0); opacity: 0; }
+.open .mbtn .x { transform: none; opacity: 1; }
+.overlay { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.8); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; opacity: 0; pointer-events: none; transition: opacity .5s ease-out; }
+.overlay > * { transform: translateY(-32px); transition: transform .5s ease-out; }
+.open .overlay { opacity: 1; pointer-events: auto; }
+.open .overlay > * { transform: none; }
+.overlay a { font-size: 24px; font-weight: 500; }
+.overlay .acc { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 300; color: rgba(255,255,255,.6); }
+main { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 0 20px 32px; transition: opacity .5s; }
+.open main { opacity: 0; pointer-events: none; }
+.top { margin-top: 56px; max-width: 42rem; }
+.badge { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 6px 12px; margin-bottom: 20px; }
+.avs { display: flex; }
+.avs img { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); object-fit: cover; margin-left: -8px; }
+.avs img:first-child { margin-left: 0; }
+.badge span { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.8); }
+h1 { font-size: 36px; font-weight: 400; line-height: 1.05; letter-spacing: -.05em; }
+.top p { margin-top: 16px; font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7); }
+.cta { display: inline-block; margin-top: 24px; border-radius: 999px; padding: 12px 24px; font-size: 14px; font-weight: 500; transition: background .3s; }
+.cta:hover { background: rgba(255,255,255,.1); }
+.stats { display: flex; align-items: flex-end; gap: 24px; }
+.stat .v { font-size: 20px; font-weight: 400; margin-top: 10px; }
+.stat .l { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.6); }
+.tri { position: relative; width: 20px; height: 20px; }
+.tri i { position: absolute; width: 2.5px; height: 2.5px; background: rgba(255,255,255,.6); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 4px); gap: 2px; }
+.grid3 i { width: 4px; height: 4px; border-radius: 1px; }
+@media (min-width: 640px) {
+  nav { padding: 32px 32px 0; }
+  main { padding: 0 32px 40px; }
+  .top { margin-top: 80px; }
+  .badge { gap: 12px; padding: 8px 16px; margin-bottom: 24px; }
+  .avs img { width: 24px; height: 24px; }
+  .badge span { font-size: 14px; }
+  h1 { font-size: 48px; }
+  .top p { margin-top: 20px; font-size: 16px; }
+  .cta { margin-top: 32px; padding: 14px 28px; }
+  .stats { gap: 40px; }
+  .stat .v { font-size: 24px; }
+  .stat .l { font-size: 14px; }
+}
+@media (min-width: 768px) {
+  nav { padding-left: 64px; padding-right: 64px; }
+  main { padding-left: 64px; padding-right: 64px; padding-bottom: 48px; }
+  .logo svg { width: 36px; height: 36px; }
+  .pill, .acct { display: flex; }
+  .mbtn, .overlay { display: none; }
+  .top { margin-top: 112px; }
+  h1 { font-size: 60px; }
+  .top p { font-size: 18px; }
+  .stats { gap: 64px; }
+  .stat .v { font-size: 30px; }
+}
+@media (min-width: 1024px) { nav, main { padding-left: 80px; padding-right: 80px; } h1 { font-size: 72px; } }
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <video crossorigin="anonymous" src="https://meez.design/web/media/prompt-media/v/f1830aceec29bfc0.mp4" autoplay loop muted playsinline></video>
+  <nav>
+    <a class="logo" href="#" aria-label="Vibrant Wellness"><svg viewBox="0 0 256 256"><path fill="#fff" d="M 128 128 C 198.692 128 256 185.308 256 256 L 151.883 256 C 149.812 220.307 120.213 192 84 192 C 47.787 192 18.188 220.307 16.117 256 L 0 256 C 0 185.308 57.308 128 128 128 Z M 104.117 0 C 106.188 35.694 135.787 64 172 64 C 208.213 64 237.812 35.694 239.883 0 L 256 0 C 256 70.692 198.692 128 128 128 C 57.308 128 0 70.692 0 0 Z"/></svg></a>
+    <div class="pill liquid-glass"><a href="#">Home</a><a href="#">Our Approach</a><a href="#">Healing Methods</a></div>
+    <a class="circ acct liquid-glass" href="#" aria-label="Account"><svg class="i" viewBox="0 0 24 24" stroke-width="1.5"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/></svg></a>
+    <button class="circ mbtn liquid-glass" id="mbtn" aria-label="Open menu" aria-expanded="false">
+      <svg class="i m" viewBox="0 0 24 24" stroke-width="2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+      <svg class="i x" viewBox="0 0 24 24" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </nav>
+  <div class="overlay" id="overlay">
+    <a href="#">Home</a><a href="#">Our Approach</a><a href="#">Healing Methods</a>
+    <div class="acc"><span class="circ liquid-glass"><svg class="i" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5" style="color:rgba(255,255,255,.8)"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/></svg></span>Account</div>
+  </div>
+  <main>
+    <div class="top">
+      <div class="badge liquid-glass">
+        <div class="avs">
+          <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100" alt="">
+          <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100" alt="">
+          <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100" alt="">
+          <img src="https://images.pexels.com/photos/697509/pexels-photo-697509.jpeg?auto=compress&cs=tinysrgb&w=100" alt="">
+        </div>
+        <span>our path to natural wellness</span>
+      </div>
+      <h1>Heal Your Body<br>Naturally</h1>
+      <p>Holistic wellness. Transformative results.</p>
+      <a class="cta liquid-glass" href="#">Begin Your Journey</a>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="tri" id="tri"></div>
+        <div class="v">48 Hours</div><div class="l">Initial Consultation</div>
+      </div>
+      <div class="stat">
+        <div class="grid3" id="g3"></div>
+        <div class="v">Initial Consultation</div><div class="l">Healing Sessions</div>
+      </div>
+    </div>
+  </main>
+</section>
+<script>
+(function () {
+  var tri = document.getElementById('tri'), pts = [[0,0],[0,6],[0,12],[0,17.5],[6,6],[6,12],[6,17.5],[12,12],[12,17.5]];
+  tri.innerHTML = pts.map(function (p) { return '<i style="left:' + p[0] + 'px;top:' + p[1] + 'px"></i>'; }).join('');
+  var g = document.getElementById('g3'), h = '';
+  for (var k = 0; k < 9; k++) h += '<i style="background:' + (k % 2 ? 'rgba(255,255,255,0)' : 'rgba(255,255,255,.6)') + '"></i>';
+  g.innerHTML = h;
+  var hero = document.getElementById('hero'), b = document.getElementById('mbtn');
+  function set(v) { hero.classList.toggle('open', v); b.setAttribute('aria-expanded', String(v)); b.setAttribute('aria-label', v ? 'Close menu' : 'Open menu'); }
+  b.addEventListener('click', function () { set(!hero.classList.contains('open')); });
+  document.querySelectorAll('.overlay a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+})();
+</script>
+</body>
+</html>

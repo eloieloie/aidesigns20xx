@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halo — USD Halo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- TT Norms Pro is self-hosted in the original: Figtree is the closest free geometric sans -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+html, body { font-family: 'TT Norms Pro', 'Figtree', sans-serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: inherit; }
+body { background: #F5F5F5; color: #000; }
+a { color: inherit; text-decoration: none; }
+svg.i { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mx { max-width: 88rem; margin: 0 auto; }
+.first { height: 100vh; height: 100svh; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+nav { position: absolute; top: 0; left: 0; right: 0; z-index: 20; padding: 20px 24px; }
+nav .row { display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 500; letter-spacing: -.025em; }
+.links { display: none; gap: 32px; }
+.links a { font-size: 16px; color: #374151; font-weight: 500; transition: color .2s; }
+.links a:hover { color: #000; }
+.btn { display: inline-flex; align-items: center; background: #000; color: #fff; font-size: 16px; font-weight: 500; border-radius: 999px; transition: background .2s; }
+.btn:hover { background: #1f2937; }
+.btn.plain { padding: 10px 28px; }
+.btn.arrow { gap: 12px; padding: 8px 8px 8px 32px; }
+.btn.arrow .c { background: #fff; border-radius: 50%; padding: 8px; display: grid; color: #000; }
+.hero { flex: 1; padding: 80px 24px 24px; display: flex; align-items: flex-end; }
+.card { position: relative; width: 100%; border-radius: 16px; overflow: hidden; height: calc(100vh - 96px); }
+.card > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ov { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 144px 48px 48px; }
+h1 { font-size: 48px; font-weight: 500; line-height: 1.25; max-width: 36rem; margin-bottom: 16px; letter-spacing: -.04em; }
+.ov p { color: rgba(0,0,0,.7); font-size: 16px; max-width: 28rem; margin-bottom: 32px; line-height: 1.625; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+.mq { margin-top: 96px; width: 100%; max-width: 28rem; overflow: hidden; }
+.track { display: flex; width: max-content; }
+.mq .track { animation: marquee 22s linear infinite; }
+.backers .track { animation: marquee 30s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.mq span { margin: 0 28px; flex-shrink: 0; color: rgba(0,0,0,.6); white-space: nowrap; }
+.backers span { margin: 0 40px; flex-shrink: 0; color: rgba(0,0,0,.5); white-space: nowrap; }
+.info { padding: 96px 24px; }
+.r1 { display: grid; grid-template-columns: 1fr; gap: 48px; margin-bottom: 64px; align-items: start; }
+h2 { font-size: 36px; font-weight: 500; line-height: 1.25; margin-bottom: 32px; letter-spacing: -.03em; }
+.r1 > p { color: rgba(0,0,0,.7); font-size: 24px; line-height: 1.625; }
+.grid4 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.fc { position: relative; border-radius: 16px; overflow: hidden; padding: 28px; min-height: 20rem; display: flex; flex-direction: column; justify-content: space-between; }
+.fc > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; }
+.fc > * { position: relative; }
+.fc h3 { font-size: 24px; font-weight: 500; line-height: 1.375; letter-spacing: -.02em; }
+.fc p { font-size: 16px; max-width: 20rem; }
+.fc.dk { background: #2B2644; }
+.fc.dk h3 { color: #fff; }
+.fc.dk p { color: rgba(255,255,255,.6); }
+.backers { padding: 0 24px; }
+.backers .mx { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+.backers .lead { color: rgba(0,0,0,.7); font-size: 16px; line-height: 1.625; }
+.backers .clip { overflow: hidden; }
+.uses { padding: 96px 24px; }
+.uses .mx { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+.eyebrow { color: rgba(0,0,0,.6); font-size: 14px; margin-bottom: 8px; }
+.uses h2 { font-size: 48px; line-height: 1; margin-bottom: 24px; letter-spacing: -.04em; }
+.uses .lp { color: rgba(0,0,0,.6); font-size: 16px; line-height: 1.625; max-width: 24rem; }
+.vid { position: relative; border-radius: 24px; overflow: hidden; min-height: 720px; }
+.vid > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vid .in { position: relative; z-index: 10; padding: 40px; }
+.vid h3 { font-size: 36px; font-weight: 500; line-height: 1.25; margin-bottom: 20px; letter-spacing: -.03em; }
+.vid p { color: rgba(0,0,0,.7); font-size: 16px; max-width: 28rem; margin-bottom: 32px; }
+.km { display: inline-flex; align-items: center; gap: 12px; font-weight: 500; }
+.km .c { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: grid; place-items: center; transition: background .2s; }
+.km:hover .c { background: #fff; }
+@media (min-width: 640px) { .grid4 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 768px) {
+  .links { display: flex; }
+  h1 { font-size: 60px; }
+  .ov p { font-size: 18px; }
+  .btn.arrow.lg { font-size: 18px; }
+  .r1 { grid-template-columns: 1fr 1fr; }
+  h2 { font-size: 48px; }
+  .r1 > p { font-size: 30px; }
+  .backers .mx { grid-template-columns: 1fr 3fr; }
+  .uses .mx { grid-template-columns: 1fr 1fr; }
+  .uses .l { padding: 8px 48px 0 0; }
+  .uses h2 { font-size: 60px; }
+  .vid .in { padding: 48px; }
+  .vid h3 { font-size: 48px; }
+}
+@media (min-width: 1024px) { .grid4 { grid-template-columns: repeat(4, 1fr); } .fc.span2 { grid-column: span 2; } }
+@media (max-width: 640px) { .ov { padding: 112px 24px 32px; } }
+</style>
+</head>
+<body>
+<div class="first">
+  <nav><div class="row mx">
+    <a class="logo" href="#"><svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M 128.005 191.173 C 128.448 156.208 156.93 128 192 128 L 192 64 L 128 64 C 128 99.346 99.346 128 64 128 L 64 192 L 128 192 Z M 192 256 L 64 256 C 28.654 256 0 227.346 0 192 L 0 64 L 64 64 L 64 0 L 192 0 C 227.346 0 256 28.654 256 64 L 256 192 L 192 192 Z"/></svg>Halo</a>
+    <div class="links"><a href="#">Network</a><a href="#">Ecosystem</a><a href="#">Rewards</a><a href="#">Help</a><a href="#">News</a></div>
+    <a class="btn plain" href="#">Open Wallet</a>
+  </div></nav>
+  <section class="hero"><div class="card">
+    <video crossorigin="anonymous" src="https://meez.design/web/media/ext/96b0a69bacbd9f05.mp4" autoplay muted loop playsinline></video>
+    <div class="ov">
+      <h1>Your Wealth<br>Works</h1>
+      <p>An automated, reward-powered digital dollar built for native passive earnings and effortless connection into DeFi.</p>
+      <a class="btn arrow lg" href="#">Join us<span class="c"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+      <div class="mq"><div class="track" id="brands"></div></div>
+    </div>
+  </div></section>
+</div>
+<section class="info"><div class="mx">
+  <div class="r1">
+    <div><h2>Meet USD Halo.</h2><a class="btn arrow" href="#">Discover it<span class="c"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+    <p>USD Halo is a reward-earning dollar coin that lets your savings grow while remaining tied to the U.S. dollar.</p>
+  </div>
+  <div class="grid4">
+    <div class="fc span2"><img crossorigin="anonymous" src="https://meez.design/web/media/ext/1ff5172230c90957.png" alt=""><h3>Savings that bloom</h3><p style="color:rgba(0,0,0,.7)">Gain steady returns as your dollar tokens are routed into top-performing DeFi strategies.</p></div>
+    <div class="fc dk"><h3>Always fluid,<br>always pegged.</h3><p>Keep fully dollar-anchored with on-demand access to funds — no lockups or waits.</p></div>
+    <div class="fc dk"><h3>Fully<br>automated</h3><p>Skip the task of tuning positions yourself. USD Halo runs in the background for you.</p></div>
+  </div>
+</div></section>
+<section class="backers"><div class="mx">
+  <p class="lead">Funded by premier partners<br>and forward-thinking leaders.</p>
+  <div class="clip"><div class="track" id="backers"></div></div>
+</div></section>
+<section class="uses"><div class="mx">
+  <div class="l">
+    <div class="eyebrow">USD Halo in Practice</div>
+    <h2>Use modes</h2>
+    <p class="lp">USD Halo powers a wide range of modes for builders, companies and treasuries wanting safe and rewarding stablecoin integrations plus more</p>
+  </div>
+  <div class="vid">
+    <video crossorigin="anonymous" src="https://meez.design/web/media/ext/6ca06be4279f8beb.mp4" autoplay muted loop playsinline></video>
+    <div class="in">
+      <h3>Commerce</h3>
+      <p>Lift customer retention by offering USD Halo, a trusted dollar-backed stablecoin with strong yields, letting your patrons earn with zero effort on your platform.</p>
+      <a class="km" href="#"><span class="c"><svg class="i" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>Know more</a>
+    </div>
+  </div>
+</div></section>
+<script>
+(function () {
+  function fill(id, items) {
+    var html = items.map(function (b) { return '<span style="' + b[1] + '">' + b[0] + '</span>'; }).join('');
+    document.getElementById(id).innerHTML = html + html.replace(/<span /g, '<span aria-hidden="true" ');
+  }
+  fill('brands', [
+    ['Stripe', 'font-family:Georgia,serif;font-weight:700;letter-spacing:-0.02em;font-size:15px'],
+    ['Coinbase', 'font-family:Arial,sans-serif;font-weight:900;letter-spacing:0.08em;font-size:13px;text-transform:uppercase'],
+    ['Uniswap', "font-family:'Trebuchet MS',sans-serif;font-weight:600;letter-spacing:0.01em;font-size:15px;font-style:italic"],
+    ['Aave', "font-family:'Courier New',monospace;font-weight:700;letter-spacing:0.12em;font-size:13px;text-transform:uppercase"],
+    ['Compound', "font-family:Palatino,'Book Antiqua',serif;font-weight:400;letter-spacing:-0.01em;font-size:16px"],
+    ['MakerDAO', "font-family:Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:0.04em;font-size:14px"],
+    ['Chainlink', 'font-family:Verdana,sans-serif;font-weight:700;letter-spacing:-0.03em;font-size:13px']
+  ]);
+  fill('backers', [
+    ['Fundamental Labs', "font-family:'Times New Roman',serif;font-weight:400;letter-spacing:0.02em;font-size:14px"],
+    ['KUCOIN', "font-family:'Arial Black',sans-serif;font-weight:900;letter-spacing:0.08em;font-size:16px"],
+    ['NGC', 'font-family:Impact,sans-serif;font-weight:700;letter-spacing:0.05em;font-size:18px'],
+    ['NxGen', 'font-family:Georgia,serif;font-weight:600;letter-spacing:-0.02em;font-size:17px'],
+    ['Matter Labs', 'font-family:Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-0.01em;font-size:15px'],
+    ['DEXTools', 'font-family:Verdana,sans-serif;font-weight:700;letter-spacing:0.06em;font-size:14px;text-transform:uppercase'],
+    ['NGRAVE', "font-family:'Courier New',monospace;font-weight:700;letter-spacing:0.18em;font-size:14px"],
+    ['Polychain', 'font-family:Palatino,serif;font-weight:500;letter-spacing:0.03em;font-size:15px']
+  ]);
+})();
+</script>
+</body>
+</html>

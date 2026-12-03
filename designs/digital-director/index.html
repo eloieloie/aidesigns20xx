@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam Roberts - Design &amp; Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Font from OnlineWebFonts (www.onlinewebfonts.com), licensed CC BY 4.0. The meez.design font URL served a stylesheet, not a font, so the @font-face points at its files directly. -->
+<style>
+@font-face { font-family: 'basis33'; font-display: swap; font-weight: normal; font-style: normal;
+  src: url('https://db.onlinewebfonts.com/t/d08bafd725a4cfc309efb5a88e0b63a5.woff2') format('woff2'), url('https://db.onlinewebfonts.com/t/d08bafd725a4cfc309efb5a88e0b63a5.woff') format('woff'), url('https://db.onlinewebfonts.com/t/d08bafd725a4cfc309efb5a88e0b63a5.ttf') format('truetype'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+ul { list-style: none; }
+.font-pixel { font-family: 'basis33', monospace; }
+.root { position: relative; height: 100vh; height: 100svh; width: 100%; overflow: hidden; background: #000; color: #fff; }
+.root > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.content { position: relative; z-index: 10; display: flex; height: 100%; flex-direction: column; padding: 0 20px; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+.links { display: none; gap: 32px; font-size: 14px; letter-spacing: .025em; }
+.links a, .icon-btn { transition: opacity .2s; }
+.links a:hover, .icon-btn:hover { opacity: .7; }
+.icon-btn { padding: 8px; display: grid; }
+.meta { margin-top: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.meta h2 { font-size: 18px; font-weight: 400; letter-spacing: .025em; line-height: 1.25; }
+.meta h2 .font-pixel { display: block; font-size: 24px; }
+.r-sm { text-align: right; }
+.ast { font-size: 10px; color: rgba(255,255,255,.5); margin-top: 12px; }
+.blurb { margin-top: 4px; font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.625; }
+.lab { font-size: 16px; letter-spacing: .1em; color: rgba(255,255,255,.5); text-transform: uppercase; margin-bottom: 12px; }
+.body { font-size: 14px; color: rgba(255,255,255,.9); line-height: 1.625; }
+.body li + li { margin-top: 2px; }
+.spacer { flex: 1; }
+.bottom { padding-bottom: 16px; }
+.rowA { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: end; }
+h1 { font-size: 30px; letter-spacing: .025em; text-transform: uppercase; font-weight: 400; line-height: .72; }
+h1 .font-pixel { font-weight: 400; font-size: 1.25em; display: inline-block; line-height: 1; vertical-align: baseline; }
+.right { display: flex; flex-direction: column; gap: 16px; justify-content: flex-end; }
+.reel { align-self: flex-start; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(255,255,255,.3); padding: 12px 24px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); background: rgba(255,255,255,.05); transition: background .2s; font-size: 14px; letter-spacing: .05em; }
+.reel:hover { background: rgba(255,255,255,.1); }
+.awards { align-self: flex-start; display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; font-size: 14px; color: rgba(255,255,255,.8); }
+.chip { background: #0B0B0B; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+.chip small { color: rgba(255,255,255,.5); font-size: 12px; }
+.rowB { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 8px; padding-top: 16px; font-size: 12px; color: rgba(255,255,255,.6); }
+.rowB a { color: #ef4444; transition: color .2s; }
+.rowB a:hover { color: #f87171; }
+.mm { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: all .5s cubic-bezier(0.16,1,0.3,1); }
+.mm.open { opacity: 1; pointer-events: auto; }
+.mm header { display: flex; align-items: center; justify-content: space-between; padding: 24px; }
+.mm nav { flex: 1; flex-direction: column; justify-content: center; gap: 32px; padding: 0; }
+.mm nav a { font-size: 24px; letter-spacing: .1em; opacity: 0; transform: translateY(16px); transition: all .5s cubic-bezier(0.16,1,0.3,1); transition-delay: 0ms; }
+.mm.open nav a { opacity: 1; transform: none; }
+@media (min-width: 640px) {
+  .content { padding: 0 24px; }
+  .meta { gap: 24px; }
+  .rowA { gap: 24px; }
+  h1 { font-size: 36px; }
+  .right { gap: 24px; }
+  .awards { gap: 12px; }
+  .chip { padding: 8px 16px; }
+  .rowB { margin-top: 20px; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rowB .rt { text-align: right; }
+}
+@media (min-width: 768px) {
+  .content { padding: 0 40px; }
+  .links { display: flex; }
+  .icon-btn.ham { display: none; }
+  .meta h2 { font-size: 20px; }
+  .meta h2 .font-pixel { font-size: 30px; }
+  h1 { font-size: 48px; }
+}
+@media (min-width: 1024px) {
+  .root > video { transform: scale(1.2); }
+  .content { padding: 0 56px; }
+  .meta { grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .r-sm { text-align: left; }
+  .rowA { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 3.75rem; }
+  .awards { align-self: flex-end; }
+}
+@media (min-width: 1280px) { h1 { font-size: 4.25rem; } }
+</style>
+</head>
+<body>
+<div class="root">
+  <video crossorigin="anonymous" src="https://meez.design/web/media/prompt-media/v/5198a3596261af2f.mp4" autoplay muted loop playsinline></video>
+  <div class="content">
+    <nav>
+      <a href="#" aria-label="Grilled Pixels"><svg width="28" height="28" viewBox="0 0 256 256" fill="none"><path d="M 160 88 L 194 34 L 216 0 L 256 0 L 256 40 L 221.5 93.5 L 200 128 L 256 128 L 256 256 L 96 256 L 96 168 L 64.246 220 L 40 256 L 0 256 L 0 216 L 34 162 L 56 128 L 0 128 L 0 0 L 160 0 Z" fill="white"/></svg></a>
+      <div class="links"><a href="#">ABOUT</a><a href="#">PROCESS</a><a href="#">PROJECTS</a><a href="#">CATALOG</a><a href="#">D.O.T</a><a href="#">TALK</a></div>
+      <button class="icon-btn ham" id="open" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>
+    </nav>
+    <div class="meta">
+      <div>
+        <h2>ADAM<span class="font-pixel">ROBERTS</span></h2>
+        <div class="ast">*</div>
+        <p class="blurb font-pixel">Grilled Pixels is my<br>personal brand - I came up<br>with it in 2004 based on<br>"cooking up ideas"</p>
+      </div>
+      <div class="r-sm"><h2>DESIGN &amp;<span class="font-pixel">ENGINEERING</span></h2></div>
+      <div>
+        <div class="lab font-pixel">What I Do</div>
+        <p class="body" style="max-width:220px">I create the top 1% of experiences for brands and digital products</p>
+      </div>
+      <div class="r-sm">
+        <div class="lab font-pixel">Services</div>
+        <ul class="body"><li>Branding</li><li>Creative Direction &amp; Strategy</li><li>UX/UI Design</li><li>Web Development (React/Nextjs)</li><li>3D, WebGL / Photography</li><li>Video &amp; Animation</li></ul>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="bottom">
+      <div class="rowA">
+        <h1>I bring the<br><span class="font-pixel">UNEXPECTED</span> to<br>brand &amp; digital<br><span class="font-pixel">EXPERIENCES</span></h1>
+        <div class="right">
+          <button class="reel"><svg width="14" height="14" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2" stroke-linejoin="round"><path d="M6 3l14 9-14 9V3z"/></svg>PLAY SHOWREEL</button>
+          <div class="awards">
+            <div class="chip"><b style="font-size:16px;letter-spacing:-.025em">FWA</b><small>x1</small></div>
+            <div class="chip"><b style="font-size:20px">W.</b><small>x7</small></div>
+            <div class="chip"><b style="font-size:12px;letter-spacing:-.025em">CSSDesignAwards</b><small>x22</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="rowB">
+        <p>Open to freelance, contract or full-time. <a href="#">Schedule a call</a></p>
+        <p class="rt">5 full cases &bull; 82 archive fragments &bull; 22 catalog items</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mm" id="mm">
+  <header>
+    <svg width="28" height="28" viewBox="0 0 256 256" fill="none"><path d="M 160 88 L 194 34 L 216 0 L 256 0 L 256 40 L 221.5 93.5 L 200 128 L 256 128 L 256 256 L 96 256 L 96 168 L 64.246 220 L 40 256 L 0 256 L 0 216 L 34 162 L 56 128 L 0 128 L 0 0 L 160 0 Z" fill="white"/></svg>
+    <button class="icon-btn" id="close" aria-label="Close menu" style="color:#fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </header>
+  <nav style="display:flex;align-items:center;color:#fff"><a href="#">ABOUT</a><a href="#">PROCESS</a><a href="#">PROJECTS</a><a href="#">CATALOG</a><a href="#">D.O.T</a><a href="#">TALK</a></nav>
+</div>
+<script>
+(function () {
+  var mm = document.getElementById('mm'), links = mm.querySelectorAll('nav a');
+  function set(v) {
+    mm.classList.toggle('open', v);
+    links.forEach(function (a, i) { a.style.transitionDelay = v ? (100 + i * 60) + 'ms' : '0ms'; });
+  }
+  document.getElementById('open').addEventListener('click', function () { set(true); });
+  document.getElementById('close').addEventListener('click', function () { set(false); });
+  links.forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+})();
+</script>
+</body>
+</html>

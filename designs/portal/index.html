@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal — Lock Down Your Passwords</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Helvetica Now Display Bold has no free CDN: heading falls back to Helvetica Neue / Inter bold */
+:root { --font-heading: 'Helvetica Now Display Bold', 'Helvetica Neue', 'Inter', sans-serif; --font-body: 'Inter', sans-serif; --color-text: #192837; --color-accent: #7342E2; --color-login-bg: #F2F2EE; }
+* { box-sizing: border-box; }
+body { font-family: var(--font-body); color: var(--color-text); margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+svg.i { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.page { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.page > video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+nav { position: relative; z-index: 10; max-width: 1280px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.links { display: none; gap: 32px; }
+.links a { font-size: 14px; font-weight: 500; transition: opacity .2s; }
+.links a:hover { opacity: .7; }
+.btns { display: none; gap: 12px; }
+.pill { font-size: 14px; font-weight: 600; padding: 10px 20px; border-radius: 999px; transition: box-shadow .2s, transform .15s; display: inline-flex; justify-content: center; }
+.pill:hover { box-shadow: 0 4px 14px rgba(25,40,55,.15); }
+.pill:active { transform: scale(.95); }
+.p-acc { background: #7342E2; color: #fff; }
+.p-log { background: #F2F2EE; color: var(--color-text); }
+.ham { display: grid; place-items: center; }
+.backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(25,40,55,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.sheet { position: fixed; top: 0; right: 0; z-index: 50; width: min(88vw, 360px); height: 100dvh; background: #CFC8C5; box-shadow: -12px 0 48px rgba(25,40,55,.18); transform: translateX(100%); transition: transform .35s cubic-bezier(.55,0,1,.45); display: flex; flex-direction: column; }
+.open .backdrop { opacity: 1; pointer-events: auto; }
+.open .sheet { transform: none; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.sh-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; }
+.x { width: 40px; height: 40px; border-radius: 50%; background: rgba(25,40,55,.1); display: grid; place-items: center; transition: transform .15s; }
+.x:active { transform: scale(.9); }
+.div { height: 1px; background: rgba(25,40,55,.12); margin: 0 24px; }
+.sh-links { display: flex; flex-direction: column; gap: 4px; padding: 16px; }
+.sh-links a { font-size: 1.1rem; font-weight: 500; padding: 12px 16px; border-radius: 12px; transition: background .2s; opacity: 0; transform: translateX(24px); }
+.sh-links a:hover { background: rgba(0,0,0,.1); }
+.open .sh-links a { animation: slin .4s forwards; }
+@keyframes slin { to { opacity: 1; transform: none; } }
+.sh-cta { margin-top: auto; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.sh-cta .pill { padding: 14px; font-size: .95rem; }
+.hero { position: relative; z-index: 10; max-width: 1280px; margin: 0 auto; padding: clamp(40px, 8vw, 72px) 20px 48px; }
+.inner { max-width: 660px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+h1 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.65rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -.01em; margin: 0; }
+h1 .nw { white-space: nowrap; }
+h1 svg { display: inline; vertical-align: middle; position: relative; top: -2px; margin: 0 4px; color: #192837; width: 24px; height: 24px; }
+h1 svg.fp { margin: 0 0 0 6px; }
+.inner p { font-size: clamp(.9rem, 2.5vw, 1.1rem); opacity: .8; max-width: 560px; line-height: 1.65; margin: 20px 0 0; }
+.go { margin-top: 32px; display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; min-width: 210px; padding: 17px 24px; border-radius: 50px; background: #7342E2; color: #fff; font-size: clamp(.9rem, 2vw, 1rem); font-weight: 600; box-shadow: 0 4px 24px rgba(115,66,226,.28); transition: transform .2s, filter .2s; }
+.go:hover { transform: scale(1.04); filter: brightness(1.1); }
+.go:active { transform: scale(.96); }
+.fu { opacity: 0; transform: translateY(28px); animation: fu .6s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes fu { to { opacity: 1; transform: none; } }
+@media (min-width: 640px) { nav { padding: 20px 32px; } }
+@media (min-width: 768px) { .links, .btns { display: flex; } .ham, .backdrop, .sheet { display: none; } }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <video crossorigin="anonymous" src="https://meez.design/web/media/ext/25f7c4381c7e64d5.mp4" autoplay muted loop playsinline></video>
+  <nav>
+    <a href="#" class="logo" aria-label="Portal"><svg width="32" height="32" viewBox="0 0 256 256"><path fill="#192837" d="M 64 128 L 64.5 128 L 32 95 L 0 64 L 0 0 L 64 0 L 128 64 L 128 64.5 L 161 32 L 192 0 L 256 0 L 256 64 L 192 128 L 128 128 L 128 192 L 96 223 L 63.5 256 L 0 256 L 0 192 Z M 256 192 L 224 223 L 191.5 256 L 128 256 L 128 192 L 192 128 L 256 128 Z"/></svg></a>
+    <div class="links"><a href="#">Vault</a><a href="#">Plans</a><a href="#">Install</a><a href="#">News</a><a href="#">Help</a></div>
+    <div class="btns"><a class="pill p-acc" href="#">Start For Free</a><a class="pill p-log" href="#">Sign In</a></div>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>
+  </nav>
+  <div class="backdrop" id="bd"></div>
+  <aside class="sheet" aria-label="Menu">
+    <div class="sh-head">
+      <svg width="32" height="32" viewBox="0 0 256 256"><path fill="#192837" d="M 64 128 L 64.5 128 L 32 95 L 0 64 L 0 0 L 64 0 L 128 64 L 128 64.5 L 161 32 L 192 0 L 256 0 L 256 64 L 192 128 L 128 128 L 128 192 L 96 223 L 63.5 256 L 0 256 L 0 192 Z M 256 192 L 224 223 L 191.5 256 L 128 256 L 128 192 L 192 128 L 256 128 Z"/></svg>
+      <button class="x" id="x" aria-label="Close menu"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="div"></div>
+    <div class="sh-links"><a href="#" style="animation-delay:.18s">Vault</a><a href="#" style="animation-delay:.25s">Plans</a><a href="#" style="animation-delay:.32s">Install</a><a href="#" style="animation-delay:.39s">News</a><a href="#" style="animation-delay:.46s">Help</a></div>
+    <div class="sh-cta"><a class="pill p-acc" href="#">Start For Free</a><a class="pill p-log" href="#">Sign In</a></div>
+  </aside>
+  <section class="hero">
+    <div class="inner">
+      <h1 class="fu" style="animation-delay:0s">
+        <span class="nw">Lock<svg class="i" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Down Your<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>Passwords</span><br>
+        with Ironclad Security<svg class="i fp" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+      </h1>
+      <p class="fu" style="animation-delay:.15s">Zero stress, total control. Unbreakable storage, one-tap access, and pro-grade tools for your non-stop world.</p>
+      <a class="go fu" href="#" style="animation-delay:.3s">Get It Free<svg class="i" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 16 4-4-4-4M8 12h8"/></svg></a>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var page = document.getElementById('page'), ham = document.getElementById('ham');
+  function set(v) { page.classList.toggle('open', v); ham.setAttribute('aria-expanded', String(v)); }
+  ham.addEventListener('click', function () { set(true); });
+  document.getElementById('x').addEventListener('click', function () { set(false); });
+  document.getElementById('bd').addEventListener('click', function () { set(false); });
+  // restart staggered link animation on each open
+  ham.addEventListener('click', function () { document.querySelectorAll('.sh-links a').forEach(function (a) { a.style.animation = 'none'; a.offsetWidth; a.style.animation = ''; }); });
+})();
+</script>
+</body>
+</html>
