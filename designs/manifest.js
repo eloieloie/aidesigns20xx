@@ -4,6 +4,23 @@
 // Optional `cycle: false`: leave the design out of the home page's automatic rotation.
 window.DESIGNS = [
   {
+    folder: 'tokari',
+    title: 'Tokari — AI Gateway Dashboard',
+    description: 'LLM spend dashboard on a warm paper ground: capsule bar charts, a sunrise-gradient wallet card, a token-routing flow and a dark model-speed slab.',
+    type: 'Page',
+    tint: '#c5ee5c',
+    prompt: `Build a single-page "AI gateway" analytics dashboard called Tokari (Overview screen) in plain HTML/CSS/vanilla JS, no build step.
+
+Look: warm paper page (#f1efea), near-white rounded cards (20px radius, soft shadow), ink #161514, lime accent #c5ee5c, coral #ff8a5b, yellow #f4d23c. Font Urbanist (400-700). Everything is pill-shaped: buttons, chips, nav items, bars.
+
+Layout:
+- Left floating white sidebar (248px, 28px radius): logo mark (dark rounded square with three stacked bars, top one lime) + "Tokari" + fold button, a workspace switcher ("Quarry Labs · Scale plan · Production"), grouped nav (Monitor: Overview/Usage/Models/Agents; Spend: Billing/Prompt cache; Control: Guardrails/Request logs/API keys; Workspace: Team/Settings/Help) with line icons, active item a lime pill, coral count badges on Agents (1) and Guardrails (3), and a dark mini wallet card pinned at the bottom ($10,750, lime progress bar, "Lasts ~35 days at this pace"). The fold button collapses it to an icon rail.
+- Top bar: wide pill search ("Search agents, models, keys, requests…" with a ⌘K chip), amber "1 agent failing" pill, round notification / light-dark switch / settings buttons, avatar pill.
+- Heading "Good afternoon, Amara" (36px, 600, tight tracking) with a muted subline, and "Top up" (outline) and "New API key" (dark) pill buttons on the right.
+- 12-column grid, 14px gap: Spend & savings (full width): 24h/7d/30d segmented control, $2,168 total, lime "$749 saved" chip, green "↓ 4.3%" chip, legend, and a 7-column capsule chart (46px wide grey pills, stacked spend + lighter "saved by cache" segment) where the selected day turns ink + lime and shows a black tooltip ($214.60, $77.64 saved). Then API wallet (coral→yellow→lime 118° gradient card, auto-refill pill switch, $10,750.16 balance, three round dark buttons) beside a stack of Monthly budget (30 pills, 23 lime, a rust forecast marker, "$1,264 to spare") and Peak request load (25 vertical ticks, tallest one ink). Token routing (a dark Gateway node fanning out with curved tracks and animated dotted flow lines to six model pills, the top one lime). Model speed & cache: a full-width near-black slab with a Speed/Quality toggle, six capsule columns with a white tooltip on the active one, and two tiles (66% cache hit, lime 0.9s median reply). Prompt cache: a 40-tick half-circle gauge in yellow with a lime tail, 66%, cached/fresh input rows, a dark "Guardrails" pill. Cost by agent: $8,379, a segmented share bar, a list whose top row is peach. Latest requests: status pill + agent + model/tokens + cost/latency rows with a pulsing live dot. Active agents: 2x2 grey tiles with icon, description, avatar, spend and model tags; the failing one is peach.
+- Light/dark switch with a View Transition and localStorage; count-up numbers, staggered capsule fill, flowing dashes; prefers-reduced-motion respected.`
+  },
+  {
     folder: 'crosta',
     title: 'Crosta — Pie Shop',
     description: 'Scroll-driven pie shop: clock-hand wipe between flavours, colour flood, flavour dial and a real slice pull-out.',

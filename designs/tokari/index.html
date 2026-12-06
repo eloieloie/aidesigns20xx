@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview — Tokari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tokari-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41m11.32-11.32 1.41-1.41M2 12h2m16 0h2M6.34 6.34 4.93 4.93m14.14 14.14-1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="app">
+  <aside class="side" aria-label="Main">
+    <div class="side__top">
+      <a class="brand" href="#/overview" aria-label="Tokari — Overview">
+        <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand__name">Tokari</span>
+      </a>
+      <button class="side__fold" type="button" aria-label="Fold the sidebar"><svg class="i"><use href="#i-left"/></svg></button>
+    </div>
+
+    <button class="ws" type="button">
+      <span class="ws__chip">QL</span>
+      <span class="ws__txt"><b>Quarry Labs</b><small>Scale plan · Production</small></span>
+      <svg class="i"><use href="#i-down"/></svg>
+    </button>
+
+    <nav class="nav" aria-label="Pages">
+      <span class="nav__pill" aria-hidden="true"></span>
+      <span class="nav__label">Monitor</span>
+      <a href="#/overview" data-route="overview" aria-current="page"><svg class="i"><use href="#i-grid"/></svg>Overview</a>
+      <a href="#/usage" data-route="usage"><svg class="i"><use href="#i-activity"/></svg>Usage</a>
+      <a href="#/models" data-route="models"><svg class="i"><use href="#i-cpu"/></svg>Models</a>
+      <a href="#/agents" data-route="agents"><svg class="i"><use href="#i-bot"/></svg>Agents<span class="badge" title="1 need attention">1</span></a>
+      <span class="nav__label">Spend</span>
+      <a href="#/billing" data-route="billing"><svg class="i"><use href="#i-wallet"/></svg>Billing</a>
+      <a href="#/cache" data-route="cache"><svg class="i"><use href="#i-db"/></svg>Prompt cache</a>
+      <span class="nav__label">Control</span>
+      <a href="#/guardrails" data-route="guardrails"><svg class="i"><use href="#i-shield"/></svg>Guardrails<span class="badge" title="3 need attention">3</span></a>
+      <a href="#/logs" data-route="logs"><svg class="i"><use href="#i-code"/></svg>Request logs</a>
+      <a href="#/keys" data-route="keys"><svg class="i"><use href="#i-key"/></svg>API keys</a>
+      <span class="nav__label">Workspace</span>
+      <a href="#/team" data-route="team"><svg class="i"><use href="#i-users"/></svg>Team</a>
+      <a href="#/settings" data-route="settings"><svg class="i"><use href="#i-gear"/></svg>Settings</a>
+      <a href="#/help" data-route="help"><svg class="i"><use href="#i-help"/></svg>Help</a>
+    </nav>
+
+    <a class="mini-wallet" href="#/billing" aria-label="Wallet $10,750, lasts about 35 days">
+      <span class="mini-wallet__row"><span>Wallet</span><span>Auto-refill on</span></span>
+      <span class="mini-wallet__amt">$10,750</span>
+      <span class="mini-wallet__bar"><i></i></span>
+      <span class="mini-wallet__note">Lasts ~35 days at this pace</span>
+    </a>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <label class="search">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input type="search" placeholder="Search agents, models, keys, requests…" aria-label="Search agents, models, keys and requests">
+        <kbd>⌘K</kbd>
+      </label>
+      <a class="failing" href="#/agents"><span class="failing__dot" aria-hidden="true"></span>1 agent failing</a>
+      <button class="round" id="bell" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Notifications, 3 unread"><svg class="i"><use href="#i-bell"/></svg><span class="round__dot" aria-hidden="true"></span></button>
+      <button class="round" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="i i-sun"><use href="#i-sun"/></svg><svg class="i i-moon"><use href="#i-moon"/></svg></button>
+      <a class="round" href="#/settings/appearance" aria-label="Settings and appearance"><svg class="i"><use href="#i-gear"/></svg></a>
+      <a class="acct" href="#/settings/profile" aria-label="Amara Osei — account"><span class="av av--a" aria-hidden="true">A</span><svg class="i"><use href="#i-down"/></svg></a>
+    </div>
+
+    <div id="view-overview">
+    <header class="hello">
+      <div>
+        <h1>Good afternoon, Amara</h1>
+        <p>Thursday, November 26 · $215 spent so far today · 66% of input from cache · 7 agents live</p>
+      </div>
+      <div class="hello__act">
+        <a class="btn" href="#/billing/topup"><svg class="i"><use href="#i-plus"/></svg>Top up</a>
+        <a class="btn btn--dark" href="#/keys/new"><svg class="i"><use href="#i-key"/></svg>New API key</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card ov-spend" aria-label="Spend &amp; savings">
+        <div class="head">
+          <div><h2>Spend &amp; savings</h2><p>All models, all projects</p></div>
+          <div class="seg" role="group" aria-label="Time span">
+            <button type="button" data-span="24h">24h</button>
+            <button type="button" data-span="7d" aria-pressed="true">7d</button>
+            <button type="button" data-span="30d">30d</button>
+          </div>
+        </div>
+        <div class="spend-row">
+          <span class="big" id="spend-total">$2,168</span>
+          <span class="chip chip--lime"><svg class="i"><use href="#i-db"/></svg><span id="spend-saved">$749 saved</span></span>
+          <span class="chip chip--good" id="spend-delta">↓ 4.3%</span>
+          <span class="legend"><span><i class="dot dot--ink"></i>Spend</span><span><i class="dot dot--lime"></i>Saved by cache</span></span>
+        </div>
+        <div class="cap" id="cap-spend" role="group" aria-label="Spend and cache savings, 7d" style="--th:174px"></div>
+      </section>
+
+      <section class="ov-wallet" aria-label="API wallet">
+        <div class="head">
+          <div><h2>API wallet</h2><p>Prepaid credit for every key</p></div>
+          <label class="auto"><span>Auto-refill</span><input type="checkbox" role="switch" checked aria-label="Auto-refill"><i aria-hidden="true"></i></label>
+        </div>
+        <div class="ov-wallet__mid">
+          <span class="ov-wallet__lbl">Balance</span>
+          <span class="ov-wallet__amt" data-count="10750.16" data-dec="2" data-pre="$">$10,750.16</span>
+          <span class="ov-wallet__note">Lasts ~35 days at this week’s pace</span>
+        </div>
+        <div class="ov-wallet__foot">
+          <span>Last top-up <b>$15,000</b> · Oct 17</span>
+          <span class="ov-wallet__btns">
+            <a href="#/billing/topup" aria-label="Top up the wallet"><svg class="i"><use href="#i-plus"/></svg></a>
+            <a href="#/billing/methods" aria-label="Add a card"><svg class="i"><use href="#i-card"/></svg></a>
+            <a href="#/billing/wallet" aria-label="Wallet history"><svg class="i"><use href="#i-arrow"/></svg></a>
+          </span>
+        </div>
+      </section>
+
+      <div class="ov__stack">
+        <section class="card" aria-label="Monthly budget">
+          <div class="head">
+            <div><h2>Monthly budget</h2><p>November · day 26 of 30</p></div>
+            <a class="btn btn--sm" href="#/billing/budgets">Edit</a>
+          </div>
+          <div class="budget-row">
+            <span class="mid" data-count="8379" data-pre="$">$8,379</span>
+            <span class="muted-sm">of $11,000</span>
+            <span class="chip">76%</span>
+          </div>
+          <div class="dpills" id="dpills" role="meter" aria-label="Spent 76% of the monthly budget" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"></div>
+          <p class="forecast"><i aria-hidden="true"></i>Forecast $9,736 by month end · <b>$1,264 to spare</b></p>
+        </section>
+        <section class="card" aria-label="Peak request load">
+          <div class="head">
+            <div><h2>Peak request load</h2><p>Last 24 hours, per minute</p></div>
+            <span class="chip">34% of limit</span>
+          </div>
+          <div class="peak">
+            <div class="peak__n"><span class="mid2" data-count="1009" data-fmt="int">1,009</span><small>req/min at 1:00 PM</small></div>
+            <div class="ticks" id="ticks" role="img" aria-label="Peak requests per minute by hour; highest 1,009"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card ov-flow" aria-label="Token routing">
+        <div class="head">
+          <div><h2>Token routing</h2><p>Where today’s tokens went</p></div>
+          <a class="btn btn--sm" href="#/models/routing">Rules</a>
+        </div>
+        <div class="flow-row"><span class="mid" data-count="135.0" data-dec="1" data-suf="M">135.0M</span><span class="chip chip--lime">+1% vs last week</span></div>
+        <div class="flow" id="flow"></div>
+      </section>
+
+      <section class="slab ov-speed" aria-label="Model speed &amp; cache">
+        <div class="head">
+          <div><h2>Model speed &amp; cache</h2><p>Tokens per second, streamed</p></div>
+          <div class="seg seg--dark" role="group" aria-label="Compare by">
+            <button type="button" data-mode="speed" aria-pressed="true">Speed</button>
+            <button type="button" data-mode="quality">Quality</button>
+          </div>
+        </div>
+        <div class="cap cap--dark" id="cap-speed" role="group" aria-label="Models by speed" style="--th:84px"></div>
+        <div class="tiles">
+          <div class="tile"><b data-count="66" data-suf="%">66%</b><span>Cache hit today</span></div>
+          <div class="tile tile--lime"><b data-count="0.9" data-dec="1" data-suf="s">0.9s</b><span>Median reply</span></div>
+        </div>
+      </section>
+
+      <section class="card ov-cache" aria-label="Prompt cache">
+        <div class="head">
+          <div><h2>Prompt cache</h2><p>Input served from cache, today</p></div>
+          <a class="btn btn--sm" href="#/cache/overview">Details</a>
+        </div>
+        <div class="gauge" role="meter" aria-label="Cache hit rate today" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
+          <svg id="gauge" viewBox="0 0 210 108" aria-hidden="true"></svg>
+          <div class="gauge__txt"><b data-count="66" data-suf="%">66%</b><small>$78 saved</small></div>
+        </div>
+        <ul class="kv">
+          <li><span><i class="dot dot--lime"></i>Cached input</span><b>70.2M</b></li>
+          <li><span><i class="dot dot--track"></i>Fresh input</span><b>36.5M</b></li>
+        </ul>
+        <a class="guard" href="#/guardrails/policies"><svg class="i"><use href="#i-shield"/></svg><b>Guardrails</b><span>6 on · 3 to review</span></a>
+      </section>
+
+      <section class="card ov-agentcost" aria-label="Cost by agent">
+        <div class="head">
+          <div><h2>Cost by agent</h2><p>This month, across 9 agents</p></div>
+          <span class="chip">Nov 2026</span>
+        </div>
+        <div class="mid" data-count="8379" data-pre="$">$8,379</div>
+        <div class="share" role="img" aria-label="Share of this month's spend by agent"><i style="flex:49;background:var(--ink)"></i><i style="flex:15;background:var(--accent-2)"></i><i style="flex:8;background:var(--mid)"></i><i style="flex:7;background:var(--warm)"></i><i style="flex:20;background:var(--well)"></i></div>
+        <ul class="costs">
+          <li class="is-top"><a href="#/agents/fleet"><i class="dot" style="background:var(--ink)"></i>Support Copilot</a><b>$4.1K</b><span>49%</span></li>
+          <li><a href="#/agents/fleet"><i class="dot" style="background:var(--accent-2)"></i>SQL &amp; BI Analyst</a><b>$1.3K</b><span>15%</span></li>
+          <li><a href="#/agents/fleet"><i class="dot" style="background:var(--mid)"></i>Code Review Bot</a><b>$676</b><span>8%</span></li>
+          <li><a href="#/agents/fleet"><i class="dot" style="background:var(--warm)"></i>Forecast Writer</a><b>$614</b><span>7%</span></li>
+          <li><span class="costs__more"><i class="dot dot--track"></i>5 more</span><b>$1.7K</b><span>20%</span></li>
+        </ul>
+      </section>
+
+      <section class="card ov-reqs" aria-label="Latest requests">
+        <div class="head">
+          <div><h2><i class="live" aria-hidden="true"></i>Latest requests</h2><p>424,675 today · 93.9% succeeded</p></div>
+          <a class="btn btn--sm" href="#/logs">All logs</a>
+        </div>
+        <ul class="reqs" id="reqs"></ul>
+      </section>
+
+      <section class="card ov-agents" aria-label="Active agents">
+        <div class="head">
+          <div><h2>Active agents</h2><p>7 live · 1 failing</p></div>
+          <a class="btn btn--sm" href="#/agents/fleet">Fleet</a>
+        </div>
+        <ul class="agents" id="agents"></ul>
+      </section>
+    </div>
+    </div>
+    <div class="page" id="page" hidden></div>
+  </main>
+</div>
+<script src="motion.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
